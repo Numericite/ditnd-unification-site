@@ -57,6 +57,7 @@ const hasAwsCreds = Boolean(
 import { CMSHome } from "./globals/cms/Home";
 import { CMSFooter } from "./globals/cms/Footer";
 import { CMSMenu } from "./globals/cms/Menu";
+import { CMSCoursesPage } from "./globals/cms/CoursesPage";
 import { PracticalGuideViews } from "./collections/PracticalGuidesViews";
 import { withSafeLinkFeature } from "./features/link/safeLinkFeature";
 import { SimplifiedContentGenerator } from "./globals/SimplifiedContentGenerator";
@@ -180,7 +181,13 @@ export default buildConfig({
 		Themes,
 		Users,
 	],
-	globals: [CMSMenu, CMSHome, CMSFooter, SimplifiedContentGenerator],
+	globals: [
+		CMSMenu,
+		CMSHome,
+		CMSFooter,
+		CMSCoursesPage,
+		SimplifiedContentGenerator,
+	],
 	editor: lexicalEditor({
 		features: ({ defaultFeatures }) => withSafeLinkFeature(defaultFeatures),
 	}),
