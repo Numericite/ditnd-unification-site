@@ -22,6 +22,7 @@
 		"smoke:redirects": "node scripts/smoke-test-redirects.mjs",
 		"seed:glossary": "PAYLOAD_CONFIG_PATH=./src/payload/payload.config.ts payload run ./src/payload/seed/glossary.ts",
 		"seed:cartography": "PAYLOAD_CONFIG_PATH=./src/payload/payload.config.ts payload run ./src/payload/seed/cartography.ts",
+		"seed:courses-page": "PAYLOAD_CONFIG_PATH=./src/payload/payload.config.ts payload run ./src/payload/seed/courses-page.ts",
 		"reindex:courses": "PAYLOAD_CONFIG_PATH=./src/payload/payload.config.ts payload run ./src/payload/seed/reindex-courses.ts",
 		"reindex:pages": "PAYLOAD_CONFIG_PATH=./src/payload/payload.config.ts payload run ./src/payload/seed/reindex-pages.ts",
 		"purge:vectors": "PAYLOAD_CONFIG_PATH=./src/payload/payload.config.ts payload run ./src/payload/seed/purge-unpublished-vectors.ts",
