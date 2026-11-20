@@ -72,7 +72,7 @@ import * as migration_20261120_115517_pages_search_vectors from './20261120_1155
 import * as migration_20261125_081850_courses_compliant_with_guidelines from './20261125_081850_courses_compliant_with_guidelines';
 import * as migration_20261125_083215_courses_format_mixte from './20261125_083215_courses_format_mixte';
 import * as migration_20261130_091231_courses_team_role from './20261130_091231_courses_team_role';
-import * as migration_20261021_180000_courses_page from './20261021_180000_courses_page';
+import * as migration_20261120_100101_courses_page from './20261120_100101_courses_page';
 
 export const migrations = [
   {
@@ -446,8 +446,8 @@ export const migrations = [
     name: '20261130_091231_courses_team_role',
   },
   {
-    up: migration_20261021_180000_courses_page.up,
-    down: migration_20261021_180000_courses_page.down,
-    name: '20261021_180000_courses_page'
+    up: migration_20261120_100101_courses_page.up,
+    down: migration_20261120_100101_courses_page.down,
+    name: '20261120_100101_courses_page'
   },
 ];
