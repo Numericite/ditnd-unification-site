@@ -9,6 +9,7 @@ import WysiwygContent from "~/components/ui/CmsPage/WysiwygContent";
 import PageContent from "~/components/ui/PageContent";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
 import { courseDurationLabel, courseFormatLabel } from "~/utils/courses";
+import CommissionNotice from "./CommissionNotice";
 
 type Props = {
 	course: AugmentedCourse;
@@ -47,6 +48,12 @@ export default function CourseDisplay({ course }: Props) {
 		.filter((info) => info.values.length > 0);
 
 	const sidebarSections = [
+		course.commissionSummary && (
+			<CommissionNotice
+				key="commission"
+				commission={course.commissionSummary}
+			/>
+		),
 		practicalInfos.length > 0 && (
 			<section key="infos" className={classes.sidebarSection}>
 				<h2 className={cx(fr.cx("fr-h6"), classes.sidebarTitle)}>
@@ -99,7 +106,7 @@ export default function CourseDisplay({ course }: Props) {
 						segments={[
 							{ label: "Me former", linkProps: { href: "/se-former" } },
 							{
-								label: "Formations",
+								label: "Les formations",
 								linkProps: { href: "/formations" },
 							},
 						]}
@@ -219,7 +226,7 @@ const useStyles = tss.withName({ CourseDisplay }).create(() => ({
 	sidebar: {
 		display: "flex",
 		flexDirection: "column",
-		"& > section + section": {
+		"& > * + *": {
 			borderTop: `1px solid ${fr.colors.decisions.border.default.grey.default}`,
 			paddingTop: fr.spacing("3w"),
 			marginTop: fr.spacing("3w"),

@@ -50,14 +50,14 @@ export default function Courses({
 			</Head>
 			<div className={fr.cx("fr-container", "fr-pb-8w")}>
 				<Breadcrumb
-					currentPageLabel="Formations"
+					currentPageLabel="Les formations"
 					homeLinkProps={{
 						href: "/",
 					}}
 					segments={[{ label: "Me former", linkProps: { href: "/se-former" } }]}
 				/>
 				<PageContent>
-					<h1 className={fr.cx("fr-mb-4w")}>Formations</h1>
+					<h1 className={fr.cx("fr-mb-4w")}>Les formations</h1>
 
 					<div className={fr.cx("fr-grid-row", "fr-grid-row--gutters")}>
 						<aside
@@ -117,6 +117,9 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 		formats: deserialize(ctx.query.formats as string | string[] | undefined),
 		durations: deserialize(
 			ctx.query.durations as string | string[] | undefined,
+		),
+		commissions: deserialize(
+			ctx.query.commissions as string | string[] | undefined,
 		),
 	};
 	const initialQuery =

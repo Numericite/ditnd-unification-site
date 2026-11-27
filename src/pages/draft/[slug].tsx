@@ -12,6 +12,10 @@ import { onlyPublished, resolveRelations } from "~/server/api/trpc";
 import type { AugmentedPracticalGuide } from "~/server/api/routers/practical-guides";
 import type { AugmentedPage } from "~/server/api/routers/pages";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
+import {
+	commissionOf,
+	findCommissions,
+} from "~/server/api/routers/commissions";
 import type { Condition, Media, Persona, Theme } from "~/payload/payload-types";
 import { populated } from "~/utils/tools";
 import ErrorPage from "~/components/ui/ErrorPage/ErrorPage";
@@ -171,11 +175,14 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 				return { props: { isNotFound: true } };
 			}
 
+			const commissions = await findCommissions(payload);
+
 			return {
 				props: {
 					kind: "course",
 					course: {
 						...course,
+						commissionSummary: commissionOf(course.commission, commissions),
 						conditions: populated<Condition>(course.conditions),
 						persona: populated<Persona>(course.persona),
 						themes: populated<Theme>(course.themes),

@@ -24,8 +24,14 @@ import {
 } from "~/utils/conditions-filter";
 import { findDocsWithAllConditions } from "~/server/api/all-conditions";
 import { isCourseDuration, isCourseFormat } from "~/utils/courses";
+import {
+	type CommissionSummary,
+	commissionOf,
+	findCommissions,
+} from "./commissions";
 
 export interface AugmentedCourse extends Course {
+	commissionSummary?: CommissionSummary | null;
 	themes: Theme[];
 	persona: Persona[];
 	conditions: Condition[];
@@ -55,7 +61,11 @@ export const courseRouter = createTRPCRouter({
 				});
 			}
 
-			return course as AugmentedCourse;
+			const commissions = await findCommissions(ctx.payload);
+			return {
+				...course,
+				commissionSummary: commissionOf(course.commission, commissions),
+			} as AugmentedCourse;
 		}),
 
 	getByFilters: publicProcedure
@@ -66,6 +76,7 @@ export const courseRouter = createTRPCRouter({
 				personas: z.array(z.string()),
 				formats: z.array(z.string()),
 				durations: z.array(z.string()),
+				commissions: z.array(z.string()).default([]),
 				text: z.string(),
 				page: z.number().int().min(1).default(1),
 				limit: z
@@ -86,6 +97,7 @@ export const courseRouter = createTRPCRouter({
 					personas,
 					formats,
 					durations,
+					commissions,
 					text,
 					page,
 					limit,
@@ -138,6 +150,19 @@ export const courseRouter = createTRPCRouter({
 						duration: { in: validDurations },
 					});
 				}
+
+				if (commissions?.length) {
+					whereConditions.push({
+						"commission.slug": { in: commissions },
+					});
+				}
+
+				const allCommissions = await findCommissions(ctx.payload);
+				const withCommission = (docs: Pick<Course, "commission">[]) =>
+					docs.map((doc) => ({
+						...doc,
+						commissionSummary: commissionOf(doc.commission, allCommissions),
+					})) as AugmentedCourse[];
 
 				const trimmedText = text?.trim();
 				let matchingIds: number[] = [];
@@ -214,10 +239,9 @@ export const courseRouter = createTRPCRouter({
 
 					const total = result.docs.length;
 					const offset = (page - 1) * limit;
-					const items = result.docs.slice(
-						offset,
-						offset + limit,
-					) as AugmentedCourse[];
+					const items = withCommission(
+						result.docs.slice(offset, offset + limit),
+					);
 
 					return {
 						items,
@@ -242,7 +266,7 @@ export const courseRouter = createTRPCRouter({
 				});
 
 				return {
-					items: result.docs as AugmentedCourse[],
+					items: withCommission(result.docs),
 					total: result.totalDocs,
 					pageCount: result.totalPages,
 					page: result.page ?? page,
