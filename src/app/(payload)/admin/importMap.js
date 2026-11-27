@@ -49,10 +49,10 @@ import { default as default_a624b72dfce61d05efeb2ac2441b3267 } from "../../../pa
 import { default as default_04f4ea49bc962e3ce08e0336db9b8887 } from "../../../payload/components/HomeSectionRowLabel";
 import { default as default_145ffb0ac0d1dfae011ebb6307bf9504 } from "../../../payload/components/LockedRows";
 import { default as default_a8430564fd2c4f0a506836a5de510638 } from "../../../payload/components/SimplifiedContentGeneratorHeaderButton";
-import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from "@payloadcms/storage-s3/client";
 import { default as default_4bf3fd4f8b9e4bf53a867035a745e24a } from "../../../payload/views/MapImportView";
 import { default as default_9c11b756bbfd4fdef7b9a95d9b38e373 } from "../../../payload/views/SimplifiedContentGeneratorView";
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from "@payloadcms/next/rsc";
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from "@payloadcms/storage-s3/client";
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -158,11 +158,11 @@ export const importMap = {
 		default_145ffb0ac0d1dfae011ebb6307bf9504,
 	"./components/SimplifiedContentGeneratorHeaderButton#default":
 		default_a8430564fd2c4f0a506836a5de510638,
-	"@payloadcms/storage-s3/client#S3ClientUploadHandler":
-		S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
 	"./views/MapImportView#default": default_4bf3fd4f8b9e4bf53a867035a745e24a,
 	"./views/SimplifiedContentGeneratorView#default":
 		default_9c11b756bbfd4fdef7b9a95d9b38e373,
 	"@payloadcms/next/rsc#CollectionCards":
 		CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+	"@payloadcms/storage-s3/client#S3ClientUploadHandler":
+		S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
 };
