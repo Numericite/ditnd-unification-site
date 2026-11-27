@@ -11,6 +11,13 @@ const input: SitePlanInput = {
 	lockedMenu: LOCKED_MENU_ITEMS,
 	menu: [
 		{
+			title: "Me former",
+			children: [
+				{ title: "Présentation", href: "/se-former", external: false },
+				{ title: "Les formations", href: "/formations", external: false },
+			],
+		},
+		{
 			title: "Annuaire",
 			href: "https://annuaire.autismeinfoservice.fr/",
 			external: true,
@@ -64,7 +71,7 @@ describe("buildSitePlan", () => {
 			"Accueil",
 			"Je suis",
 			"Fiches pratiques",
-			"Formations",
+			"Me former",
 			"Annuaire",
 			"À propos",
 			"Nous contacter",
@@ -250,11 +257,13 @@ describe("buildSitePlan", () => {
 	it("range un élément fixe masqué dans les autres pages", () => {
 		const plan = buildSitePlan({
 			...input,
-			lockedMenu: LOCKED_MENU_ITEMS.filter((item) => item.key !== "courses"),
+			lockedMenu: LOCKED_MENU_ITEMS.filter(
+				(item) => item.key !== "practicalGuides",
+			),
 		});
-		assert.ok(!titles(plan).slice(0, 4).includes("Formations"));
+		assert.ok(!titles(plan).slice(0, 3).includes("Fiches pratiques"));
 		assert.ok(
-			titles(find(plan, "Autres pages").children).includes("Formations"),
+			titles(find(plan, "Autres pages").children).includes("Fiches pratiques"),
 		);
 	});
 });
