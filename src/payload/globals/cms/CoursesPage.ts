@@ -1,11 +1,7 @@
-import type {
-	Field,
-	GlobalConfig,
-	Tab,
-	TextFieldSingleValidation,
-} from "payload";
+import type { Field, GlobalConfig, TextFieldSingleValidation } from "payload";
 import { text } from "payload/shared";
 import { hideForNonAdmin, isAdmin } from "~/payload/hooks";
+import { menuLinkField } from "~/payload/fields/menuLink";
 import { standardFields } from "~/payload/fields/standards";
 import { validateHttpOrInternalUrl } from "~/payload/fields/validateHttpUrl";
 
@@ -84,40 +80,27 @@ const linkField = ({
 	};
 };
 
-const platformTab = ({
-	name,
-	label,
-	description,
-}: {
-	name: string;
-	label: string;
-	description: string;
-}): Tab => ({
-	name,
-	label: { fr: label },
-	description,
-	fields: [
-		{
-			name: "badge",
-			type: "text",
-			label: { fr: "Badge" },
-			admin: {
-				description: "Nom de l'organisme (ex : Campus du GNCRA)",
-			},
+const platformCardFields: Field[] = [
+	{
+		name: "badge",
+		type: "text",
+		label: { fr: "Badge" },
+		admin: {
+			description: "Nom de l'organisme (ex : Campus du GNCRA)",
 		},
-		standardFields.title,
-		standardFields.longDescription,
-		{
-			...standardFields.image,
-			required: false,
-			admin: {
-				description:
-					"Facultative : une illustration par défaut est affichée en son absence",
-			},
+	},
+	standardFields.title,
+	standardFields.longDescription,
+	{
+		...standardFields.image,
+		required: false,
+		admin: {
+			description:
+				"Facultative : une illustration par défaut est affichée en son absence",
 		},
-		linkField({ label: "Lien", required: true }),
-	],
-});
+	},
+	linkField({ label: "Lien", required: true }),
+];
 
 export const CMSCoursesPage: GlobalConfig = {
 	slug: "courses-page",
@@ -149,45 +132,68 @@ export const CMSCoursesPage: GlobalConfig = {
 									"Facultative : sans image, le texte occupe toute la largeur.",
 							},
 						},
-						linkField({
+						{
 							name: "primaryLink",
-							label: "Bouton principal",
-							required: true,
-						}),
-						linkField({
+							type: "group",
+							label: { fr: "Bouton principal" },
+							fields: [
+								{
+									name: "label",
+									type: "text",
+									required: true,
+									label: { fr: "Texte du bouton" },
+								},
+								menuLinkField,
+							],
+						},
+						{
 							name: "secondaryLink",
-							label: "Bouton secondaire",
-							required: false,
-							description:
-								"Facultatif : le bouton n'est affiché que si le texte et l'URL sont renseignés.",
-						}),
+							type: "group",
+							label: { fr: "Bouton secondaire" },
+							admin: {
+								description:
+									"Facultatif : renseignez le texte du bouton pour l'afficher et choisir sa cible.",
+							},
+							fields: [
+								{
+									name: "label",
+									type: "text",
+									label: { fr: "Texte du bouton" },
+								},
+								{
+									...menuLinkField,
+									admin: {
+										condition: (_, siblingData) => Boolean(siblingData?.label),
+									},
+								},
+							],
+						},
 					],
 				},
 				{
-					label: "Plateformes de formation",
+					label: "Offres de formation",
 					name: "platforms",
 					fields: [
 						standardFields.title,
 						standardFields.longDescription,
 						{
-							type: "tabs",
-							tabs: [
-								platformTab({
-									name: "featured",
-									label: "Mise en avant",
-									description: "Carte affichée en pleine largeur.",
-								}),
-								platformTab({
-									name: "left",
-									label: "Plateforme 2",
-									description: "Carte affichée sur la moitié gauche.",
-								}),
-								platformTab({
-									name: "right",
-									label: "Plateforme 3",
-									description: "Carte affichée sur la moitié droite.",
-								}),
-							],
+							name: "cards",
+							type: "array",
+							label: { fr: "Cartes" },
+							labels: {
+								singular: { fr: "Carte" },
+								plural: { fr: "Cartes" },
+							},
+							minRows: 1,
+							required: true,
+							admin: {
+								description:
+									"La première carte est mise en avant : image et texte à parts égales, avec un bouton. Les suivantes s'affichent en dessous, avec l'image en entier à gauche du texte et un lien.",
+								components: {
+									RowLabel: "../payload/components/ArrayRowLabel",
+								},
+							},
+							fields: platformCardFields,
 						},
 					],
 				},

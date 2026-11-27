@@ -2,10 +2,11 @@ import type { BasePayload } from "payload";
 
 export default async function coursesPageTask(
 	payload: BasePayload,
-	images: { featured: number; left: number; header: number } = {
+	images: { featured: number; left: number; right: number; header: number } = {
 		featured: 8,
 		left: 9,
 		header: 10,
+		right: 11,
 	},
 ) {
 	await payload.updateGlobal({
@@ -16,51 +17,59 @@ export default async function coursesPageTask(
 				description:
 					"Des formations fiables, répondant aux recommandations de bonnes pratiques professionnelles, sélectionnées par une commission d'experts, pour les personnes concernées, les proches et les professionnels.",
 				image: images.header,
-				primaryLink: { label: "Les formations", url: "/formations" },
-				secondaryLink: { label: "Critères de sélection", url: "/formations" },
+				primaryLink: {
+					label: "Les formations",
+					link: { type: "internal", internalUrl: "/formations" },
+				},
+				secondaryLink: {
+					label: "Critères de sélection",
+					link: { type: "internal", internalUrl: "/formations" },
+				},
 			},
 			platforms: {
-				title: "Les plateformes de formation",
+				title: "Les offres de formation",
 				description:
 					"Trois portes d'entrée pour vous former : notre catalogue de formations sélectionnées par notre commission, et les plateformes de nos partenaires.",
-				featured: {
-					badge: "Maison de l'autisme",
-					title: "Le catalogue de la Maison de l'autisme",
-					image: images.featured,
-					description:
-						"Des formations proposées par des organismes, évaluées par les membres de notre commission puis référencées. Filtrez par trouble, thématique, public et format (formation en ligne, webinaire, présentiel).",
-					link: {
-						label: "Voir les formations",
-						url: "/formations",
+				cards: [
+					{
+						badge: null,
+						title: "Les formations référencées",
+						image: images.featured,
+						description:
+							"Des formations proposées par des organismes de formation et évaluées par une commission. Filtrez-les par trouble, thématique, public et format.",
+						link: {
+							label: "Voir les formations",
+							url: "/formations",
+						},
 					},
-				},
-				left: {
-					badge: "Campus du GNCRA",
-					title: "Comprendre, apprendre et mieux accompagner.",
-					image: images.left,
-					description:
-						"Des formations sur l'autisme et les troubles du neurodéveloppement, conçues avec des experts nationaux. Campus est une plateforme de formations en ligne, créée par le Groupement national des centres ressources autisme (GNCRA). Vous y trouverez des modules de formation en ligne co-conçus par le GNCRA et le réseau des CRA, à destination des différents publics concernés par les TND.",
-					link: {
-						label: "Accéder au Campus",
-						url: "https://campus.gncra.fr/",
+					{
+						badge: null,
+						title: "Les formations conformes aux repères nationaux",
+						image: images.right,
+						description:
+							"Les Repères nationaux de la formation dans le champ des TND fixent des critères communs, clairs et transparents pour apprécier la qualité des formations. Une commission animée par la DITND, qui réunit notamment les centres d'excellence TND, le GNCRA, le GIS TND, Atypie Friendly, le Lillab et des personnes concernées, examine les formations déposées par les organismes. Celles qui sont jugées conformes aux Repères sont valorisées pour trois ans.",
+						link: {
+							label: "Découvrir les formations associées",
+							url: "/formations?commissions=commission-des-reperes",
+						},
 					},
-				},
-				right: {
-					badge: "CRA PACA",
-					title:
-						"Rendre la montée en compétences plus accessible, cohérente et adaptée au terrain.",
-					description:
-						"PASS Autisme offre un accès personnalisé, progressif et continu à la formation dans le but de renforcer les compétences et connaissances des professionnels et des proches accompagnant des personnes avec un trouble du spectre de l'autisme (TSA).",
-					link: {
-						label: "Découvrir PASS Autisme",
-						url: "https://cra-paca.centredoc.fr/",
+					{
+						badge: null,
+						title: "Le Campus du GNCRA",
+						image: images.left,
+						description:
+							"Comprendre, apprendre et mieux accompagner. Des formations sur l'autisme et les troubles du neurodéveloppement, conçues avec des experts nationaux. Campus est une plateforme en ligne, créée par le GNCRA. Vous y trouverez des modules de formation à destination des différents publics concernés par les TND.",
+						link: {
+							label: "Accéder au Campus",
+							url: "https://campus.gncra.fr/",
+						},
 					},
-				},
+				],
 			},
 			selection: {
 				title: "Comment sont sélectionnées nos formations ?",
 				description:
-					"Avant d'être référencée dans notre annuaire, chaque formation est évaluée en trois étapes.",
+					"Avant d'être référencée sur notre site, chaque formation est évaluée en trois étapes.",
 				steps: [
 					{
 						title: "L'organisme propose sa formation à référencer",
@@ -74,7 +83,7 @@ export default async function coursesPageTask(
 					},
 					{
 						title: "La commission délibère et arbitre",
-						description: "La formation est ensuite référencée dans l'annuaire",
+						description: "La formation est ensuite référencée sur le site.",
 					},
 				],
 				link: {

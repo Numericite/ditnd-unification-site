@@ -2178,26 +2178,69 @@ export interface CoursesPage {
 		image?: (number | null) | Media;
 		primaryLink: {
 			label: string;
-			/**
-			 * Lien interne (ex : /formations) ou externe (ex : https://...)
-			 */
-			url: string;
+			link: {
+				type: "reference" | "internal" | "external";
+				reference?:
+					| ({
+							relationTo: "pages";
+							value: number | Page;
+					  } | null)
+					| ({
+							relationTo: "practical-guides";
+							value: number | PracticalGuide;
+					  } | null)
+					| ({
+							relationTo: "courses";
+							value: number | Course;
+					  } | null);
+				/**
+				 * Chemin d'une page du site, par exemple /a-propos/cra.
+				 */
+				internalUrl?: string | null;
+				/**
+				 * Adresse complète, par exemple https://exemple.fr. S'ouvre dans un nouvel onglet.
+				 */
+				externalUrl?: string | null;
+			};
 		};
 		/**
-		 * Facultatif : le bouton n'est affiché que si le texte et l'URL sont renseignés.
+		 * Facultatif : renseignez le texte du bouton pour l'afficher et choisir sa cible.
 		 */
 		secondaryLink?: {
 			label?: string | null;
-			/**
-			 * Lien interne (ex : /formations) ou externe (ex : https://...)
-			 */
-			url?: string | null;
+			link?: {
+				type: "reference" | "internal" | "external";
+				reference?:
+					| ({
+							relationTo: "pages";
+							value: number | Page;
+					  } | null)
+					| ({
+							relationTo: "practical-guides";
+							value: number | PracticalGuide;
+					  } | null)
+					| ({
+							relationTo: "courses";
+							value: number | Course;
+					  } | null);
+				/**
+				 * Chemin d'une page du site, par exemple /a-propos/cra.
+				 */
+				internalUrl?: string | null;
+				/**
+				 * Adresse complète, par exemple https://exemple.fr. S'ouvre dans un nouvel onglet.
+				 */
+				externalUrl?: string | null;
+			};
 		};
 	};
 	platforms: {
 		title: string;
 		description: string;
-		featured: {
+		/**
+		 * La première carte est mise en avant : image et texte à parts égales, avec un bouton. Les suivantes s'affichent en dessous, avec l'image en entier à gauche du texte et un lien.
+		 */
+		cards: {
 			/**
 			 * Nom de l'organisme (ex : Campus du GNCRA)
 			 */
@@ -2215,45 +2258,8 @@ export interface CoursesPage {
 				 */
 				url: string;
 			};
-		};
-		left: {
-			/**
-			 * Nom de l'organisme (ex : Campus du GNCRA)
-			 */
-			badge?: string | null;
-			title: string;
-			description: string;
-			/**
-			 * Facultative : une illustration par défaut est affichée en son absence
-			 */
-			image?: (number | null) | Media;
-			link: {
-				label: string;
-				/**
-				 * Lien interne (ex : /formations) ou externe (ex : https://...)
-				 */
-				url: string;
-			};
-		};
-		right: {
-			/**
-			 * Nom de l'organisme (ex : Campus du GNCRA)
-			 */
-			badge?: string | null;
-			title: string;
-			description: string;
-			/**
-			 * Facultative : une illustration par défaut est affichée en son absence
-			 */
-			image?: (number | null) | Media;
-			link: {
-				label: string;
-				/**
-				 * Lien interne (ex : /formations) ou externe (ex : https://...)
-				 */
-				url: string;
-			};
-		};
+			id?: string | null;
+		}[];
 	};
 	selection: {
 		title: string;
@@ -2636,13 +2642,27 @@ export interface CoursesPageSelect<T extends boolean = true> {
 					| T
 					| {
 							label?: T;
-							url?: T;
+							link?:
+								| T
+								| {
+										type?: T;
+										reference?: T;
+										internalUrl?: T;
+										externalUrl?: T;
+								  };
 					  };
 				secondaryLink?:
 					| T
 					| {
 							label?: T;
-							url?: T;
+							link?:
+								| T
+								| {
+										type?: T;
+										reference?: T;
+										internalUrl?: T;
+										externalUrl?: T;
+								  };
 					  };
 		  };
 	platforms?:
@@ -2650,7 +2670,7 @@ export interface CoursesPageSelect<T extends boolean = true> {
 		| {
 				title?: T;
 				description?: T;
-				featured?:
+				cards?:
 					| T
 					| {
 							badge?: T;
@@ -2663,34 +2683,7 @@ export interface CoursesPageSelect<T extends boolean = true> {
 										label?: T;
 										url?: T;
 								  };
-					  };
-				left?:
-					| T
-					| {
-							badge?: T;
-							title?: T;
-							description?: T;
-							image?: T;
-							link?:
-								| T
-								| {
-										label?: T;
-										url?: T;
-								  };
-					  };
-				right?:
-					| T
-					| {
-							badge?: T;
-							title?: T;
-							description?: T;
-							image?: T;
-							link?:
-								| T
-								| {
-										label?: T;
-										url?: T;
-								  };
+							id?: T;
 					  };
 		  };
 	selection?:

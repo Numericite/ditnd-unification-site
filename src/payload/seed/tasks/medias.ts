@@ -10,12 +10,17 @@ export const coursesPageMedias = {
 	},
 	left: {
 		alt: "Logo du Campus du GNCRA",
-		filename: "131f787cc905d2e0684f1aff25430598ca15605c.jpg",
+		filename: "3a9cf6a147b5a6ffad17919d37520184bbb0c520.jpg",
 		mimeType: "image/jpeg",
 	},
 	header: {
 		alt: "Un père et son enfant souriants à table devant un ordinateur portable",
 		filename: "47162c1600b9778b87a7e362a0e0eeddcbecac96.jpg",
+		mimeType: "image/jpeg",
+	},
+	right: {
+		alt: "Illustration d'un visage stylisé entouré de flèches et de symboles d'apprentissage",
+		filename: "2222c1f1b546647c3008643c9990bcbfb7792db0.jpg",
 		mimeType: "image/jpeg",
 	},
 };
@@ -59,6 +64,7 @@ const medias = [
 	coursesPageMedias.featured,
 	coursesPageMedias.left,
 	coursesPageMedias.header,
+	coursesPageMedias.right,
 ];
 
 export async function createMedia(

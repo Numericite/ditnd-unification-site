@@ -1,6 +1,6 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
-import Button from "@codegouvfr/react-dsfr/Button";
+import Button, { type ButtonProps } from "@codegouvfr/react-dsfr/Button";
 import { ButtonsGroup } from "@codegouvfr/react-dsfr/ButtonsGroup";
 import type { GetServerSideProps } from "next";
 import Head from "next/head";
@@ -12,12 +12,15 @@ import { EmptyScreenZone } from "~/components/ui/EmptyScreenZone";
 import PageContent from "~/components/ui/PageContent";
 import type { CoursesPage, Media } from "~/payload/payload-types";
 import payloadConfig from "~/payload/payload.config";
+import { REFERENCE_POPULATE } from "~/utils/links";
+import { type NavLink, resolveLinks } from "~/utils/menu";
 
 type Props = {
 	coursesPage: Pick<CoursesPage, "header" | "platforms" | "selection"> | null;
+	headerLinks: NavLink[];
 };
 
-export default function SeFormer({ coursesPage }: Props) {
+export default function SeFormer({ coursesPage, headerLinks }: Props) {
 	const { classes, cx } = useStyles();
 	const platformsTitleId = useId();
 	const selectionTitleId = useId();
@@ -25,10 +28,26 @@ export default function SeFormer({ coursesPage }: Props) {
 	if (!coursesPage) return <EmptyScreenZone>Contenu manquant</EmptyScreenZone>;
 
 	const { header, platforms, selection } = coursesPage;
+	const [firstButton, ...otherButtons] = headerLinks.map(
+		(link, index): ButtonProps => ({
+			children: link.title,
+			priority: index === 0 ? "primary" : "secondary",
+			...(link.external
+				? {
+						iconId: "fr-icon-external-link-line",
+						iconPosition: "right",
+						linkProps: {
+							href: link.href,
+							target: "_blank",
+							rel: "noopener noreferrer",
+							title: `${link.title} - nouvelle fenêtre`,
+						},
+					}
+				: { linkProps: { href: link.href } }),
+		}),
+	);
 	const headerImage =
 		typeof header.image === "object" ? (header.image as Media | null) : null;
-	const { label: secondaryLabel, url: secondaryUrl } =
-		header.secondaryLink ?? {};
 	const { label: selectionLinkLabel, url: selectionLinkUrl } =
 		selection.link ?? {};
 
@@ -67,24 +86,12 @@ export default function SeFormer({ coursesPage }: Props) {
 							>
 								{header.description}
 							</p>
-							<ButtonsGroup
-								inlineLayoutWhen="sm and up"
-								buttons={[
-									{
-										children: header.primaryLink.label,
-										linkProps: { href: header.primaryLink.url },
-									},
-									...(secondaryLabel && secondaryUrl
-										? [
-												{
-													children: secondaryLabel,
-													priority: "secondary" as const,
-													linkProps: { href: secondaryUrl },
-												},
-											]
-										: []),
-								]}
-							/>
+							{firstButton && (
+								<ButtonsGroup
+									inlineLayoutWhen="sm and up"
+									buttons={[firstButton, ...otherButtons]}
+								/>
+							)}
 						</div>
 						{headerImage?.url && (
 							<div className={fr.cx("fr-col-12", "fr-col-md-6")}>
@@ -107,16 +114,14 @@ export default function SeFormer({ coursesPage }: Props) {
 					<p className={cx(fr.cx("fr-mb-4w"), classes.preLine)}>
 						{platforms.description}
 					</p>
-					<div className={fr.cx("fr-grid-row", "fr-grid-row--gutters")}>
-						<div className={fr.cx("fr-col-12")}>
-							<PlatformCard platform={platforms.featured} variant="featured" />
-						</div>
-						<div className={fr.cx("fr-col-12", "fr-col-md-6")}>
-							<PlatformCard platform={platforms.left} variant="half" />
-						</div>
-						<div className={fr.cx("fr-col-12", "fr-col-md-6")}>
-							<PlatformCard platform={platforms.right} variant="half" />
-						</div>
+					<div className={classes.platforms}>
+						{(platforms.cards ?? []).map((card, index) => (
+							<PlatformCard
+								key={card.id ?? index}
+								platform={card}
+								variant={index === 0 ? "featured" : "secondary"}
+							/>
+						))}
 					</div>
 				</section>
 				<section
@@ -177,13 +182,22 @@ export const getServerSideProps: GetServerSideProps<Props> = async () => {
 	const payload = await getPayload({ config: payloadConfig });
 	const { header, platforms, selection } = await payload.findGlobal({
 		slug: "courses-page",
-		depth: 1,
+		depth: 2,
+		populate: REFERENCE_POPULATE,
 	});
 
 	if (!header?.title || !platforms?.title || !selection?.title)
-		return { props: { coursesPage: null } };
+		return { props: { coursesPage: null, headerLinks: [] } };
 
-	return { props: { coursesPage: { header, platforms, selection } } };
+	const headerLinks = resolveLinks(
+		[header.primaryLink, header.secondaryLink].flatMap((button) =>
+			button?.label ? [{ title: button.label, link: button.link }] : [],
+		),
+	);
+
+	return {
+		props: { coursesPage: { header, platforms, selection }, headerLinks },
+	};
 };
 
 const useStyles = tss.withName({ SeFormer }).create({
@@ -196,6 +210,11 @@ const useStyles = tss.withName({ SeFormer }).create({
 		height: "auto",
 		aspectRatio: "16 / 10",
 		objectFit: "cover",
+	},
+	platforms: {
+		display: "flex",
+		flexDirection: "column",
+		gap: fr.spacing("3w"),
 	},
 	coloredContainer: {
 		backgroundColor: fr.colors.decisions.background.alt.blueFrance.default,

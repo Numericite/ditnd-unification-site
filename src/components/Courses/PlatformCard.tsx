@@ -6,11 +6,11 @@ import Link from "next/link";
 import { tss } from "tss-react/dsfr";
 import type { CoursesPage } from "~/payload/payload-types";
 
-export type Platform = CoursesPage["platforms"]["featured"];
+export type Platform = CoursesPage["platforms"]["cards"][number];
 
 type Props = {
 	platform: Platform;
-	variant: "featured" | "half";
+	variant: "featured" | "secondary";
 };
 
 export default function PlatformCard({ platform, variant }: Props) {
@@ -88,10 +88,10 @@ export default function PlatformCard({ platform, variant }: Props) {
 					? "fr-card--horizontal-half"
 					: "fr-card--horizontal-tier",
 				classes.card,
-				variant === "featured" ? classes.featured : classes.half,
+				classes[variant],
 			)}
 			title={title}
-			titleAs="h2"
+			titleAs="h3"
 			desc={description}
 			imageUrl={imageUrl}
 			imageAlt=""
@@ -100,7 +100,9 @@ export default function PlatformCard({ platform, variant }: Props) {
 				badge ? (
 					<ul className={fr.cx("fr-tags-group")}>
 						<li>
-							<Tag className={variant === "half" ? classes.badge : undefined}>
+							<Tag
+								className={variant === "featured" ? undefined : classes.badge}
+							>
 								{badge}
 							</Tag>
 						</li>
@@ -136,9 +138,27 @@ const useStyles = tss.withName({ PlatformCard }).create(() => ({
 			minHeight: "396px",
 		},
 	},
-	half: {
-		[fr.breakpoints.up("md")]: {
-			minHeight: "456px",
+	secondary: {
+		"&& .fr-card__header": {
+			aspectRatio: "auto",
+			display: "flex",
+			alignItems: "center",
+			backgroundColor: fr.colors.decisions.background.alt.grey.default,
+			[fr.breakpoints.up("md")]: {
+				width: "25%",
+				flex: "0 0 25%",
+			},
+		},
+		"&& .fr-card__img": {
+			width: "100%",
+			height: "auto",
+		},
+		"&& .fr-card__img img": {
+			display: "block",
+			width: "100%",
+			height: "auto",
+			aspectRatio: "auto",
+			objectFit: "unset",
 		},
 	},
 }));
