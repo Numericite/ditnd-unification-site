@@ -11,6 +11,7 @@ import footerTask from "./tasks/footer";
 import menuTask from "./tasks/menu";
 import aboutTask from "./tasks/about";
 import coursesPageTask from "./tasks/courses-page";
+import { seedCommissions } from "./tasks/commissions";
 import contactTask from "./tasks/contact";
 import { seedPersonas } from "./tasks/personas";
 import { seedNews } from "./tasks/news";
@@ -55,6 +56,7 @@ const seedData = async () => {
 		await seedConditions(payload);
 		await seedPersonas(payload);
 		await seedNews(payload);
+		await seedCommissions(payload);
 		await seedCourses(payload);
 		await seedPracticalGuides(payload);
 		await seedJourneys(payload);

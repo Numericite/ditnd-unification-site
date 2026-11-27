@@ -74,6 +74,7 @@ import * as migration_20261125_083215_courses_format_mixte from './20261125_0832
 import * as migration_20261130_091231_courses_team_role from './20261130_091231_courses_team_role';
 import * as migration_20261120_100101_courses_page from './20261120_100101_courses_page';
 import * as migration_20261120_105408_courses_menu_submenu from './20261120_105408_courses_menu_submenu';
+import * as migration_20261127_112759_commissions from './20261127_112759_commissions';
 
 export const migrations = [
   {
@@ -454,6 +455,11 @@ export const migrations = [
   {
     up: migration_20261120_105408_courses_menu_submenu.up,
     down: migration_20261120_105408_courses_menu_submenu.down,
-    name: '20261120_105408_courses_menu_submenu'
+    name: '20261120_105408_courses_menu_submenu',
+  },
+  {
+    up: migration_20261127_112759_commissions.up,
+    down: migration_20261127_112759_commissions.down,
+    name: '20261127_112759_commissions'
   },
 ];

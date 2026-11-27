@@ -20,6 +20,7 @@ import { coursesTeamPlugin } from "./plugins/coursesTeam";
 import { Users } from "./collections/Users";
 import { Personas } from "./collections/Personas";
 import { Conditions } from "./collections/Conditions";
+import { Commissions } from "./collections/Commissions";
 import { Courses } from "./collections/Courses";
 import { PracticalGuides } from "./collections/PracticalGuides";
 import { Themes } from "./collections/Themes";
@@ -168,6 +169,7 @@ export default buildConfig({
 		PageSections,
 		PracticalGuides,
 		Courses,
+		Commissions,
 		News,
 		Journeys,
 		PracticalGuideViews,
