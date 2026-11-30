@@ -23,8 +23,17 @@ export default function CommissionBadge({ commission, className }: Props) {
 		const onPointerDown = (event: PointerEvent) => {
 			if (!wrapperRef.current?.contains(event.target as Node)) setPinned(false);
 		};
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key !== "Escape") return;
+			setPinned(false);
+			setHovered(false);
+		};
 		document.addEventListener("pointerdown", onPointerDown);
-		return () => document.removeEventListener("pointerdown", onPointerDown);
+		document.addEventListener("keydown", onKeyDown);
+		return () => {
+			document.removeEventListener("pointerdown", onPointerDown);
+			document.removeEventListener("keydown", onKeyDown);
+		};
 	}, [pinned]);
 
 	const close = () => {
@@ -46,8 +55,11 @@ export default function CommissionBadge({ commission, className }: Props) {
 				buttonRef.current?.focus();
 			}}
 			onBlur={(event) => {
-				if (!wrapperRef.current?.contains(event.relatedTarget as Node | null))
-					close();
+				const next = event.relatedTarget as Node | null;
+				const wrapper = wrapperRef.current;
+				if (!next || !wrapper) return;
+				if (!wrapper.contains(next) && !next.contains(wrapper))
+					setPinned(false);
 			}}
 		>
 			<button
