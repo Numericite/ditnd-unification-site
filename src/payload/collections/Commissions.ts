@@ -2,6 +2,7 @@ import type { CollectionConfig } from "payload";
 import { dsfrAccentColors } from "~/utils/dsfr-colors";
 import { slugField } from "../fields/slug";
 import { standardFields } from "../fields/standards";
+import { isAdmin } from "../hooks";
 
 export const Commissions: CollectionConfig = {
 	slug: "commissions",
@@ -9,6 +10,10 @@ export const Commissions: CollectionConfig = {
 		useAsTitle: "title",
 		group: { fr: "Taxonomies" },
 		defaultColumns: ["title", "color", "page", "updatedAt"],
+	},
+	access: {
+		create: isAdmin,
+		delete: isAdmin,
 	},
 	labels: {
 		singular: "Commission",
