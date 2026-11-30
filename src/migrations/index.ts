@@ -68,15 +68,15 @@ import * as migration_20261119_124621_courses_short_title from './20261119_12462
 import * as migration_20261119_142533_page_sections_collection from './20261119_142533_page_sections_collection';
 import * as migration_20261119_164644_glossary_url from './20261119_164644_glossary_url';
 import * as migration_20261119_174744_contact_pages from './20261119_174744_contact_pages';
+import * as migration_20261120_100101_courses_page from './20261120_100101_courses_page';
+import * as migration_20261120_105408_courses_menu_submenu from './20261120_105408_courses_menu_submenu';
 import * as migration_20261120_115517_pages_search_vectors from './20261120_115517_pages_search_vectors';
 import * as migration_20261125_081850_courses_compliant_with_guidelines from './20261125_081850_courses_compliant_with_guidelines';
 import * as migration_20261125_083215_courses_format_mixte from './20261125_083215_courses_format_mixte';
-import * as migration_20261130_091231_courses_team_role from './20261130_091231_courses_team_role';
-import * as migration_20261120_100101_courses_page from './20261120_100101_courses_page';
-import * as migration_20261120_105408_courses_menu_submenu from './20261120_105408_courses_menu_submenu';
 import * as migration_20261127_112759_commissions from './20261127_112759_commissions';
 import * as migration_20261127_134529_courses_page_header_link_targets from './20261127_134529_courses_page_header_link_targets';
 import * as migration_20261127_140312_courses_page_platform_cards from './20261127_140312_courses_page_platform_cards';
+import * as migration_20261130_091231_courses_team_role from './20261130_091231_courses_team_role';
 import * as migration_20261130_094150_courses_catalogue_intro_drop_compliance from './20261130_094150_courses_catalogue_intro_drop_compliance';
 
 export const migrations = [
@@ -431,6 +431,16 @@ export const migrations = [
     name: '20261119_174744_contact_pages',
   },
   {
+    up: migration_20261120_100101_courses_page.up,
+    down: migration_20261120_100101_courses_page.down,
+    name: '20261120_100101_courses_page',
+  },
+  {
+    up: migration_20261120_105408_courses_menu_submenu.up,
+    down: migration_20261120_105408_courses_menu_submenu.down,
+    name: '20261120_105408_courses_menu_submenu',
+  },
+  {
     up: migration_20261120_115517_pages_search_vectors.up,
     down: migration_20261120_115517_pages_search_vectors.down,
     name: '20261120_115517_pages_search_vectors',
@@ -446,21 +456,6 @@ export const migrations = [
     name: '20261125_083215_courses_format_mixte',
   },
   {
-    up: migration_20261130_091231_courses_team_role.up,
-    down: migration_20261130_091231_courses_team_role.down,
-    name: '20261130_091231_courses_team_role',
-  },
-  {
-    up: migration_20261120_100101_courses_page.up,
-    down: migration_20261120_100101_courses_page.down,
-    name: '20261120_100101_courses_page',
-  },
-  {
-    up: migration_20261120_105408_courses_menu_submenu.up,
-    down: migration_20261120_105408_courses_menu_submenu.down,
-    name: '20261120_105408_courses_menu_submenu',
-  },
-  {
     up: migration_20261127_112759_commissions.up,
     down: migration_20261127_112759_commissions.down,
     name: '20261127_112759_commissions',
@@ -474,6 +469,11 @@ export const migrations = [
     up: migration_20261127_140312_courses_page_platform_cards.up,
     down: migration_20261127_140312_courses_page_platform_cards.down,
     name: '20261127_140312_courses_page_platform_cards',
+  },
+  {
+    up: migration_20261130_091231_courses_team_role.up,
+    down: migration_20261130_091231_courses_team_role.down,
+    name: '20261130_091231_courses_team_role',
   },
   {
     up: migration_20261130_094150_courses_catalogue_intro_drop_compliance.up,

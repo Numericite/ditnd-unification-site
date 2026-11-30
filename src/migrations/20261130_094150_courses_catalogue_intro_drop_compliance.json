@@ -12069,7 +12069,8 @@
       "schema": "public",
       "values": [
         "admin",
-        "editor"
+        "editor",
+        "courses-team"
       ]
     },
     "public.enum_redirects_to_type": {
@@ -12180,6 +12181,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "ae95630a-dd55-4521-a4c9-edf078bcc46d",
+  "id": "f06cda18-4818-48af-9014-2de27eeb14b3",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
