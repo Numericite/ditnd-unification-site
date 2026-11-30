@@ -49,6 +49,21 @@ export const commissionOf = (
 	return commissions.find((item) => item.id === id) ?? null;
 };
 
+export const withCommissionSummaries = async <
+	T extends { commission?: number | Commission | null },
+>(
+	payload: Payload,
+	courses: T[],
+): Promise<(T & { commissionSummary: CommissionSummary | null })[]> => {
+	const commissions = courses.some((course) => course.commission)
+		? await findCommissions(payload)
+		: [];
+	return courses.map((course) => ({
+		...course,
+		commissionSummary: commissionOf(course.commission, commissions),
+	}));
+};
+
 export const commissionRouter = createTRPCRouter({
 	all: publicProcedure.query(({ ctx }) => findCommissions(ctx.payload)),
 });

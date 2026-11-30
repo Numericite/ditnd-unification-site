@@ -24,11 +24,7 @@ import {
 } from "~/utils/conditions-filter";
 import { findDocsWithAllConditions } from "~/server/api/all-conditions";
 import { isCourseDuration, isCourseFormat } from "~/utils/courses";
-import {
-	type CommissionSummary,
-	commissionOf,
-	findCommissions,
-} from "./commissions";
+import { type CommissionSummary, withCommissionSummaries } from "./commissions";
 
 export interface AugmentedCourse extends Course {
 	commissionSummary?: CommissionSummary | null;
@@ -61,11 +57,10 @@ export const courseRouter = createTRPCRouter({
 				});
 			}
 
-			const commissions = await findCommissions(ctx.payload);
-			return {
-				...course,
-				commissionSummary: commissionOf(course.commission, commissions),
-			} as AugmentedCourse;
+			const [withSummary] = await withCommissionSummaries(ctx.payload, [
+				course,
+			]);
+			return withSummary as AugmentedCourse;
 		}),
 
 	getByFilters: publicProcedure
@@ -157,13 +152,6 @@ export const courseRouter = createTRPCRouter({
 					});
 				}
 
-				const allCommissions = await findCommissions(ctx.payload);
-				const withCommission = (docs: Pick<Course, "commission">[]) =>
-					docs.map((doc) => ({
-						...doc,
-						commissionSummary: commissionOf(doc.commission, allCommissions),
-					})) as AugmentedCourse[];
-
 				const trimmedText = text?.trim();
 				let matchingIds: number[] = [];
 
@@ -239,9 +227,10 @@ export const courseRouter = createTRPCRouter({
 
 					const total = result.docs.length;
 					const offset = (page - 1) * limit;
-					const items = withCommission(
+					const items = (await withCommissionSummaries(
+						ctx.payload,
 						result.docs.slice(offset, offset + limit),
-					);
+					)) as AugmentedCourse[];
 
 					return {
 						items,
@@ -266,7 +255,10 @@ export const courseRouter = createTRPCRouter({
 				});
 
 				return {
-					items: withCommission(result.docs),
+					items: (await withCommissionSummaries(
+						ctx.payload,
+						result.docs,
+					)) as AugmentedCourse[],
 					total: result.totalDocs,
 					pageCount: result.totalPages,
 					page: result.page ?? page,
