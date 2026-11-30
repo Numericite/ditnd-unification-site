@@ -16,6 +16,7 @@ import type { FiltersQuery } from "../PracticalGuides/GuidesFiltersDisplay";
 export type CoursesFiltersQuery = FiltersQuery & {
 	formats: string[];
 	durations: string[];
+	commissions: string[];
 };
 
 const parsePage = (value: string | string[] | undefined): number => {
@@ -32,7 +33,8 @@ const filtersAreEqual = (a: CoursesFiltersQuery, b: CoursesFiltersQuery) => {
 		sameArray(a.themes, b.themes) &&
 		sameArray(a.personas, b.personas) &&
 		sameArray(a.formats, b.formats) &&
-		sameArray(a.durations, b.durations)
+		sameArray(a.durations, b.durations) &&
+		sameArray(a.commissions, b.commissions)
 	);
 };
 
@@ -85,6 +87,7 @@ export const SearchCoursesDisplay = ({
 		normalizeQueryValue(router.query.personas),
 		normalizeQueryValue(router.query.formats),
 		normalizeQueryValue(router.query.durations),
+		normalizeQueryValue(router.query.commissions),
 		normalizeQueryValue(router.query.search),
 	].join("|");
 
