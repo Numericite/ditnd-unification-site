@@ -1,5 +1,6 @@
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
-import type { Field } from "payload";
+import type { Field, TextareaFieldValidation } from "payload";
+import { textarea } from "payload/shared";
 import { AccordionBlock } from "../plugins/blocks/AccordionBlock";
 import { CalloutBlock } from "../plugins/blocks/CalloutBlock";
 import { CitationBlock } from "../plugins/blocks/CitationBlock";
@@ -32,12 +33,12 @@ export const standardFields = {
 				Field: "../payload/components/DescriptionTextarea",
 			},
 		},
-		validate: (val: string | undefined | null) => {
-			if (val && val.length > DESCRIPTION_MAX_LENGTH) {
-				return `La description ne doit pas dépasser ${DESCRIPTION_MAX_LENGTH} caractères (actuellement ${val.length})`;
+		validate: ((value, options) => {
+			if (value && value.length > DESCRIPTION_MAX_LENGTH) {
+				return `La description ne doit pas dépasser ${DESCRIPTION_MAX_LENGTH} caractères (actuellement ${value.length})`;
 			}
-			return true;
-		},
+			return textarea(value, options);
+		}) satisfies TextareaFieldValidation,
 	},
 	longDescription: {
 		name: "description",
