@@ -161,11 +161,6 @@ export default function CourseDisplay({ course }: Props) {
 				)}
 
 				<div className={classes.content}>
-					{course.description && (
-						<p className={cx(fr.cx("fr-text--lg"), classes.description)}>
-							{course.description}
-						</p>
-					)}
 					{course.content && (
 						<>
 							<h2 className={cx(fr.cx("fr-h4"), classes.contentTitle)}>
@@ -286,9 +281,6 @@ const useStyles = tss.withName({ CourseDisplay }).create(() => ({
 		"& > *": {
 			marginBottom: 0,
 		},
-	},
-	description: {
-		color: fr.colors.decisions.text.default.grey.default,
 	},
 	contentTitle: {
 		color: fr.colors.decisions.text.title.grey.default,

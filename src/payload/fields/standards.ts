@@ -10,6 +10,8 @@ import { MapBlock } from "../plugins/blocks/MapBlock";
 import { CarouselBlock } from "../plugins/blocks/CarouselBlock";
 import { defaultWysiwygFeatures } from "./defaultWysiwygFeatures";
 
+export const DESCRIPTION_MAX_LENGTH = 120;
+
 export const standardFields = {
 	title: {
 		name: "title",
@@ -22,7 +24,7 @@ export const standardFields = {
 		label: "Description",
 		type: "textarea",
 		required: true,
-		maxLength: 120,
+		maxLength: DESCRIPTION_MAX_LENGTH,
 		admin: {
 			description:
 				"Description courte affichée sur les cartes (120 caractères max)",
@@ -31,8 +33,8 @@ export const standardFields = {
 			},
 		},
 		validate: (val: string | undefined | null) => {
-			if (val && val.length > 120) {
-				return `La description ne doit pas dépasser 120 caractères (actuellement ${val.length})`;
+			if (val && val.length > DESCRIPTION_MAX_LENGTH) {
+				return `La description ne doit pas dépasser ${DESCRIPTION_MAX_LENGTH} caractères (actuellement ${val.length})`;
 			}
 			return true;
 		},

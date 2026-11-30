@@ -232,7 +232,7 @@ export const Courses: CollectionConfig = {
 								],
 							},
 						},
-						standardFields.longDescription,
+						standardFields.description,
 						{
 							name: "link",
 							type: "text",
