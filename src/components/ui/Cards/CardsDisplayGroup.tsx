@@ -52,6 +52,7 @@ export default function CardsDisplayGroup({
 									themes={course.themes}
 									redirect={buildCourseRedirect(course)}
 									titleAs={titleAs}
+									commission={course.commissionSummary}
 								/>
 							</div>
 						))}

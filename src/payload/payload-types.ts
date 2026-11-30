@@ -72,6 +72,7 @@ export interface Config {
 		"page-sections": PageSection;
 		"practical-guides": PracticalGuide;
 		courses: Course;
+		commissions: Commission;
 		news: News;
 		journeys: Journey;
 		"practical-guide-views": PracticalGuideView;
@@ -95,6 +96,9 @@ export interface Config {
 	collectionsJoins: {
 		"practical-guides": {
 			relatedPracticalGuides: "practical-guides";
+		};
+		commissions: {
+			relatedCourses: "courses";
 		};
 		personas: {
 			relatedPracticalGuides: "practical-guides";
@@ -121,6 +125,7 @@ export interface Config {
 			| PracticalGuidesSelect<false>
 			| PracticalGuidesSelect<true>;
 		courses: CoursesSelect<false> | CoursesSelect<true>;
+		commissions: CommissionsSelect<false> | CommissionsSelect<true>;
 		news: NewsSelect<false> | NewsSelect<true>;
 		journeys: JourneysSelect<false> | JourneysSelect<true>;
 		"practical-guide-views":
@@ -159,12 +164,14 @@ export interface Config {
 		menu: Menu;
 		home: Home;
 		footer: Footer;
+		"courses-page": CoursesPage;
 		"simplified-content-generator": SimplifiedContentGenerator;
 	};
 	globalsSelect: {
 		menu: MenuSelect<false> | MenuSelect<true>;
 		home: HomeSelect<false> | HomeSelect<true>;
 		footer: FooterSelect<false> | FooterSelect<true>;
+		"courses-page": CoursesPageSelect<false> | CoursesPageSelect<true>;
 		"simplified-content-generator":
 			| SimplifiedContentGeneratorSelect<false>
 			| SimplifiedContentGeneratorSelect<true>;
@@ -516,6 +523,9 @@ export interface Course {
 	 * Titre affiché sur les cartes des formations (page « Formations », recherche, recommandations…). Par défaut identique au titre : laissez vide ou inchangé pour qu'il suive le titre.
 	 */
 	simplifiedTitle?: string | null;
+	/**
+	 * Description courte affichée sur les cartes (120 caractères max)
+	 */
 	description: string;
 	/**
 	 * Facultatif. Laissez vide quand la formation est proposée par plusieurs organismes : leurs liens vont dans le contenu.
@@ -527,10 +537,6 @@ export interface Course {
 	 * Non affiché sur le site pour l'instant.
 	 */
 	certifying?: ("yes" | "no") | null;
-	/**
-	 * Non affiché sur le site pour l'instant.
-	 */
-	compliantWithGuidelines?: boolean | null;
 	content?: {
 		root: {
 			type: string;
@@ -575,6 +581,10 @@ export interface Course {
 	conditions: (number | Condition)[];
 	persona: (number | Persona)[];
 	themes: (number | Theme)[];
+	/**
+	 * Commission qui a évalué la formation : son badge s'affiche sur la carte et la page de la formation.
+	 */
+	commission?: (number | null) | Commission;
 	updatedAt: string;
 	createdAt: string;
 	_status?: ("draft" | "published") | null;
@@ -682,6 +692,55 @@ export interface Theme {
 		hasNextPage?: boolean;
 		totalDocs?: number;
 	};
+	relatedCourses?: {
+		docs?: (number | Course)[];
+		hasNextPage?: boolean;
+		totalDocs?: number;
+	};
+	updatedAt: string;
+	createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "commissions".
+ */
+export interface Commission {
+	id: number;
+	_order?: string | null;
+	/**
+	 * Affiché dans le badge des formations évaluées et dans le filtre du catalogue.
+	 */
+	title: string;
+	/**
+	 * Affichée dans l'infobulle du badge et sur la page de la formation (120 caractères max).
+	 */
+	description: string;
+	color:
+		| "green-tilleul-verveine"
+		| "green-bourgeon"
+		| "green-emeraude"
+		| "green-menthe"
+		| "green-archipel"
+		| "blue-ecume"
+		| "blue-cumulus"
+		| "purple-glycine"
+		| "pink-macaron"
+		| "pink-tuile"
+		| "yellow-tournesol"
+		| "yellow-moutarde"
+		| "orange-terre-battue"
+		| "brown-cafe-creme"
+		| "brown-caramel"
+		| "brown-opera"
+		| "beige-gris-galet";
+	/**
+	 * Page ouverte par le lien « En savoir plus ». Sans page publiée, le lien n'est pas affiché.
+	 */
+	page?: (number | null) | Page;
+	/**
+	 * Utilisé dans l'URL du catalogue filtré par commission. Laissez vide pour le générer à partir du nom.
+	 */
+	slug: string;
 	relatedCourses?: {
 		docs?: (number | Course)[];
 		hasNextPage?: boolean;
@@ -932,7 +991,7 @@ export interface User {
 	id: number;
 	firstName?: string | null;
 	lastName?: string | null;
-	role: "admin" | "editor";
+	role: "admin" | "editor" | "courses-team";
 	updatedAt: string;
 	createdAt: string;
 	email: string;
@@ -1052,6 +1111,10 @@ export interface PayloadLockedDocument {
 		| ({
 				relationTo: "courses";
 				value: number | Course;
+		  } | null)
+		| ({
+				relationTo: "commissions";
+				value: number | Commission;
 		  } | null)
 		| ({
 				relationTo: "news";
@@ -1325,7 +1388,6 @@ export interface CoursesSelect<T extends boolean = true> {
 	format?: T;
 	duration?: T;
 	certifying?: T;
-	compliantWithGuidelines?: T;
 	content?: T;
 	meta?:
 		| T
@@ -1343,9 +1405,25 @@ export interface CoursesSelect<T extends boolean = true> {
 	conditions?: T;
 	persona?: T;
 	themes?: T;
+	commission?: T;
 	updatedAt?: T;
 	createdAt?: T;
 	_status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "commissions_select".
+ */
+export interface CommissionsSelect<T extends boolean = true> {
+	_order?: T;
+	title?: T;
+	description?: T;
+	color?: T;
+	page?: T;
+	slug?: T;
+	relatedCourses?: T;
+	updatedAt?: T;
+	createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1676,10 +1754,6 @@ export interface Menu {
 			visible?: boolean | null;
 		};
 		practicalGuides: {
-			title: string;
-			visible?: boolean | null;
-		};
-		courses: {
 			title: string;
 			visible?: boolean | null;
 		};
@@ -2089,6 +2163,165 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses-page".
+ */
+export interface CoursesPage {
+	id: number;
+	header: {
+		title: string;
+		description: string;
+		/**
+		 * Facultative : sans image, le texte occupe toute la largeur.
+		 */
+		image?: (number | null) | Media;
+		primaryLink: {
+			label: string;
+			link: {
+				type: "reference" | "internal" | "external";
+				reference?:
+					| ({
+							relationTo: "pages";
+							value: number | Page;
+					  } | null)
+					| ({
+							relationTo: "practical-guides";
+							value: number | PracticalGuide;
+					  } | null)
+					| ({
+							relationTo: "courses";
+							value: number | Course;
+					  } | null);
+				/**
+				 * Chemin d'une page du site, par exemple /a-propos/cra.
+				 */
+				internalUrl?: string | null;
+				/**
+				 * Adresse complète, par exemple https://exemple.fr. S'ouvre dans un nouvel onglet.
+				 */
+				externalUrl?: string | null;
+			};
+		};
+		/**
+		 * Facultatif : renseignez le texte du bouton pour l'afficher et choisir sa cible.
+		 */
+		secondaryLink?: {
+			label?: string | null;
+			link?: {
+				type: "reference" | "internal" | "external";
+				reference?:
+					| ({
+							relationTo: "pages";
+							value: number | Page;
+					  } | null)
+					| ({
+							relationTo: "practical-guides";
+							value: number | PracticalGuide;
+					  } | null)
+					| ({
+							relationTo: "courses";
+							value: number | Course;
+					  } | null);
+				/**
+				 * Chemin d'une page du site, par exemple /a-propos/cra.
+				 */
+				internalUrl?: string | null;
+				/**
+				 * Adresse complète, par exemple https://exemple.fr. S'ouvre dans un nouvel onglet.
+				 */
+				externalUrl?: string | null;
+			};
+		};
+	};
+	platforms: {
+		title: string;
+		description: string;
+		/**
+		 * La première carte est mise en avant : image et texte à parts égales, avec un bouton. Les suivantes s'affichent en dessous, avec l'image en entier à gauche du texte et un lien.
+		 */
+		cards: {
+			/**
+			 * Nom de l'organisme (ex : Campus du GNCRA)
+			 */
+			badge?: string | null;
+			title: string;
+			description: string;
+			/**
+			 * Facultative : une illustration par défaut est affichée en son absence
+			 */
+			image?: (number | null) | Media;
+			link: {
+				label: string;
+				/**
+				 * Lien interne (ex : /formations) ou externe (ex : https://...)
+				 */
+				url: string;
+			};
+			id?: string | null;
+		}[];
+	};
+	selection: {
+		title: string;
+		description: string;
+		/**
+		 * Les étapes sont numérotées automatiquement dans l'ordre de la liste.
+		 */
+		steps: {
+			title: string;
+			description: string;
+			id?: string | null;
+		}[];
+		/**
+		 * Facultatif : le bouton n'est affiché que si le texte et l'URL sont renseignés.
+		 */
+		link?: {
+			label?: string | null;
+			/**
+			 * Lien interne (ex : /formations) ou externe (ex : https://...)
+			 */
+			url?: string | null;
+		};
+	};
+	catalogue?: {
+		/**
+		 * Deux ou trois lignes pour présenter le catalogue. Restez court : les formations doivent rester visibles sans faire défiler la page.
+		 */
+		intro?: string | null;
+		/**
+		 * Facultatif : renseignez le texte du lien pour l'afficher et choisir sa cible.
+		 */
+		moreLink?: {
+			label?: string | null;
+			link?: {
+				type: "reference" | "internal" | "external";
+				reference?:
+					| ({
+							relationTo: "pages";
+							value: number | Page;
+					  } | null)
+					| ({
+							relationTo: "practical-guides";
+							value: number | PracticalGuide;
+					  } | null)
+					| ({
+							relationTo: "courses";
+							value: number | Course;
+					  } | null);
+				/**
+				 * Chemin d'une page du site, par exemple /a-propos/cra.
+				 */
+				internalUrl?: string | null;
+				/**
+				 * Adresse complète, par exemple https://exemple.fr. S'ouvre dans un nouvel onglet.
+				 */
+				externalUrl?: string | null;
+			};
+		};
+	};
+	updatedAt?: string | null;
+	createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "simplified-content-generator".
  */
 export interface SimplifiedContentGenerator {
@@ -2141,12 +2374,6 @@ export interface MenuSelect<T extends boolean = true> {
 							visible?: T;
 					  };
 				practicalGuides?:
-					| T
-					| {
-							title?: T;
-							visible?: T;
-					  };
-				courses?:
 					| T
 					| {
 							title?: T;
@@ -2429,6 +2656,106 @@ export interface FooterSelect<T extends boolean = true> {
 		| {
 				title?: T;
 				content?: T;
+		  };
+	updatedAt?: T;
+	createdAt?: T;
+	globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses-page_select".
+ */
+export interface CoursesPageSelect<T extends boolean = true> {
+	header?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+				primaryLink?:
+					| T
+					| {
+							label?: T;
+							link?:
+								| T
+								| {
+										type?: T;
+										reference?: T;
+										internalUrl?: T;
+										externalUrl?: T;
+								  };
+					  };
+				secondaryLink?:
+					| T
+					| {
+							label?: T;
+							link?:
+								| T
+								| {
+										type?: T;
+										reference?: T;
+										internalUrl?: T;
+										externalUrl?: T;
+								  };
+					  };
+		  };
+	platforms?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				cards?:
+					| T
+					| {
+							badge?: T;
+							title?: T;
+							description?: T;
+							image?: T;
+							link?:
+								| T
+								| {
+										label?: T;
+										url?: T;
+								  };
+							id?: T;
+					  };
+		  };
+	selection?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				steps?:
+					| T
+					| {
+							title?: T;
+							description?: T;
+							id?: T;
+					  };
+				link?:
+					| T
+					| {
+							label?: T;
+							url?: T;
+					  };
+		  };
+	catalogue?:
+		| T
+		| {
+				intro?: T;
+				moreLink?:
+					| T
+					| {
+							label?: T;
+							link?:
+								| T
+								| {
+										type?: T;
+										reference?: T;
+										internalUrl?: T;
+										externalUrl?: T;
+								  };
+					  };
 		  };
 	updatedAt?: T;
 	createdAt?: T;

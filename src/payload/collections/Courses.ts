@@ -166,6 +166,7 @@ export const courseCardSelect = {
 	duration: true,
 	themes: true,
 	conditions: true,
+	commission: true,
 	image: true,
 	imageBanner: true,
 	_status: true,
@@ -231,7 +232,7 @@ export const Courses: CollectionConfig = {
 								],
 							},
 						},
-						standardFields.longDescription,
+						standardFields.description,
 						{
 							name: "link",
 							type: "text",
@@ -277,15 +278,6 @@ export const Courses: CollectionConfig = {
 									},
 								},
 							],
-						},
-						{
-							name: "compliantWithGuidelines",
-							type: "checkbox",
-							defaultValue: false,
-							label: { fr: "Conforme aux repères" },
-							admin: {
-								description: "Non affiché sur le site pour l'instant.",
-							},
 						},
 						{
 							...standardFields.wysiwyg,
@@ -394,6 +386,18 @@ export const Courses: CollectionConfig = {
 			label: { fr: "Thèmes" },
 			admin: {
 				position: "sidebar",
+			},
+		},
+		{
+			name: "commission",
+			type: "relationship",
+			required: false,
+			relationTo: "commissions",
+			label: { fr: "Commission" },
+			admin: {
+				position: "sidebar",
+				description:
+					"Commission qui a évalué la formation : son badge s'affiche sur la carte et la page de la formation.",
 			},
 		},
 	],

@@ -14,6 +14,7 @@ import {
 } from "~/utils/courses";
 import { slugify } from "~/utils/tools";
 import type { CoursesImportReport, ImportedCourse } from "./coursesImportTypes";
+import { DESCRIPTION_MAX_LENGTH } from "../fields/standards";
 
 export type ImportSource = {
 	name: string;
@@ -294,6 +295,10 @@ export async function importCourses({
 
 		const description = asTrimmedString(entry.description);
 		if (description) fields.description = description;
+		if (description && description.length > DESCRIPTION_MAX_LENGTH)
+			warnings.push(
+				`Description de ${description.length} caractères : à raccourcir à ${DESCRIPTION_MAX_LENGTH} avant publication.`,
+			);
 		const link = asTrimmedString(entry.link);
 		if (link) fields.link = link;
 

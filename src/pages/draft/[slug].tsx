@@ -12,6 +12,7 @@ import { onlyPublished, resolveRelations } from "~/server/api/trpc";
 import type { AugmentedPracticalGuide } from "~/server/api/routers/practical-guides";
 import type { AugmentedPage } from "~/server/api/routers/pages";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
+import { withCommissionSummaries } from "~/server/api/routers/commissions";
 import type { Condition, Media, Persona, Theme } from "~/payload/payload-types";
 import { populated } from "~/utils/tools";
 import ErrorPage from "~/components/ui/ErrorPage/ErrorPage";
@@ -103,7 +104,11 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 	const { payload, user } = await getAuthenticatedPayloadUser(ctx);
 
 	const role = (user as { role?: string } | null)?.role;
-	if (role !== "admin" && role !== "editor") {
+	const canPreview =
+		role === "admin" ||
+		role === "editor" ||
+		(role === "courses-team" && collection === "courses");
+	if (!canPreview) {
 		ctx.res.statusCode = 404;
 		return { props: { isNotFound: true } };
 	}
@@ -167,11 +172,13 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 				return { props: { isNotFound: true } };
 			}
 
+			const [withSummary] = await withCommissionSummaries(payload, [course]);
+
 			return {
 				props: {
 					kind: "course",
 					course: {
-						...course,
+						...withSummary,
 						conditions: populated<Condition>(course.conditions),
 						persona: populated<Persona>(course.persona),
 						themes: populated<Theme>(course.themes),
@@ -205,7 +212,10 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 		const augmented = {
 			...guideWithoutJoin,
 			themes: await resolveRelations(guide.themes, "themes"),
-			courses: onlyPublished(await resolveRelations(guide.courses, "courses")),
+			courses: await withCommissionSummaries(
+				payload,
+				onlyPublished(await resolveRelations(guide.courses, "courses")),
+			),
 			"practical-guides": await resolveRelations(
 				guide["practical-guides"],
 				"practical-guides",

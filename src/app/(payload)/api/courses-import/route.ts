@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
 	if (!user) {
 		return NextResponse.json({ error: "Non connecté" }, { status: 401 });
 	}
-	if (user.role !== "admin" && user.role !== "editor") {
+	if (!["admin", "editor", "courses-team"].includes(user.role)) {
 		return NextResponse.json({ error: "Non autorisé" }, { status: 403 });
 	}
 

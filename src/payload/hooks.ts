@@ -10,6 +10,10 @@ export const isAdmin = ({ req }: { req: PayloadRequest }) => {
 	return user.role === "admin";
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const isCoursesTeam = (user: any): boolean =>
+	user?.role === "courses-team";
+
 // Used as `admin.hidden`; Payload narrows `user` differently for collections
 // (ClientUser, never null) vs globals (User | null), so we accept either.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
