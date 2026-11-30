@@ -103,7 +103,11 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 	const { payload, user } = await getAuthenticatedPayloadUser(ctx);
 
 	const role = (user as { role?: string } | null)?.role;
-	if (role !== "admin" && role !== "editor") {
+	const canPreview =
+		role === "admin" ||
+		role === "editor" ||
+		(role === "courses-team" && collection === "courses");
+	if (!canPreview) {
 		ctx.res.statusCode = 404;
 		return { props: { isNotFound: true } };
 	}
