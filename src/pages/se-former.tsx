@@ -125,6 +125,7 @@ export default function SeFormer({ coursesPage, headerLinks }: Props) {
 					</div>
 				</section>
 				<section
+					id="selection"
 					aria-labelledby={selectionTitleId}
 					className={classes.coloredContainer}
 				>

@@ -22,7 +22,7 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
       VALUES (1, m."id", item_id, m."title", 'submenu');
     INSERT INTO "menu_items_children" ("_order", "_parent_id", "id", "title", "link_type", "link_internal_url", "link_external_url") VALUES
       (1, item_id, ${rowId}, 'Présentation', 'internal', '/se-former', NULL),
-      (2, item_id, ${rowId}, 'Les formations', 'internal', '/formations', NULL),
+      (2, item_id, ${rowId}, 'Catalogue des formations', 'internal', '/formations', NULL),
       (3, item_id, ${rowId}, 'Le Campus GNCRA', 'external', NULL, 'https://campus.gncra.fr/'),
       (4, item_id, ${rowId}, 'PASS Autisme', 'external', NULL, 'https://cra-paca.centredoc.fr/');
   END $$;

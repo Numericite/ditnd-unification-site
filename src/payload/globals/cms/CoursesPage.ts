@@ -231,6 +231,45 @@ export const CMSCoursesPage: GlobalConfig = {
 						}),
 					],
 				},
+				{
+					label: "Catalogue",
+					name: "catalogue",
+					description:
+						"Haut de la page « Catalogue des formations » (/formations), au-dessus des filtres et des résultats.",
+					fields: [
+						{
+							name: "intro",
+							type: "textarea",
+							label: { fr: "Texte d'introduction" },
+							admin: {
+								description:
+									"Deux ou trois lignes pour présenter le catalogue. Restez court : les formations doivent rester visibles sans faire défiler la page.",
+							},
+						},
+						{
+							name: "moreLink",
+							type: "group",
+							label: { fr: "Lien sous l'introduction" },
+							admin: {
+								description:
+									"Facultatif : renseignez le texte du lien pour l'afficher et choisir sa cible.",
+							},
+							fields: [
+								{
+									name: "label",
+									type: "text",
+									label: { fr: "Texte du lien" },
+								},
+								{
+									...menuLinkField,
+									admin: {
+										condition: (_, siblingData) => Boolean(siblingData?.label),
+									},
+								},
+							],
+						},
+					],
+				},
 			],
 		},
 	],

@@ -91,6 +91,14 @@ export default async function coursesPageTask(
 					url: "/formations",
 				},
 			},
+			catalogue: {
+				intro:
+					"Des formations sur l'autisme et les troubles du neurodéveloppement, proposées par des organismes de formation et évaluées par une commission. Filtrez-les par trouble, thématique, public, format ou commission.",
+				moreLink: {
+					label: "Comment sont sélectionnées les formations ?",
+					link: { type: "internal", internalUrl: "/se-former#selection" },
+				},
+			},
 		},
 	});
 

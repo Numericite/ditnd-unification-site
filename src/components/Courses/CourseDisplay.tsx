@@ -106,7 +106,7 @@ export default function CourseDisplay({ course }: Props) {
 						segments={[
 							{ label: "Me former", linkProps: { href: "/se-former" } },
 							{
-								label: "Les formations",
+								label: "Catalogue des formations",
 								linkProps: { href: "/formations" },
 							},
 						]}

@@ -14,7 +14,11 @@ const input: SitePlanInput = {
 			title: "Me former",
 			children: [
 				{ title: "Présentation", href: "/se-former", external: false },
-				{ title: "Les formations", href: "/formations", external: false },
+				{
+					title: "Catalogue des formations",
+					href: "/formations",
+					external: false,
+				},
 			],
 		},
 		{

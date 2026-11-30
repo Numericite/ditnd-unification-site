@@ -523,6 +523,9 @@ export interface Course {
 	 * Titre affiché sur les cartes des formations (page « Formations », recherche, recommandations…). Par défaut identique au titre : laissez vide ou inchangé pour qu'il suive le titre.
 	 */
 	simplifiedTitle?: string | null;
+	/**
+	 * Description courte affichée sur les cartes (120 caractères max)
+	 */
 	description: string;
 	/**
 	 * Facultatif. Laissez vide quand la formation est proposée par plusieurs organismes : leurs liens vont dans le contenu.
@@ -2283,6 +2286,42 @@ export interface CoursesPage {
 			url?: string | null;
 		};
 	};
+	catalogue?: {
+		/**
+		 * Deux ou trois lignes pour présenter le catalogue. Restez court : les formations doivent rester visibles sans faire défiler la page.
+		 */
+		intro?: string | null;
+		/**
+		 * Facultatif : renseignez le texte du lien pour l'afficher et choisir sa cible.
+		 */
+		moreLink?: {
+			label?: string | null;
+			link?: {
+				type: "reference" | "internal" | "external";
+				reference?:
+					| ({
+							relationTo: "pages";
+							value: number | Page;
+					  } | null)
+					| ({
+							relationTo: "practical-guides";
+							value: number | PracticalGuide;
+					  } | null)
+					| ({
+							relationTo: "courses";
+							value: number | Course;
+					  } | null);
+				/**
+				 * Chemin d'une page du site, par exemple /a-propos/cra.
+				 */
+				internalUrl?: string | null;
+				/**
+				 * Adresse complète, par exemple https://exemple.fr. S'ouvre dans un nouvel onglet.
+				 */
+				externalUrl?: string | null;
+			};
+		};
+	};
 	updatedAt?: string | null;
 	createdAt?: string | null;
 }
@@ -2703,6 +2742,24 @@ export interface CoursesPageSelect<T extends boolean = true> {
 					| {
 							label?: T;
 							url?: T;
+					  };
+		  };
+	catalogue?:
+		| T
+		| {
+				intro?: T;
+				moreLink?:
+					| T
+					| {
+							label?: T;
+							link?:
+								| T
+								| {
+										type?: T;
+										reference?: T;
+										internalUrl?: T;
+										externalUrl?: T;
+								  };
 					  };
 		  };
 	updatedAt?: T;
