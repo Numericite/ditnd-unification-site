@@ -932,7 +932,7 @@ export interface User {
 	id: number;
 	firstName?: string | null;
 	lastName?: string | null;
-	role: "admin" | "editor";
+	role: "admin" | "editor" | "courses-team";
 	updatedAt: string;
 	createdAt: string;
 	email: string;

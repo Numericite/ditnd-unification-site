@@ -37,6 +37,7 @@ export const Users: CollectionConfig = {
 			options: [
 				{ label: "Admin", value: "admin" },
 				{ label: "Editor", value: "editor" },
+				{ label: "Pôle formations", value: "courses-team" },
 			],
 			required: true,
 			defaultValue: "editor",
