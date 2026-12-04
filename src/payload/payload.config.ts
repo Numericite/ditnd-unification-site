@@ -15,6 +15,7 @@ import { searchPlugin } from "@payloadcms/plugin-search";
 import { seoPlugin } from "@payloadcms/plugin-seo";
 import { beforeSyncPracticalGuide } from "./search";
 import { mdaRedirectsPlugin } from "./plugins/redirects";
+import { coursesTeamPlugin } from "./plugins/coursesTeam";
 
 import { Users } from "./collections/Users";
 import { Personas } from "./collections/Personas";
@@ -335,5 +336,6 @@ export default buildConfig({
 				region: process.env.S3_REGION || "",
 			},
 		}),
+		coursesTeamPlugin,
 	],
 });
