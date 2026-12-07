@@ -9,7 +9,7 @@ import SummaryContent from "../ui/CmsPage/SummaryContent";
 import { useSearchParams } from "next/navigation";
 import { EmptyScreenZone } from "../ui/EmptyScreenZone";
 import PersonaContent from "../ui/PersonaPage/PersonaContent";
-import InfoOrCoursesButtons from "../ui/PersonaPage/InfoOrCoursesButtons";
+import InfoOrCoursesTabs from "../ui/PersonaPage/InfoOrCoursesTabs";
 
 export default function PersonaDisplay({
 	journey,
@@ -62,67 +62,74 @@ export default function PersonaDisplay({
 		text: chap.name,
 	}));
 
-	return (
+	const content = (
 		<>
-			{infoButtonDisplay && (
-				<InfoOrCoursesButtons
-					viewCourses={viewCourses}
-					setViewCourses={setViewCourses}
-				/>
+			<h2>{`${viewCourses ? "Formations" : "Fiches pratiques"}`}</h2>
+			{(viewCourses
+				? journey.courseDescription
+				: journey.practicalGuideDescription) && (
+				<p className={cx(fr.cx("fr-text--md"), classes.tabDescription)}>
+					{viewCourses
+						? journey.courseDescription
+						: journey.practicalGuideDescription}
+				</p>
 			)}
-			<div className={fr.cx("fr-container", "fr-py-4w")}>
-				<h2>{`${viewCourses ? "Formations" : "Fiches pratiques"}`}</h2>
-				{(viewCourses
-					? journey.courseDescription
-					: journey.practicalGuideDescription) && (
-					<p className={cx(fr.cx("fr-text--md"), classes.tabDescription)}>
+			<div className={fr.cx("fr-grid-row", "fr-grid-row--gutters")}>
+				<SummaryContent
+					className={cx(classes.whiteSummarySticky)}
+					title="Chapitrages"
+					menuLinks={chapterLinks ?? []}
+					as="h3"
+				/>
+				<div className={fr.cx("fr-col-12", "fr-col-lg-8")}>
+					<SearchBarUI value={query} onClick={(query) => setQuery(query)} />
+					<div aria-live="polite" aria-atomic="false">
 						{viewCourses
-							? journey.courseDescription
-							: journey.practicalGuideDescription}
-					</p>
-				)}
-				<div className={fr.cx("fr-grid-row", "fr-grid-row--gutters")}>
-					<SummaryContent
-						className={cx(classes.whiteSummarySticky)}
-						title="Chapitrages"
-						menuLinks={chapterLinks ?? []}
-						as="h3"
-					/>
-					<div className={fr.cx("fr-col-12", "fr-col-lg-8")}>
-						<SearchBarUI value={query} onClick={(query) => setQuery(query)} />
-						<div aria-live="polite" aria-atomic="false">
-							{viewCourses
-								? currentList.map((chap) => (
-										<div key={`Course ${chap.name}`}>
-											<PersonaContent
-												courses={chap.courses}
-												chapterName={chap.name}
-												viewCourse={viewCourses}
-											/>
-										</div>
-									))
-								: currentList.map((chap) => (
-										<div key={`Guides ${chap.name}`}>
-											<PersonaContent
-												guides={chap.guides}
-												chapterName={chap.name}
-												viewCourse={viewCourses}
-												from={from}
-											/>
-										</div>
-									))}
-							{chapterLinks.length === 0 && (
-								<div
-									className={fr.cx("fr-my-2w")}
-									role="alert"
-									aria-live="assertive"
-								>{`Aucune ${viewCourses ? "formation" : "fiche pratique"} trouvée`}</div>
-							)}
-						</div>
+							? currentList.map((chap) => (
+									<div key={`Course ${chap.name}`}>
+										<PersonaContent
+											courses={chap.courses}
+											chapterName={chap.name}
+											viewCourse={viewCourses}
+										/>
+									</div>
+								))
+							: currentList.map((chap) => (
+									<div key={`Guides ${chap.name}`}>
+										<PersonaContent
+											guides={chap.guides}
+											chapterName={chap.name}
+											viewCourse={viewCourses}
+											from={from}
+										/>
+									</div>
+								))}
+						{chapterLinks.length === 0 && (
+							<div
+								className={fr.cx("fr-my-2w")}
+								role="alert"
+								aria-live="assertive"
+							>{`Aucune ${viewCourses ? "formation" : "fiche pratique"} trouvée`}</div>
+						)}
 					</div>
 				</div>
 			</div>
 		</>
+	);
+
+	return (
+		<div className={fr.cx("fr-container", "fr-py-4w")}>
+			{infoButtonDisplay ? (
+				<InfoOrCoursesTabs
+					viewCourses={viewCourses}
+					setViewCourses={setViewCourses}
+				>
+					{content}
+				</InfoOrCoursesTabs>
+			) : (
+				content
+			)}
+		</div>
 	);
 }
 
