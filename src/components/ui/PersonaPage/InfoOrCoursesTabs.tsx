@@ -73,6 +73,11 @@ const useStyles = tss.withName({ InfoOrCoursesTabs }).create({
 			boxShadow: `0 2px 0 -1px ${fr.colors.decisions.background.default.grey.default}`,
 		},
 		".fr-tabs__tab:not([aria-selected=true])": {
+			height: "auto",
+			minHeight: "5.75rem",
+			alignSelf: "flex-end",
+			paddingTop: fr.spacing("5v"),
+			paddingBottom: fr.spacing("5v"),
 			backgroundColor: fr.colors.decisions.background.alt.blueFrance.default,
 			"--hover": fr.colors.decisions.background.alt.blueFrance.hover,
 			"--active": fr.colors.decisions.background.alt.blueFrance.active,
