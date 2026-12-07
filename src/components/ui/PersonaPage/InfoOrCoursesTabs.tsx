@@ -1,18 +1,10 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import Tabs from "@codegouvfr/react-dsfr/Tabs";
-import {
-	type Dispatch,
-	type KeyboardEvent,
-	type ReactNode,
-	type SetStateAction,
-	useEffect,
-	useRef,
-} from "react";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { tss } from "tss-react/dsfr";
 
 const INFO_TAB_ID = "je-m-informe";
 const COURSES_TAB_ID = "je-me-forme";
-const TABS_NAVIGATION_KEYS = ["ArrowRight", "ArrowLeft", "Home", "End"];
 
 export default function InfoOrCoursesTabs({
 	viewCourses,
@@ -24,19 +16,6 @@ export default function InfoOrCoursesTabs({
 	children: ReactNode;
 }) {
 	const { classes } = useStyles();
-	const tabsRef = useRef<HTMLDivElement>(null);
-
-	// react-dsfr met tabIndex={-1} sur l'onglet non sélectionné (navigation aux
-	// flèches) et le réécrit à chaque changement d'onglet : on le rend aussi
-	// atteignable avec la touche Tab.
-	useEffect(() => {
-		for (const tab of tabsRef.current?.querySelectorAll<HTMLButtonElement>(
-			".fr-tabs__tab",
-		) ?? []) {
-			tab.tabIndex = 0;
-		}
-	}, [viewCourses]);
-
 	const tabLabel = (title: string, subtitle: string) => (
 		<span className={classes.label}>
 			<span className={classes.title}>{title}</span>
@@ -44,44 +23,27 @@ export default function InfoOrCoursesTabs({
 		</span>
 	);
 
-	// Pour toute autre touche que les flèches, Début et Fin, le gestionnaire
-	// clavier de react-dsfr clique et remet le focus sur l'onglet sélectionné :
-	// Entrée sur l'autre onglet ne l'activait pas et Tab ne pouvait pas l'atteindre.
-	const keepNativeKeys = (event: KeyboardEvent<HTMLDivElement>) => {
-		if (
-			!TABS_NAVIGATION_KEYS.includes(event.key) &&
-			(event.target as HTMLElement).closest(".fr-tabs__list")
-		) {
-			event.stopPropagation();
-		}
-	};
-
 	return (
-		<div onKeyDownCapture={keepNativeKeys}>
-			<Tabs
-				ref={tabsRef}
-				className={classes.tabs}
-				label="Type de contenu du parcours"
-				selectedTabId={viewCourses ? COURSES_TAB_ID : INFO_TAB_ID}
-				onTabChange={(tabId: string) =>
-					setViewCourses(tabId === COURSES_TAB_ID)
-				}
-				tabs={[
-					{
-						tabId: INFO_TAB_ID,
-						label: tabLabel("Je m'informe", "Fiches pratiques"),
-						iconId: "fr-icon-article-line",
-					},
-					{
-						tabId: COURSES_TAB_ID,
-						label: tabLabel("Je me forme", "Formations"),
-						iconId: "fr-icon-school-line",
-					},
-				]}
-			>
-				{children}
-			</Tabs>
-		</div>
+		<Tabs
+			className={classes.tabs}
+			label="Type de contenu du parcours"
+			selectedTabId={viewCourses ? COURSES_TAB_ID : INFO_TAB_ID}
+			onTabChange={(tabId: string) => setViewCourses(tabId === COURSES_TAB_ID)}
+			tabs={[
+				{
+					tabId: INFO_TAB_ID,
+					label: tabLabel("Je m'informe", "Fiches pratiques"),
+					iconId: "fr-icon-article-line",
+				},
+				{
+					tabId: COURSES_TAB_ID,
+					label: tabLabel("Je me forme", "Formations"),
+					iconId: "fr-icon-school-line",
+				},
+			]}
+		>
+			{children}
+		</Tabs>
 	);
 }
 
