@@ -48,7 +48,7 @@ export default function PersonaDisplay({
 
 	const guides = filteredChapters.filter((chap) => chap.guides.length > 0);
 
-	const infoButtonDisplay = useMemo(() => courses.length !== 0, []);
+	const showTabs = useMemo(() => courses.length !== 0, []);
 
 	if (!filteredChapters || filteredChapters.length === 0)
 		return <EmptyScreenZone>Parcours introuvable</EmptyScreenZone>;
@@ -62,7 +62,7 @@ export default function PersonaDisplay({
 		text: chap.name,
 	}));
 
-	const content = (
+	const journeyContent = (
 		<>
 			<h2>{`${viewCourses ? "Formations" : "Fiches pratiques"}`}</h2>
 			{(viewCourses
@@ -119,15 +119,15 @@ export default function PersonaDisplay({
 
 	return (
 		<div className={fr.cx("fr-container", "fr-py-4w")}>
-			{infoButtonDisplay ? (
+			{showTabs ? (
 				<InfoOrCoursesTabs
 					viewCourses={viewCourses}
 					setViewCourses={setViewCourses}
 				>
-					{content}
+					{journeyContent}
 				</InfoOrCoursesTabs>
 			) : (
-				content
+				journeyContent
 			)}
 		</div>
 	);
