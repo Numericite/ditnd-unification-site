@@ -127,6 +127,7 @@ const useStyles = tss.withName({ InfoOrCoursesTabs }).create({
 		},
 		[fr.breakpoints.down("md")]: {
 			".fr-tabs__tab": {
+				justifyContent: "center",
 				paddingLeft: fr.spacing("1w"),
 				paddingRight: fr.spacing("1w"),
 			},
