@@ -92,6 +92,9 @@ export default async function coursesPageTask(
 				},
 			},
 			catalogue: {
+				title: "Catalogue des formations",
+				metaDescription:
+					"Découvrez les formations sur l'autisme et ses troubles associés : sensibilisation, accompagnement, pratiques professionnelles.",
 				intro:
 					"Des formations sur l'autisme et les troubles du neurodéveloppement, proposées par des organismes de formation et évaluées par une commission. Filtrez-les par trouble, thématique, public, format ou commission.",
 				moreLink: {

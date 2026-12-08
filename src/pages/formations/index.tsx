@@ -25,6 +25,8 @@ import { type NavLink, resolveLinks } from "~/utils/menu";
 type CoursesPaginatedResult = PaginatedResult<AugmentedCourse>;
 
 type Props = {
+	title: string;
+	metaDescription: string;
 	intro: string | null;
 	moreLink: NavLink | null;
 	initialFilters: CoursesFiltersQuery;
@@ -34,6 +36,8 @@ type Props = {
 };
 
 export default function Courses({
+	title,
+	metaDescription,
 	intro,
 	moreLink,
 	initialFilters,
@@ -48,20 +52,14 @@ export default function Courses({
 	return (
 		<>
 			<Head>
-				<title>
-					Catalogue des formations sur l'autisme et ses troubles associés -
-					Maison de l'autisme
-				</title>
-				<meta
-					name="description"
-					content="Découvrez les formations sur l'autisme et ses troubles associés : sensibilisation, accompagnement, pratiques professionnelles."
-				/>
+				<title>{`${title} - Maison de l'autisme`}</title>
+				<meta name="description" content={metaDescription} />
 			</Head>
 			<div className={classes.header}>
 				<div className={fr.cx("fr-container")}>
 					<Breadcrumb
 						className={classes.breadcrumb}
-						currentPageLabel="Catalogue des formations"
+						currentPageLabel={title}
 						homeLinkProps={{
 							href: "/",
 						}}
@@ -69,7 +67,7 @@ export default function Courses({
 							{ label: "Me former", linkProps: { href: "/se-former" } },
 						]}
 					/>
-					<h1 className={classes.title}>Catalogue des formations</h1>
+					<h1 className={classes.title}>{title}</h1>
 					{intro && <p className={classes.intro}>{intro}</p>}
 					{moreLink &&
 						(moreLink.external ? (
@@ -197,6 +195,8 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 
 	return {
 		props: {
+			title: catalogue.title,
+			metaDescription: catalogue.metaDescription,
 			intro: catalogue?.intro?.trim() || null,
 			moreLink: catalogue?.moreLink?.label
 				? (resolveLinks([

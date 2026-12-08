@@ -235,8 +235,25 @@ export const CMSCoursesPage: GlobalConfig = {
 					label: "Catalogue",
 					name: "catalogue",
 					description:
-						"Haut de la page « Catalogue des formations » (/formations), au-dessus des filtres et des résultats.",
+						"Haut de la page du catalogue (/formations), au-dessus des filtres et des résultats.",
 					fields: [
+						{
+							...standardFields.title,
+							admin: {
+								description:
+									"Titre de la page, repris dans l'onglet du navigateur, les résultats des moteurs de recherche et le fil d'Ariane des fiches formation.",
+							},
+						},
+						{
+							name: "metaDescription",
+							type: "textarea",
+							required: true,
+							label: { fr: "Meta description" },
+							admin: {
+								description:
+									"Résumé affiché sous le titre dans les résultats des moteurs de recherche (environ 150 caractères).",
+							},
+						},
 						{
 							name: "intro",
 							type: "textarea",

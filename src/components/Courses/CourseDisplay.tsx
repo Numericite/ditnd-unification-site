@@ -13,6 +13,7 @@ import CommissionNotice from "./CommissionNotice";
 
 type Props = {
 	course: AugmentedCourse;
+	catalogueTitle: string;
 };
 
 type PracticalInfo = {
@@ -21,7 +22,7 @@ type PracticalInfo = {
 	values: (string | undefined)[];
 };
 
-export default function CourseDisplay({ course }: Props) {
+export default function CourseDisplay({ course, catalogueTitle }: Props) {
 	const { classes, cx } = useStyles();
 
 	const publishedAt = course.publishedAt ?? course.createdAt;
@@ -106,7 +107,7 @@ export default function CourseDisplay({ course }: Props) {
 						segments={[
 							{ label: "Me former", linkProps: { href: "/se-former" } },
 							{
-								label: "Catalogue des formations",
+								label: catalogueTitle,
 								linkProps: { href: "/formations" },
 							},
 						]}

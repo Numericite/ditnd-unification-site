@@ -2281,7 +2281,15 @@ export interface CoursesPage {
 			url?: string | null;
 		};
 	};
-	catalogue?: {
+	catalogue: {
+		/**
+		 * Titre de la page, repris dans l'onglet du navigateur, les résultats des moteurs de recherche et le fil d'Ariane des fiches formation.
+		 */
+		title: string;
+		/**
+		 * Résumé affiché sous le titre dans les résultats des moteurs de recherche (environ 150 caractères).
+		 */
+		metaDescription: string;
 		/**
 		 * Deux ou trois lignes pour présenter le catalogue. Restez court : les formations doivent rester visibles sans faire défiler la page.
 		 */
@@ -2742,6 +2750,8 @@ export interface CoursesPageSelect<T extends boolean = true> {
 	catalogue?:
 		| T
 		| {
+				title?: T;
+				metaDescription?: T;
 				intro?: T;
 				moreLink?:
 					| T
