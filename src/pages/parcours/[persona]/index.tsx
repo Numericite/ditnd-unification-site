@@ -9,7 +9,7 @@ import { PersonaTiles, type TagItem } from "~/components/HomePage/PersonaTiles";
 import ErrorPage from "~/components/ui/ErrorPage/ErrorPage";
 import PageContent from "~/components/ui/PageContent";
 import { legacyRedirect } from "~/server/redirects";
-import { ContactBanner } from "~/components/ui/ContactBanner";
+import { ContactBanner } from "~/components/ui/PersonaPage/ContactBanner";
 import { homeCMSStore, personStore, proStore, tdhStore } from "~/state/store";
 import { findHomeSection } from "~/utils/homeSections";
 import { personsAndProTiles } from "~/utils/pictograms";

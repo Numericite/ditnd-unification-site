@@ -3,12 +3,12 @@ import { tss } from "tss-react/dsfr";
 import Tile from "@codegouvfr/react-dsfr/Tile";
 import Button from "@codegouvfr/react-dsfr/Button";
 import type { HomeContactSection } from "~/payload/payload-types";
-import { PhoneSchedulePanel } from "./PhoneScheduleModal";
+import { PhoneSchedulePanel } from "~/components/ui/Contact/PhoneSchedulePanel";
 import {
 	PhoneStatusIndicator,
 	usePhoneStatus,
 	useSchedulePanel,
-} from "./PhoneStatus";
+} from "~/components/ui/Contact/PhoneStatus";
 import { contactPathStore } from "~/state/store";
 
 type Props = {

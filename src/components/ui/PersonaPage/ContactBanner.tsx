@@ -1,12 +1,12 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import Button from "@codegouvfr/react-dsfr/Button";
 import { tss } from "tss-react/dsfr";
-import { PhoneSchedulePanel } from "~/components/HomePage/PhoneScheduleModal";
+import { PhoneSchedulePanel } from "~/components/ui/Contact/PhoneSchedulePanel";
 import {
 	PhoneStatusIndicator,
 	usePhoneStatus,
 	useSchedulePanel,
-} from "~/components/HomePage/PhoneStatus";
+} from "~/components/ui/Contact/PhoneStatus";
 import type { HomeContactSection } from "~/payload/payload-types";
 import { contactPathStore } from "~/state/store";
 
