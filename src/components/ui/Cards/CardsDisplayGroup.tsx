@@ -1,7 +1,7 @@
 import type { AugmentedPracticalGuide } from "~/server/api/routers/practical-guides";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
 import type { PageCard } from "~/server/api/routers/pages";
-import { courseFormatLabel } from "~/utils/courses";
+import { courseCardDescription, courseFormatLabel } from "~/utils/courses";
 
 import { buildCourseRedirect } from "~/utils/tools";
 import CardDisplay from "./CardDisplay";
@@ -43,6 +43,7 @@ export default function CardsDisplayGroup({
 								<CardDisplay
 									{...course}
 									title={course.simplifiedTitle || course.title}
+									description={courseCardDescription(course)}
 									imageUrl={
 										course.image?.url ?? course.imageBanner?.url ?? undefined
 									}
