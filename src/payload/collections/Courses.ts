@@ -160,6 +160,7 @@ export const courseCardSelect = {
 	title: true,
 	simplifiedTitle: true,
 	description: true,
+	showDescriptionOnCard: true,
 	slug: true,
 	link: true,
 	format: true,
@@ -233,6 +234,16 @@ export const Courses: CollectionConfig = {
 							},
 						},
 						standardFields.description,
+						{
+							name: "showDescriptionOnCard",
+							type: "checkbox",
+							defaultValue: true,
+							label: { fr: "Afficher la description sur les cartes" },
+							admin: {
+								description:
+									"Décochez pour n'afficher que le titre et les étiquettes sur les cartes de la formation.",
+							},
+						},
 						{
 							name: "link",
 							type: "text",

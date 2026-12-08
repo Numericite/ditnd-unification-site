@@ -528,6 +528,10 @@ export interface Course {
 	 */
 	description: string;
 	/**
+	 * Décochez pour n'afficher que le titre et les étiquettes sur les cartes de la formation.
+	 */
+	showDescriptionOnCard?: boolean | null;
+	/**
 	 * Facultatif. Laissez vide quand la formation est proposée par plusieurs organismes : leurs liens vont dans le contenu.
 	 */
 	link?: string | null;
@@ -1384,6 +1388,7 @@ export interface CoursesSelect<T extends boolean = true> {
 	title?: T;
 	simplifiedTitle?: T;
 	description?: T;
+	showDescriptionOnCard?: T;
 	link?: T;
 	format?: T;
 	duration?: T;
