@@ -30,7 +30,6 @@ export const courseFormatLabel = (value: string | null | undefined) =>
 export const courseDurationLabel = (value: string | null | undefined) =>
 	COURSE_DURATIONS.find((duration) => duration.value === value)?.label;
 
-// Absent sur les formations enregistrées avant l'option : affichée par défaut.
 export const courseCardDescription = (course: {
 	description?: string | null;
 	showDescriptionOnCard?: boolean | null;
