@@ -1,14 +1,17 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import Button from "@codegouvfr/react-dsfr/Button";
 import { tss } from "tss-react/dsfr";
+import {
+	DEFAULT_PHONE_NUMBER,
+	getContactFormHref,
+	toTelHref,
+} from "~/components/ui/Contact/contactLinks";
 import { PhoneSchedulePanel } from "~/components/ui/Contact/PhoneSchedulePanel";
 import {
-	PhoneStatusIndicator,
-	usePhoneStatus,
+	PhoneStatusLine,
 	useSchedulePanel,
 } from "~/components/ui/Contact/PhoneStatus";
 import type { HomeContactSection } from "~/payload/payload-types";
-import { contactPathStore } from "~/state/store";
 
 type Props = {
 	contactCMS: HomeContactSection;
@@ -18,11 +21,8 @@ type Props = {
 export function ContactBanner({ contactCMS, className }: Props) {
 	const { classes, cx } = useStyles();
 	const { phone, contactForm } = contactCMS;
-	const { isOpen, currentSlotLabel, closedLabel } = usePhoneStatus(
-		phone.schedule,
-	);
 	const schedulePanel = useSchedulePanel();
-	const phoneNumber = phone.number ?? "0 800 71 40 40";
+	const phoneNumber = phone.number ?? DEFAULT_PHONE_NUMBER;
 
 	return (
 		<section className={cx(classes.root, className)}>
@@ -31,41 +31,30 @@ export function ContactBanner({ contactCMS, className }: Props) {
 			</h2>
 			<div className={classes.contact}>
 				<a
-					href={`tel:${phoneNumber.replace(/\s/g, "")}`}
+					href={toTelHref(phoneNumber)}
 					className={cx(fr.cx("fr-icon-phone-line"), classes.phoneNumber)}
 				>
 					{phoneNumber}
 				</a>
 				<div ref={schedulePanel.containerRef} className={classes.status}>
-					{isOpen !== null && (
-						<PhoneStatusIndicator
-							isOpen={isOpen}
-							label={isOpen ? currentSlotLabel : closedLabel}
-						/>
-					)}
-					<button
-						{...schedulePanel.buttonProps}
-						className={cx(
-							fr.cx("fr-btn", "fr-btn--sm", "fr-icon-information-line"),
-							"fr-btn--tertiary-no-outline",
-						)}
+					<PhoneStatusLine
+						schedule={phone.schedule}
+						schedulePanel={schedulePanel}
+						className={classes.statusLine}
 					/>
-					{schedulePanel.isOpen && (
-						<PhoneSchedulePanel
-							ref={schedulePanel.panelRef}
-							id={schedulePanel.panelId}
-							schedule={phone.schedule}
-							scheduleNote={phone.scheduleNote}
-							className={classes.schedulePanel}
-						/>
-					)}
+					<PhoneSchedulePanel
+						schedulePanel={schedulePanel}
+						schedule={phone.schedule}
+						scheduleNote={phone.scheduleNote}
+						className={classes.schedulePanel}
+					/>
 				</div>
 				<span aria-hidden="true" className={classes.separator} />
 				<Button
 					priority="secondary"
 					iconId="fr-icon-arrow-right-line"
 					iconPosition="right"
-					linkProps={{ href: contactForm?.url ?? contactPathStore.get() }}
+					linkProps={{ href: getContactFormHref(contactForm) }}
 				>
 					Nous contacter
 				</Button>
@@ -113,10 +102,10 @@ const useStyles = tss.withName({ ContactBanner }).create({
 	},
 	status: {
 		position: "relative",
-		display: "flex",
-		alignItems: "center",
-		gap: fr.spacing("1w"),
 		fontSize: "0.875rem",
+	},
+	statusLine: {
+		gap: fr.spacing("1w"),
 	},
 	schedulePanel: {
 		"&&": {

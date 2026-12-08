@@ -3,13 +3,16 @@ import { tss } from "tss-react/dsfr";
 import Tile from "@codegouvfr/react-dsfr/Tile";
 import Button from "@codegouvfr/react-dsfr/Button";
 import type { HomeContactSection } from "~/payload/payload-types";
+import {
+	DEFAULT_PHONE_NUMBER,
+	getContactFormHref,
+	toTelHref,
+} from "~/components/ui/Contact/contactLinks";
 import { PhoneSchedulePanel } from "~/components/ui/Contact/PhoneSchedulePanel";
 import {
-	PhoneStatusIndicator,
-	usePhoneStatus,
+	PhoneStatusLine,
 	useSchedulePanel,
 } from "~/components/ui/Contact/PhoneStatus";
-import { contactPathStore } from "~/state/store";
 
 type Props = {
 	contactCMS: HomeContactSection | undefined;
@@ -18,13 +21,10 @@ type Props = {
 export function ContactInfos({ contactCMS }: Props) {
 	const { classes, cx } = useStyles();
 
-	const { isOpen, currentSlotLabel, closedLabel } = usePhoneStatus(
-		contactCMS?.phone.schedule,
-	);
 	const schedulePanel = useSchedulePanel();
 
 	const phone = contactCMS?.phone;
-	const phoneNumber = phone?.number ?? "0 800 71 40 40";
+	const phoneNumber = phone?.number ?? DEFAULT_PHONE_NUMBER;
 	const contactForm = contactCMS?.contactForm;
 	const directory = contactCMS?.directory;
 	const directoryLabel = directory?.buttonLabel ?? "Consulter l'annuaire";
@@ -52,7 +52,7 @@ export function ContactInfos({ contactCMS }: Props) {
 							desc={
 								<>
 									<a
-										href={`tel:${phoneNumber.replace(/\s/g, "")}`}
+										href={toTelHref(phoneNumber)}
 										className={classes.phoneNumber}
 									>
 										{phoneNumber}
@@ -63,40 +63,23 @@ export function ContactInfos({ contactCMS }: Props) {
 								</>
 							}
 							detail={
-								<span className={classes.detailRow}>
-									{isOpen !== null && (
-										<PhoneStatusIndicator
-											isOpen={isOpen}
-											label={
-												isOpen
-													? `Aujourd'hui, ${currentSlotLabel}`
-													: closedLabel
-											}
-										/>
-									)}
-									<button
-										{...schedulePanel.buttonProps}
-										className={cx(
-											fr.cx("fr-btn", "fr-btn--sm", "fr-icon-information-line"),
-											"fr-btn--tertiary-no-outline",
-											classes.scheduleButton,
-										)}
-									/>
-								</span>
+								<PhoneStatusLine
+									schedule={phone?.schedule}
+									schedulePanel={schedulePanel}
+									withTodayPrefix
+									className={classes.detailRow}
+								/>
 							}
 							noIcon
 							classes={{
 								root: cx(classes.tileLeft, classes.tilePhoneDetail),
 							}}
 						/>
-						{schedulePanel.isOpen && (
-							<PhoneSchedulePanel
-								ref={schedulePanel.panelRef}
-								id={schedulePanel.panelId}
-								schedule={phone?.schedule}
-								scheduleNote={phone?.scheduleNote}
-							/>
-						)}
+						<PhoneSchedulePanel
+							schedulePanel={schedulePanel}
+							schedule={phone?.schedule}
+							scheduleNote={phone?.scheduleNote}
+						/>
 					</div>
 					<div className={fr.cx("fr-col-12", "fr-col-md-4")}>
 						<Tile
@@ -114,7 +97,7 @@ export function ContactInfos({ contactCMS }: Props) {
 									iconId="fr-icon-arrow-right-line"
 									iconPosition="right"
 									linkProps={{
-										href: contactForm?.url ?? contactPathStore.get(),
+										href: getContactFormHref(contactForm),
 									}}
 								>
 									{contactForm?.buttonLabel ?? "Écrire au service"}
@@ -181,16 +164,10 @@ const useStyles = tss.withName({ ContactInfos }).create({
 		color: fr.colors.decisions.text.mention.grey.default,
 	},
 	detailRow: {
-		display: "flex",
-		alignItems: "center",
 		gap: "12px",
-		flexWrap: "wrap",
 	},
 	phoneColumn: {
 		position: "relative",
-	},
-	scheduleButton: {
-		flexShrink: 0,
 	},
 	tileIcon: {
 		display: "flex",

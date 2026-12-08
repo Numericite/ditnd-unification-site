@@ -90,9 +90,7 @@ function getPhoneStatus(schedule: Schedule | null | undefined): PhoneStatus {
 	return { isOpen: false, currentSlotLabel: "", closedLabel };
 }
 
-export function usePhoneStatus(
-	schedule: Schedule | null | undefined,
-): PhoneStatus {
+function usePhoneStatus(schedule: Schedule | null | undefined): PhoneStatus {
 	const [status, setStatus] = useState<PhoneStatus>(UNKNOWN_STATUS);
 	useEffect(() => {
 		const update = () => setStatus(getPhoneStatus(schedule));
@@ -103,31 +101,57 @@ export function usePhoneStatus(
 	return status;
 }
 
-type IndicatorProps = {
-	isOpen: boolean;
-	label: string;
+type StatusLineProps = {
+	schedule: Schedule | null | undefined;
+	schedulePanel: SchedulePanel;
+	withTodayPrefix?: boolean;
+	className?: string;
 };
 
-export function PhoneStatusIndicator({ isOpen, label }: IndicatorProps) {
+export function PhoneStatusLine({
+	schedule,
+	schedulePanel,
+	withTodayPrefix = false,
+	className,
+}: StatusLineProps) {
 	const { classes, cx } = useStyles();
+	const { isOpen, currentSlotLabel, closedLabel } = usePhoneStatus(schedule);
+	const openLabel = withTodayPrefix
+		? `Aujourd'hui, ${currentSlotLabel}`
+		: currentSlotLabel;
+
 	return (
-		<>
-			<span
-				aria-hidden="true"
+		<span className={cx(classes.line, className)}>
+			{isOpen !== null && (
+				<>
+					<span
+						aria-hidden="true"
+						className={cx(
+							classes.statusHalo,
+							isOpen ? classes.statusOpen : classes.statusClosed,
+						)}
+					>
+						<span className={classes.statusDot} />
+					</span>
+					<Badge noIcon small severity={isOpen ? "success" : "error"}>
+						{isOpen ? "OUVERT" : "FERMÉ"}
+					</Badge>
+					{isOpen ? openLabel : closedLabel}
+				</>
+			)}
+			<button
+				{...schedulePanel.buttonProps}
 				className={cx(
-					classes.statusHalo,
-					isOpen ? classes.statusOpen : classes.statusClosed,
+					fr.cx("fr-btn", "fr-btn--sm", "fr-icon-information-line"),
+					"fr-btn--tertiary-no-outline",
+					classes.scheduleButton,
 				)}
-			>
-				<span className={classes.statusDot} />
-			</span>
-			<Badge noIcon small severity={isOpen ? "success" : "error"}>
-				{isOpen ? "OUVERT" : "FERMÉ"}
-			</Badge>
-			{label}
-		</>
+			/>
+		</span>
 	);
 }
+
+export type SchedulePanel = ReturnType<typeof useSchedulePanel>;
 
 /**
  * Open/close state of the schedule panel: it closes on Escape (focus back on
@@ -197,7 +221,15 @@ export function useSchedulePanel() {
 	};
 }
 
-const useStyles = tss.withName({ PhoneStatusIndicator }).create({
+const useStyles = tss.withName({ PhoneStatusLine }).create({
+	line: {
+		display: "flex",
+		alignItems: "center",
+		flexWrap: "wrap",
+	},
+	scheduleButton: {
+		flexShrink: 0,
+	},
 	statusHalo: {
 		display: "inline-flex",
 		alignItems: "center",
