@@ -489,7 +489,7 @@ const relationCard = (
 
 		return (
 			<CardDisplay
-				title={guide.title}
+				title={guide.simplifiedTitle || guide.title}
 				description={horizontal ? (guide.description ?? undefined) : undefined}
 				imageUrl={guide.image?.url ?? undefined}
 				imageAlt=""
