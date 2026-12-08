@@ -9,7 +9,9 @@ import { PersonaTiles, type TagItem } from "~/components/HomePage/PersonaTiles";
 import ErrorPage from "~/components/ui/ErrorPage/ErrorPage";
 import PageContent from "~/components/ui/PageContent";
 import { legacyRedirect } from "~/server/redirects";
-import { personStore, proStore, tdhStore } from "~/state/store";
+import { ContactBanner } from "~/components/ui/ContactBanner";
+import { homeCMSStore, personStore, proStore, tdhStore } from "~/state/store";
+import { findHomeSection } from "~/utils/homeSections";
 import { personsAndProTiles } from "~/utils/pictograms";
 
 function isProfessional(persona_slug: string) {
@@ -45,6 +47,7 @@ export default function JourneyPage({ isNotFound }: Props) {
 	const conditions = tdhStore.get();
 	const professionalPersonas = proStore.get();
 	const personas = personsAndProTiles(personStore.get());
+	const contactCMS = findHomeSection(homeCMSStore.get(), "contact");
 
 	const persona = isProfessionalSub(persona_slug)
 		? professionalPersonas.find((p) => p.slug === persona_slug)
@@ -100,9 +103,9 @@ export default function JourneyPage({ isNotFound }: Props) {
 				/>
 			</Head>
 
-			<div className={cx(classes.coloredContainer)}>
-				<div className={fr.cx("fr-pb-4w", "fr-container")}>
-					<PageContent>
+			<PageContent>
+				<div className={cx(classes.coloredContainer)}>
+					<div className={fr.cx("fr-pb-4w", "fr-container")}>
 						<PersonaTiles
 							key={persona_slug}
 							tiles={personas}
@@ -112,9 +115,15 @@ export default function JourneyPage({ isNotFound }: Props) {
 							breadCrumb
 							mainTitle
 						/>
-					</PageContent>
+						{contactCMS && (
+							<ContactBanner
+								contactCMS={contactCMS}
+								className={fr.cx("fr-mt-4w")}
+							/>
+						)}
+					</div>
 				</div>
-			</div>
+			</PageContent>
 		</>
 	);
 }

@@ -29,10 +29,11 @@ type Props = {
 	id: string;
 	schedule: Schedule;
 	scheduleNote?: string | null;
+	className?: string;
 };
 
 export const PhoneSchedulePanel = forwardRef<HTMLElement, Props>(
-	function PhoneSchedulePanel({ id, schedule, scheduleNote }, ref) {
+	function PhoneSchedulePanel({ id, schedule, scheduleNote, className }, ref) {
 		const { classes, cx } = useStyles();
 		const titleId = useId();
 		const todayDayOfWeek = getParisNow().dayOfWeek;
@@ -43,7 +44,7 @@ export const PhoneSchedulePanel = forwardRef<HTMLElement, Props>(
 				id={id}
 				aria-labelledby={titleId}
 				tabIndex={-1}
-				className={classes.panel}
+				className={cx(classes.panel, className)}
 			>
 				<p id={titleId} className={classes.title}>
 					Horaires de la ligne
