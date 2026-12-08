@@ -78,7 +78,7 @@ export default function CommissionBadge({ commission, className }: Props) {
 				}}
 			>
 				<span
-					className={fr.cx("fr-icon-information-line", "fr-icon--xs")}
+					className={fr.cx("ri-verified-badge-line", "fr-icon--xs")}
 					aria-hidden="true"
 				/>
 				{commission.title}
@@ -110,8 +110,9 @@ export default function CommissionBadge({ commission, className }: Props) {
 const useStyles = tss.withName({ CommissionBadge }).create(() => ({
 	wrapper: {
 		position: "absolute",
-		top: fr.spacing("3v"),
-		right: fr.spacing("3v"),
+		// +1px pour la bordure de la carte, afin de s'aligner sur le badge de format placé à l'intérieur
+		top: `calc(${fr.spacing("3v")} + 1px)`,
+		right: `calc(${fr.spacing("3v")} + 1px)`,
 		zIndex: 2,
 		display: "flex",
 		flexDirection: "column",

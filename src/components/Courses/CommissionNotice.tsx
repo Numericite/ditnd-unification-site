@@ -20,7 +20,7 @@ export default function CommissionNotice({ commission }: Props) {
 				)}
 			>
 				<span
-					className={fr.cx("fr-icon-information-line", "fr-icon--xs")}
+					className={fr.cx("ri-verified-badge-line", "fr-icon--xs")}
 					aria-hidden="true"
 				/>
 				{commission.title}
