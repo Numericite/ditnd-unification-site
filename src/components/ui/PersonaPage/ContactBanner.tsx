@@ -107,6 +107,8 @@ const useStyles = tss.withName({ ContactBanner }).create({
 	statusLine: {
 		gap: fr.spacing("1w"),
 	},
+	// The panel's default offset fits the home tile's bottom padding; doubled
+	// selector to outrank its own `top`.
 	schedulePanel: {
 		"&&": {
 			top: "100%",

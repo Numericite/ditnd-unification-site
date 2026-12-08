@@ -187,7 +187,8 @@ export function useSchedulePanel() {
 			setIsOpen(false);
 			buttonRef.current?.focus();
 		};
-		// Mouse clicks outside are handled by the mousedown listener
+		// Keyboard focus leaving the container (e.g. Tab) closes the panel; mouse
+		// clicks outside are handled by the mousedown listener
 		const handleFocusOut = (e: FocusEvent) => {
 			const next = e.relatedTarget as Node | null;
 			if (next && !containerRef.current?.contains(next)) {
