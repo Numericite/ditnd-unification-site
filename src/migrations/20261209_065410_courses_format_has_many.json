@@ -2547,6 +2547,89 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.courses_format": {
+      "name": "courses_format",
+      "schema": "",
+      "columns": {
+        "order": {
+          "name": "order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "enum_courses_format",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "courses_format_order_idx": {
+          "name": "courses_format_order_idx",
+          "columns": [
+            {
+              "expression": "order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "courses_format_parent_idx": {
+          "name": "courses_format_parent_idx",
+          "columns": [
+            {
+              "expression": "parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "courses_format_parent_fk": {
+          "name": "courses_format_parent_fk",
+          "tableFrom": "courses_format",
+          "tableTo": "courses",
+          "columnsFrom": [
+            "parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.courses": {
       "name": "courses",
       "schema": "",
@@ -2578,13 +2661,6 @@
         "link": {
           "name": "link",
           "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "format": {
-          "name": "format",
-          "type": "enum_courses_format",
-          "typeSchema": "public",
           "primaryKey": false,
           "notNull": false
         },
@@ -3087,6 +3163,89 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public._courses_v_version_format": {
+      "name": "_courses_v_version_format",
+      "schema": "",
+      "columns": {
+        "order": {
+          "name": "order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "enum__courses_v_version_format",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "_courses_v_version_format_order_idx": {
+          "name": "_courses_v_version_format_order_idx",
+          "columns": [
+            {
+              "expression": "order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_courses_v_version_format_parent_idx": {
+          "name": "_courses_v_version_format_parent_idx",
+          "columns": [
+            {
+              "expression": "parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "_courses_v_version_format_parent_fk": {
+          "name": "_courses_v_version_format_parent_fk",
+          "tableFrom": "_courses_v_version_format",
+          "tableTo": "_courses_v",
+          "columnsFrom": [
+            "parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public._courses_v": {
       "name": "_courses_v",
       "schema": "",
@@ -3124,13 +3283,6 @@
         "version_link": {
           "name": "version_link",
           "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_format": {
-          "name": "version_format",
-          "type": "enum__courses_v_version_format",
-          "typeSchema": "public",
           "primaryKey": false,
           "notNull": false
         },
@@ -11509,18 +11661,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "catalogue_title": {
-          "name": "catalogue_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "catalogue_meta_description": {
-          "name": "catalogue_meta_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": true
-        },
         "catalogue_intro": {
           "name": "catalogue_intro",
           "type": "varchar",
@@ -12193,6 +12333,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "46ebec8f-37bb-4e61-8bcf-f16597874e82",
+  "id": "17e67b3e-a43c-4dbd-b3d3-3bd3bc7d71f4",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
