@@ -21,11 +21,6 @@ type Props = {
 	redirect: string;
 	titleAs?: "h2" | "h3" | "h4" | "h5" | "h6" | undefined;
 	horizontal?: boolean;
-	/**
-	 * Remplace la liste des troubles (ou des thèmes) par un seul badge
-	 * « Tous TND » (ou « Tous les thèmes ») quand ils y sont tous.
-	 */
-	groupFullSelections?: boolean;
 };
 
 export default function CardDisplay({
@@ -40,14 +35,16 @@ export default function CardDisplay({
 	redirect = "/",
 	titleAs = "h4",
 	horizontal = false,
-	groupFullSelections = false,
 }: Props) {
 	const { classes, cx } = useStyles();
 
-	const showAllConditionsTag =
-		groupFullSelections && isFullSelection(conditions, tdhStore.get().length);
-	const showAllThemesTag =
-		groupFullSelections && isFullSelection(themes, themeCountStore.get());
+	// Relié à tous les troubles (ou thèmes) : un seul badge « Tous TND »
+	// (ou « Tous les thèmes ») plutôt que la liste complète.
+	const showAllConditionsTag = isFullSelection(
+		conditions,
+		tdhStore.get().length,
+	);
+	const showAllThemesTag = isFullSelection(themes, themeCountStore.get());
 
 	const imgProps = !noImg
 		? {
