@@ -3,6 +3,11 @@ import Badge from "@codegouvfr/react-dsfr/Badge";
 import Card from "@codegouvfr/react-dsfr/Card";
 import Tag from "@codegouvfr/react-dsfr/Tag";
 import type { Condition, Theme } from "~/payload/payload-types";
+import { tdhStore } from "~/state/store";
+import {
+	ALL_CONDITIONS_LABEL,
+	hasAllConditions,
+} from "~/utils/conditions-filter";
 import { shortenDescription } from "~/utils/tools";
 import { tss } from "tss-react/dsfr";
 
@@ -18,6 +23,8 @@ type Props = {
 	redirect: string;
 	titleAs?: "h2" | "h3" | "h4" | "h5" | "h6" | undefined;
 	horizontal?: boolean;
+	/** Remplace la liste des troubles par un badge « Tous TND » quand ils y sont tous. */
+	groupAllConditions?: boolean;
 };
 
 export default function CardDisplay({
@@ -32,8 +39,12 @@ export default function CardDisplay({
 	redirect = "/",
 	titleAs = "h4",
 	horizontal = false,
+	groupAllConditions = false,
 }: Props) {
 	const { classes, cx } = useStyles();
+
+	const showAllConditionsTag =
+		groupAllConditions && hasAllConditions(conditions, tdhStore.get().length);
 
 	const imgProps = !noImg
 		? {
@@ -76,19 +87,27 @@ export default function CardDisplay({
 			start={
 				<div className={cx(classes.tags)}>
 					<ul className={cx(fr.cx("fr-tags-group"), classes.tags)}>
-						{conditions.map((condition) => (
-							<li key={condition.id}>
-								<Tag
-									small={horizontal}
-									style={{
-										color: condition.textColor,
-										backgroundColor: condition.backgroundColor,
-									}}
-								>
-									<strong>{condition.slug.toUpperCase()}</strong>
+						{showAllConditionsTag ? (
+							<li>
+								<Tag small={horizontal}>
+									<strong>{ALL_CONDITIONS_LABEL}</strong>
 								</Tag>
 							</li>
-						))}
+						) : (
+							conditions.map((condition) => (
+								<li key={condition.id}>
+									<Tag
+										small={horizontal}
+										style={{
+											color: condition.textColor,
+											backgroundColor: condition.backgroundColor,
+										}}
+									>
+										<strong>{condition.slug.toUpperCase()}</strong>
+									</Tag>
+								</li>
+							))
+						)}
 						{themes.map((theme, index) => (
 							<li key={index}>
 								<Tag small={horizontal}>

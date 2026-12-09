@@ -513,6 +513,7 @@ const relationCard = (
 				imageUrl={course.image?.url ?? course.imageBanner?.url ?? undefined}
 				imageAlt=""
 				conditions={populated<Condition>(course.conditions)}
+				groupAllConditions
 				themes={populated<Theme>(course.themes)}
 				redirect={buildCourseRedirect(course)}
 				titleAs={titleAs}

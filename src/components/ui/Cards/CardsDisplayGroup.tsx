@@ -49,6 +49,7 @@ export default function CardsDisplayGroup({
 									imageAlt=""
 									type={courseFormatLabel(course.format)}
 									conditions={course.conditions}
+									groupAllConditions
 									themes={course.themes}
 									redirect={buildCourseRedirect(course)}
 									titleAs={titleAs}

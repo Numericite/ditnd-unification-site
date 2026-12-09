@@ -572,6 +572,9 @@ export interface Course {
 	 * Renseigné par l'import des formations.
 	 */
 	ditndId?: number | null;
+	/**
+	 * Cochez « Tous TND » pour sélectionner tous les troubles : le site affiche alors un seul badge « Tous TND ».
+	 */
 	conditions: (number | Condition)[];
 	persona: (number | Persona)[];
 	themes: (number | Theme)[];

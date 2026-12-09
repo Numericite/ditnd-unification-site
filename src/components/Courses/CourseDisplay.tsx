@@ -8,6 +8,11 @@ import { tss } from "tss-react/dsfr";
 import WysiwygContent from "~/components/ui/CmsPage/WysiwygContent";
 import PageContent from "~/components/ui/PageContent";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
+import { tdhStore } from "~/state/store";
+import {
+	ALL_CONDITIONS_LABEL,
+	hasAllConditions,
+} from "~/utils/conditions-filter";
 import { courseDurationLabel, courseFormatLabel } from "~/utils/courses";
 
 type Props = {
@@ -34,9 +39,11 @@ export default function CourseDisplay({ course }: Props) {
 			{
 				label: course.conditions.length > 1 ? "Troubles" : "Trouble",
 				iconId: "fr-icon-health-book-line",
-				values: course.conditions.map(
-					(condition) => `${condition.name} (${condition.acronym})`,
-				),
+				values: hasAllConditions(course.conditions, tdhStore.get().length)
+					? [ALL_CONDITIONS_LABEL]
+					: course.conditions.map(
+							(condition) => `${condition.name} (${condition.acronym})`,
+						),
 			},
 		] satisfies PracticalInfo[]
 	)

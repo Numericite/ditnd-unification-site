@@ -15,6 +15,7 @@ import {
 	courseDurationLabel,
 	courseFormatLabel,
 } from "~/utils/courses";
+import { ALL_CONDITIONS_LABEL } from "~/utils/conditions-filter";
 
 // Calcule le texte indexé d'une formation publiée et met à jour son vecteur
 // de recherche. Utilisé par le hook afterChange et par le script de
@@ -372,6 +373,16 @@ export const Courses: CollectionConfig = {
 			label: { fr: "Troubles du neurodéveloppement" },
 			admin: {
 				position: "sidebar",
+				description:
+					"Cochez « Tous TND » pour sélectionner tous les troubles : le site affiche alors un seul badge « Tous TND ».",
+				components: {
+					beforeInput: [
+						{
+							path: "../payload/components/SelectAllRelation",
+							clientProps: { label: ALL_CONDITIONS_LABEL },
+						},
+					],
+				},
 			},
 		},
 		{
