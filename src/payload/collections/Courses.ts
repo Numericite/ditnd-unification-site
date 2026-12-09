@@ -16,6 +16,7 @@ import {
 	courseFormatLabel,
 } from "~/utils/courses";
 import { ALL_CONDITIONS_LABEL } from "~/utils/conditions-filter";
+import { ALL_PERSONAS_LABEL, ALL_THEMES_LABEL } from "~/utils/full-selection";
 
 // Calcule le texte indexé d'une formation publiée et met à jour son vecteur
 // de recherche. Utilisé par le hook afterChange et par le script de
@@ -394,6 +395,14 @@ export const Courses: CollectionConfig = {
 			label: { fr: "Persona" },
 			admin: {
 				position: "sidebar",
+				components: {
+					beforeInput: [
+						{
+							path: "../payload/components/SelectAllRelation",
+							clientProps: { label: ALL_PERSONAS_LABEL },
+						},
+					],
+				},
 			},
 		},
 		{
@@ -405,6 +414,16 @@ export const Courses: CollectionConfig = {
 			label: { fr: "Thèmes" },
 			admin: {
 				position: "sidebar",
+				description:
+					"Cochez « Tous les thèmes » pour sélectionner tous les thèmes : le site affiche alors un seul badge « Tous les thèmes ».",
+				components: {
+					beforeInput: [
+						{
+							path: "../payload/components/SelectAllRelation",
+							clientProps: { label: ALL_THEMES_LABEL },
+						},
+					],
+				},
 			},
 		},
 	],

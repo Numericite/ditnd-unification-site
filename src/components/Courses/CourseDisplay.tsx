@@ -8,11 +8,9 @@ import { tss } from "tss-react/dsfr";
 import WysiwygContent from "~/components/ui/CmsPage/WysiwygContent";
 import PageContent from "~/components/ui/PageContent";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
-import { tdhStore } from "~/state/store";
-import {
-	ALL_CONDITIONS_LABEL,
-	hasAllConditions,
-} from "~/utils/conditions-filter";
+import { tdhStore, themeCountStore } from "~/state/store";
+import { ALL_CONDITIONS_LABEL } from "~/utils/conditions-filter";
+import { ALL_THEMES_LABEL, isFullSelection } from "~/utils/full-selection";
 import { courseDurationLabel, courseFormatLabel } from "~/utils/courses";
 
 type Props = {
@@ -39,7 +37,7 @@ export default function CourseDisplay({ course }: Props) {
 			{
 				label: course.conditions.length > 1 ? "Troubles" : "Trouble",
 				iconId: "fr-icon-health-book-line",
-				values: hasAllConditions(course.conditions, tdhStore.get().length)
+				values: isFullSelection(course.conditions, tdhStore.get().length)
 					? [ALL_CONDITIONS_LABEL]
 					: course.conditions.map(
 							(condition) => `${condition.name} (${condition.acronym})`,
@@ -85,11 +83,17 @@ export default function CourseDisplay({ course }: Props) {
 					Thématiques
 				</h2>
 				<ul className={cx(fr.cx("fr-tags-group"), classes.tagsList)}>
-					{course.themes.map((theme) => (
-						<li key={theme.id}>
-							<Tag small>{theme.name}</Tag>
+					{isFullSelection(course.themes, themeCountStore.get()) ? (
+						<li>
+							<Tag small>{ALL_THEMES_LABEL}</Tag>
 						</li>
-					))}
+					) : (
+						course.themes.map((theme) => (
+							<li key={theme.id}>
+								<Tag small>{theme.name}</Tag>
+							</li>
+						))
+					)}
 				</ul>
 			</section>
 		),

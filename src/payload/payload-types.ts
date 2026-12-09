@@ -577,6 +577,9 @@ export interface Course {
 	 */
 	conditions: (number | Condition)[];
 	persona: (number | Persona)[];
+	/**
+	 * Cochez « Tous les thèmes » pour sélectionner tous les thèmes : le site affiche alors un seul badge « Tous les thèmes ».
+	 */
 	themes: (number | Theme)[];
 	updatedAt: string;
 	createdAt: string;
