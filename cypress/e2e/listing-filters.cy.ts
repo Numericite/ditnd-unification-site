@@ -133,7 +133,10 @@ describe("Courses listing filters", () => {
 		cy.get("#results").should("contain", hybrid).and("not.contain", remote);
 
 		filterGroup("Format").contains("label", "Distanciel").click();
-		cy.location("search").should("include", "formats=dist");
+		cy.location("search").should((search) => {
+			const formats = new URLSearchParams(search).get("formats")?.split(",");
+			expect(formats).to.have.members(["pres", "dist"]);
+		});
 		cy.get("#results")
 			.find(".fr-card")
 			.filter(`:contains("${hybrid}")`)
