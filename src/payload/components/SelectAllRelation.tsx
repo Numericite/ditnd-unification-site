@@ -19,8 +19,15 @@ const toId = (value: RelationValue) =>
  * remplit le champ avec tous les documents de la collection liée ; décochée,
  * elle le vide. Elle se coche d'elle-même quand tout est déjà sélectionné.
  */
-export default function SelectAllRelation({ field, path, label }: Props) {
-	const { value, setValue } = useField<RelationValue[] | null>({ path });
+export default function SelectAllRelation({
+	field,
+	path,
+	label,
+	readOnly,
+}: Props) {
+	const { value, setValue, disabled } = useField<RelationValue[] | null>({
+		path,
+	});
 	const {
 		config: {
 			serverURL,
@@ -76,7 +83,7 @@ export default function SelectAllRelation({ field, path, label }: Props) {
 				label={label}
 				checked={isAllSelected}
 				partialChecked={!isAllSelected && selected.size > 0}
-				readOnly={!allIds || field.admin?.readOnly}
+				readOnly={!allIds || readOnly || disabled || field.admin?.readOnly}
 				onToggle={onToggle}
 			/>
 		</div>
