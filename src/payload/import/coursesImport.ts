@@ -302,12 +302,13 @@ export async function importCourses({
 		const link = asTrimmedString(entry.link);
 		if (link) fields.link = link;
 
-		const formatInput = asTrimmedString(entry.format);
-		if (formatInput) {
+		const formats: CourseFormat[] = [];
+		for (const formatInput of asStringList(entry.format)) {
 			const format = matchOption<CourseFormat>(COURSE_FORMATS, formatInput);
-			if (format) fields.format = format;
-			else warnings.push(`Format inconnu ignoré : « ${formatInput} »`);
+			if (!format) warnings.push(`Format inconnu ignoré : « ${formatInput} »`);
+			else if (!formats.includes(format)) formats.push(format);
 		}
+		if (formats.length) fields.format = formats;
 
 		const durationInput = asTrimmedString(entry.duration);
 		if (durationInput) {

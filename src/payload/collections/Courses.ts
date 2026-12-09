@@ -13,7 +13,7 @@ import {
 	COURSE_DURATIONS,
 	COURSE_FORMATS,
 	courseDurationLabel,
-	courseFormatLabel,
+	courseFormatLabels,
 } from "~/utils/courses";
 
 // Calcule le texte indexé d'une formation publiée et met à jour son vecteur
@@ -29,7 +29,7 @@ export const indexCourseSearchVector = async (
 	const title = typeof doc.title === "string" ? doc.title : "";
 	const description =
 		typeof doc.description === "string" ? doc.description : "";
-	const format = courseFormatLabel(doc.format);
+	const formats = courseFormatLabels(doc.format);
 	const duration = courseDurationLabel(doc.duration);
 
 	// Resolve single relation names
@@ -71,7 +71,10 @@ export const indexCourseSearchVector = async (
 	if (conditionNames.length)
 		metadata.push(`Troubles : ${conditionNames.join(", ")}`);
 	if (themeNames.length) metadata.push(`Thèmes : ${themeNames.join(", ")}`);
-	if (format) metadata.push(`Format : ${format}`);
+	if (formats.length)
+		metadata.push(
+			`${formats.length > 1 ? "Formats" : "Format"} : ${formats.join(", ")}`,
+		);
 	if (duration) metadata.push(`Durée : ${duration}`);
 
 	const fullText = [title, description, ...metadata]
@@ -249,10 +252,14 @@ export const Courses: CollectionConfig = {
 								{
 									name: "format",
 									type: "select",
+									hasMany: true,
 									required: true,
 									label: { fr: "Format" },
 									options: [...COURSE_FORMATS],
-									admin: { width: "33%" },
+									admin: {
+										width: "33%",
+										description: "Plusieurs choix possibles.",
+									},
 								},
 								{
 									name: "duration",

@@ -8,7 +8,7 @@ import { tss } from "tss-react/dsfr";
 import WysiwygContent from "~/components/ui/CmsPage/WysiwygContent";
 import PageContent from "~/components/ui/PageContent";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
-import { courseDurationLabel, courseFormatLabel } from "~/utils/courses";
+import { courseDurationLabel, courseFormatLabels } from "~/utils/courses";
 import CommissionNotice from "./CommissionNotice";
 
 type Props = {
@@ -25,12 +25,16 @@ export default function CourseDisplay({ course }: Props) {
 	const { classes, cx } = useStyles();
 
 	const publishedAt = course.publishedAt ?? course.createdAt;
-	const format = courseFormatLabel(course.format);
+	const formats = courseFormatLabels(course.format);
 	const duration = courseDurationLabel(course.duration);
 
 	const practicalInfos = (
 		[
-			{ label: "Format", iconId: "fr-icon-map-pin-2-line", values: [format] },
+			{
+				label: formats.length > 1 ? "Formats" : "Format",
+				iconId: "fr-icon-map-pin-2-line",
+				values: [formats.join(", ")],
+			},
 			{ label: "Durée", iconId: "fr-icon-time-line", values: [duration] },
 			{
 				label: course.conditions.length > 1 ? "Troubles" : "Trouble",

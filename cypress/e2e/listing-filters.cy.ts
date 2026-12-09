@@ -77,8 +77,8 @@ describe("Courses listing filters", () => {
 		const keyword = uniqueTitle("Filtre format");
 		const onSite = `${keyword} présentiel courte`;
 		const remote = `${keyword} distanciel longue`;
-		cy.createCourse({ title: onSite, format: "pres", duration: "lt1j" });
-		cy.createCourse({ title: remote, format: "dist", duration: "gt3j" });
+		cy.createCourse({ title: onSite, format: ["pres"], duration: "lt1j" });
+		cy.createCourse({ title: remote, format: ["dist"], duration: "gt3j" });
 
 		cy.visit(`/formations?search=${encodeURIComponent(keyword)}`);
 		cy.waitForHydration();
