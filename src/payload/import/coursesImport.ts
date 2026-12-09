@@ -84,6 +84,17 @@ const asStringList = (value: unknown): string[] => {
 		.filter(Boolean);
 };
 
+// Les formats peuvent être listés avec une virgule, un point-virgule, une barre
+// oblique, un « + » ou « et » : « Présentiel / Distanciel », « Présentiel et
+// distanciel »…
+const FORMAT_SEPARATOR = /\s*(?:[,;/+&]|\bet\b)\s*/i;
+
+const asFormatList = (value: unknown): string[] =>
+	asStringList(value)
+		.flatMap((v) => v.split(FORMAT_SEPARATOR))
+		.map((v) => v.trim())
+		.filter(Boolean);
+
 const matchOption = <T extends string>(
 	options: readonly { label: string; value: T }[],
 	input: string,
@@ -303,7 +314,7 @@ export async function importCourses({
 		if (link) fields.link = link;
 
 		const formats: CourseFormat[] = [];
-		for (const formatInput of asStringList(entry.format)) {
+		for (const formatInput of asFormatList(entry.format)) {
 			const format = matchOption<CourseFormat>(COURSE_FORMATS, formatInput);
 			if (!format) warnings.push(`Format inconnu ignoré : « ${formatInput} »`);
 			else if (!formats.includes(format)) formats.push(format);
