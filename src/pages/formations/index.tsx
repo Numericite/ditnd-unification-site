@@ -21,12 +21,13 @@ import payloadConfig from "~/payload/payload.config";
 import Link from "next/link";
 import { REFERENCE_POPULATE } from "~/utils/links";
 import { type NavLink, resolveLinks } from "~/utils/menu";
+import { DEFAULT_CATALOGUE_TITLE } from "~/server/coursesCatalogue";
 
 type CoursesPaginatedResult = PaginatedResult<AugmentedCourse>;
 
 type Props = {
 	title: string;
-	metaDescription: string;
+	metaDescription: string | null;
 	intro: string | null;
 	moreLink: NavLink | null;
 	initialFilters: CoursesFiltersQuery;
@@ -53,7 +54,9 @@ export default function Courses({
 		<>
 			<Head>
 				<title>{`${title} - Maison de l'autisme`}</title>
-				<meta name="description" content={metaDescription} />
+				{metaDescription && (
+					<meta name="description" content={metaDescription} />
+				)}
 			</Head>
 			<div className={classes.header}>
 				<div className={fr.cx("fr-container")}>
@@ -195,8 +198,8 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 
 	return {
 		props: {
-			title: catalogue.title,
-			metaDescription: catalogue.metaDescription,
+			title: catalogue?.title?.trim() || DEFAULT_CATALOGUE_TITLE,
+			metaDescription: catalogue?.metaDescription?.trim() || null,
 			intro: catalogue?.intro?.trim() || null,
 			moreLink: catalogue?.moreLink?.label
 				? (resolveLinks([
