@@ -77,6 +77,9 @@ export default function ContentModeToggle({ mode, onChange }: Props) {
 					{" "}
 					Cette version simplifiée a été générée par une intelligence
 					artificielle souveraine, hébergée par l'État.
+					<br />
+					Elle peut faire des erreurs. En cas de doute, consultez la version
+					standard de la page.
 				</p>
 			)}
 			<output
