@@ -13,7 +13,7 @@ import {
 	COURSE_DURATIONS,
 	COURSE_FORMATS,
 	courseDurationLabel,
-	courseFormatLabel,
+	courseFormatLabels,
 } from "~/utils/courses";
 import { ALL_CONDITIONS_LABEL } from "~/utils/conditions-filter";
 import { ALL_PERSONAS_LABEL, ALL_THEMES_LABEL } from "~/utils/full-selection";
@@ -31,7 +31,7 @@ export const indexCourseSearchVector = async (
 	const title = typeof doc.title === "string" ? doc.title : "";
 	const description =
 		typeof doc.description === "string" ? doc.description : "";
-	const format = courseFormatLabel(doc.format);
+	const formats = courseFormatLabels(doc.format);
 	const duration = courseDurationLabel(doc.duration);
 
 	// Resolve single relation names
@@ -73,7 +73,10 @@ export const indexCourseSearchVector = async (
 	if (conditionNames.length)
 		metadata.push(`Troubles : ${conditionNames.join(", ")}`);
 	if (themeNames.length) metadata.push(`Thèmes : ${themeNames.join(", ")}`);
-	if (format) metadata.push(`Format : ${format}`);
+	if (formats.length)
+		metadata.push(
+			`${formats.length > 1 ? "Formats" : "Format"} : ${formats.join(", ")}`,
+		);
 	if (duration) metadata.push(`Durée : ${duration}`);
 
 	const fullText = [title, description, ...metadata]
@@ -162,12 +165,14 @@ export const courseCardSelect = {
 	title: true,
 	simplifiedTitle: true,
 	description: true,
+	showDescriptionOnCard: true,
 	slug: true,
 	link: true,
 	format: true,
 	duration: true,
 	themes: true,
 	conditions: true,
+	commission: true,
 	image: true,
 	imageBanner: true,
 	_status: true,
@@ -233,7 +238,17 @@ export const Courses: CollectionConfig = {
 								],
 							},
 						},
-						standardFields.longDescription,
+						standardFields.description,
+						{
+							name: "showDescriptionOnCard",
+							type: "checkbox",
+							defaultValue: true,
+							label: { fr: "Afficher la description sur les cartes" },
+							admin: {
+								description:
+									"Décochez pour n'afficher que le titre et les étiquettes sur les cartes de la formation.",
+							},
+						},
 						{
 							name: "link",
 							type: "text",
@@ -250,10 +265,14 @@ export const Courses: CollectionConfig = {
 								{
 									name: "format",
 									type: "select",
+									hasMany: true,
 									required: true,
 									label: { fr: "Format" },
 									options: [...COURSE_FORMATS],
-									admin: { width: "33%" },
+									admin: {
+										width: "33%",
+										description: "Plusieurs choix possibles.",
+									},
 								},
 								{
 									name: "duration",
@@ -279,15 +298,6 @@ export const Courses: CollectionConfig = {
 									},
 								},
 							],
-						},
-						{
-							name: "compliantWithGuidelines",
-							type: "checkbox",
-							defaultValue: false,
-							label: { fr: "Conforme aux repères" },
-							admin: {
-								description: "Non affiché sur le site pour l'instant.",
-							},
 						},
 						{
 							...standardFields.wysiwyg,
@@ -424,6 +434,18 @@ export const Courses: CollectionConfig = {
 						},
 					],
 				},
+			},
+		},
+		{
+			name: "commission",
+			type: "relationship",
+			required: false,
+			relationTo: "commissions",
+			label: { fr: "Commission" },
+			admin: {
+				position: "sidebar",
+				description:
+					"Commission qui a évalué la formation : son badge s'affiche sur la carte et la page de la formation.",
 			},
 		},
 	],

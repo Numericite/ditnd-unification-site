@@ -192,8 +192,16 @@ export default function MapDisplay({ map, height }: Props) {
 		[tableConfig],
 	);
 
+	const sortedMarkers = useMemo(
+		() =>
+			[...map.markers].sort((a, b) =>
+				a.name.localeCompare(b.name, "fr", { sensitivity: "base" }),
+			),
+		[map.markers],
+	);
+
 	const filteredMarkers = useMemo(() => {
-		return map.markers.filter((marker) => {
+		return sortedMarkers.filter((marker) => {
 			if (
 				activeFilters.categories.length > 0 &&
 				!activeFilters.categories.includes(marker.categoryId)
@@ -225,7 +233,7 @@ export default function MapDisplay({ map, height }: Props) {
 
 			return true;
 		});
-	}, [map.markers, activeFilters]);
+	}, [sortedMarkers, activeFilters]);
 
 	const listPageCount = Math.ceil(filteredMarkers.length / LIST_PAGE_SIZE);
 	const safeListPage = Math.min(listPage, Math.max(1, listPageCount));

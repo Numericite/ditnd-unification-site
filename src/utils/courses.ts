@@ -24,8 +24,22 @@ export const isCourseFormat = (value: string): value is CourseFormat =>
 export const isCourseDuration = (value: string): value is CourseDuration =>
 	COURSE_DURATIONS.some((duration) => duration.value === value);
 
-export const courseFormatLabel = (value: string | null | undefined) =>
-	COURSE_FORMATS.find((format) => format.value === value)?.label;
+// Libellés des formats d'une formation, dans l'ordre des options (le champ
+// accepte plusieurs valeurs).
+export const courseFormatLabels = (
+	values: readonly string[] | null | undefined,
+) =>
+	COURSE_FORMATS.filter((format) => values?.includes(format.value)).map(
+		(format) => format.label,
+	);
 
 export const courseDurationLabel = (value: string | null | undefined) =>
 	COURSE_DURATIONS.find((duration) => duration.value === value)?.label;
+
+export const courseCardDescription = (course: {
+	description?: string | null;
+	showDescriptionOnCard?: boolean | null;
+}) =>
+	course.showDescriptionOnCard === false
+		? undefined
+		: (course.description ?? undefined);

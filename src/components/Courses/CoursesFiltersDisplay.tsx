@@ -5,6 +5,7 @@ import {
 } from "../PracticalGuides/GuidesFiltersDisplay";
 import FiltersGroup from "../ui/SearchPage/FiltersGroup";
 import { COURSE_DURATIONS, COURSE_FORMATS } from "~/utils/courses";
+import { api } from "~/utils/api";
 import type { CoursesFiltersQuery } from "./SearchCoursesDisplay";
 
 export const CoursesFiltersDisplay = ({
@@ -12,6 +13,8 @@ export const CoursesFiltersDisplay = ({
 }: {
 	setFilters: Dispatch<SetStateAction<CoursesFiltersQuery>>;
 }) => {
+	const { data: commissions } = api.commission.all.useQuery();
+
 	const filters: FiltersType<CoursesFiltersQuery>[] = [
 		...GuidesFiltersValues(),
 		{
@@ -27,6 +30,18 @@ export const CoursesFiltersDisplay = ({
 				label,
 			})),
 		},
+		...(commissions?.length
+			? [
+					{
+						label: "Commission",
+						collection: "commissions" as const,
+						value: commissions.map(({ slug, title }) => ({
+							slug,
+							label: title,
+						})),
+					},
+				]
+			: []),
 	];
 
 	return <FiltersGroup filters={filters} setFilters={setFilters} />;

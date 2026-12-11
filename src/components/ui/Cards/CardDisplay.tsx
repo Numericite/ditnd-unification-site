@@ -2,7 +2,9 @@ import { fr } from "@codegouvfr/react-dsfr";
 import Badge from "@codegouvfr/react-dsfr/Badge";
 import Card from "@codegouvfr/react-dsfr/Card";
 import Tag from "@codegouvfr/react-dsfr/Tag";
+import CommissionBadge from "~/components/Courses/CommissionBadge";
 import type { Condition, Theme } from "~/payload/payload-types";
+import type { CommissionSummary } from "~/server/api/routers/commissions";
 import { tdhStore, themeCountStore } from "~/state/store";
 import { ALL_CONDITIONS_LABEL } from "~/utils/conditions-filter";
 import { ALL_THEMES_LABEL, isFullSelection } from "~/utils/full-selection";
@@ -21,6 +23,7 @@ type Props = {
 	redirect: string;
 	titleAs?: "h2" | "h3" | "h4" | "h5" | "h6" | undefined;
 	horizontal?: boolean;
+	commission?: CommissionSummary | null;
 };
 
 export default function CardDisplay({
@@ -35,6 +38,7 @@ export default function CardDisplay({
 	redirect = "/",
 	titleAs = "h4",
 	horizontal = false,
+	commission,
 }: Props) {
 	const { classes, cx } = useStyles();
 
@@ -65,12 +69,12 @@ export default function CardDisplay({
 			}
 		: { href: redirect };
 
-	return (
+	const card = (
 		<Card
 			background
 			badge={
 				type ? (
-					<Badge noIcon severity="info">
+					<Badge noIcon small severity="info">
 						{type}
 					</Badge>
 				) : null
@@ -130,6 +134,15 @@ export default function CardDisplay({
 			titleAs={titleAs}
 		/>
 	);
+
+	if (!commission || noImg) return card;
+
+	return (
+		<div className={classes.withCommission}>
+			{card}
+			<CommissionBadge commission={commission} />
+		</div>
+	);
 }
 
 const useStyles = tss.withName({ CardDisplay }).create(() => ({
@@ -137,5 +150,10 @@ const useStyles = tss.withName({ CardDisplay }).create(() => ({
 		ul: {
 			paddingInlineStart: "0rem!important",
 		},
+	},
+	withCommission: {
+		position: "relative",
+		display: "flex",
+		width: "100%",
 	},
 }));

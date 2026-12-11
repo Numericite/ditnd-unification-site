@@ -6,9 +6,14 @@ import { useState } from "react";
 type Props = {
 	value?: string;
 	onClick: (query: string) => void;
+	label?: string;
 };
 
-export const SearchBarUI = ({ value = "", onClick }: Props) => {
+export const SearchBarUI = ({
+	value = "",
+	onClick,
+	label = "Rechercher un sujet, une thématique...",
+}: Props) => {
 	const [search, onSearchChange] = useState(value);
 
 	const router = useRouter();
@@ -17,7 +22,7 @@ export const SearchBarUI = ({ value = "", onClick }: Props) => {
 		<div className={fr.cx("fr-grid-row")}>
 			<div className={fr.cx("fr-col-12")}>
 				<SearchBar
-					label="Rechercher un sujet, une thématique..."
+					label={label}
 					big
 					onButtonClick={() => {
 						onClick(search);
