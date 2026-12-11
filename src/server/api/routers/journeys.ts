@@ -4,6 +4,7 @@ import {
 	createTRPCRouter,
 	fetchOrReturnRealValue,
 	publicProcedure,
+	onlyPublished,
 	resolveRelations,
 } from "~/server/api/trpc";
 import {
@@ -11,6 +12,7 @@ import {
 	isPublishedGuide,
 } from "./practical-guides";
 import type { AugmentedCourse } from "./courses";
+import { withCommissionSummaries } from "./commissions";
 
 export interface AugmentedJourney extends Journey {
 	image: Media;
@@ -57,7 +59,12 @@ export const journeyRouter = createTRPCRouter({
 									)
 								).filter(isPublishedGuide),
 								courses: chap.courses
-									? await resolveRelations(chap.courses, "courses")
+									? await withCommissionSummaries(
+											ctx.payload,
+											onlyPublished(
+												await resolveRelations(chap.courses, "courses"),
+											),
+										)
 									: [],
 							})),
 						),

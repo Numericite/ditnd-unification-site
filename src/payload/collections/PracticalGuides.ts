@@ -12,17 +12,20 @@ import { standardFields } from "../fields/standards";
 import { slugField } from "../fields/slug";
 import { generateEmbedding } from "../services/embedding";
 import { generateSimplifiedContent } from "../services/contentSimplification";
+import type { PracticalGuidesSelect } from "../payload-types";
+import { guideViewCountFields } from "../fields/guideViewCount";
+import { lexicalToText } from "~/utils/tools";
 
-function extractTextFromLexical(node: unknown): string {
-	if (!node || typeof node !== "object") return "";
-	const n = node as Record<string, unknown>;
-	if (n.type === "text" && typeof n.text === "string") return n.text;
-	if (Array.isArray(n.children))
-		return n.children.map(extractTextFromLexical).join(" ");
-	if (n.root && typeof n.root === "object")
-		return extractTextFromLexical(n.root);
-	return "";
-}
+export const practicalGuideCardSelect = {
+	title: true,
+	simplifiedTitle: true,
+	description: true,
+	slug: true,
+	image: true,
+	conditions: true,
+	themes: true,
+	_status: true,
+} satisfies PracticalGuidesSelect<true>;
 
 const SIMPLIFICATION_INTERNAL_FLAG = "simplificationInternalUpdate";
 const SIMPLIFICATION_SKIP_FLAG = "skipSimplification";
@@ -119,6 +122,9 @@ const afterChangePracticalGuide: CollectionAfterChangeHook = async ({
 				collection: "practical-guides",
 				id: doc.id,
 				draft: false,
+				depth: 0,
+				select: { _status: true },
+				req,
 			});
 			// A published version still exists — keep its vectors intact
 			if (publishedDoc?._status === "published") {
@@ -146,7 +152,7 @@ const afterChangePracticalGuide: CollectionAfterChangeHook = async ({
 		const title = typeof doc.title === "string" ? doc.title : "";
 		const description =
 			typeof doc.description === "string" ? doc.description : "";
-		const contentText = extractTextFromLexical(doc.content);
+		const contentText = lexicalToText(doc.content);
 
 		// Resolve relation names for better semantic search
 		const resolveNames = async (
@@ -248,6 +254,7 @@ export const PracticalGuides: CollectionConfig = {
 		useAsTitle: "title",
 		group: { fr: "Contenus" },
 	},
+	defaultPopulate: practicalGuideCardSelect,
 	hooks: {
 		beforeDelete: [beforeDeletePracticalGuide],
 		afterChange: [afterChangePracticalGuide],
@@ -277,6 +284,31 @@ export const PracticalGuides: CollectionConfig = {
 							type: "text",
 							required: true,
 							label: { fr: "Titre" },
+							admin: {
+								description:
+									"Titre complet affiché en haut de la page de la fiche pratique et dans le fil d'Ariane. Sert aussi de titre SEO si aucun n'est renseigné.",
+							},
+						},
+						{
+							name: "simplifiedTitle",
+							type: "text",
+							required: false,
+							label: { fr: "Titre court" },
+							admin: {
+								description:
+									"Titre affiché sur les cartes des fiches pratiques (page « Fiches pratiques », recherche, recommandations…). Par défaut identique au titre : laissez vide ou inchangé pour qu'il suive le titre.",
+							},
+							hooks: {
+								beforeChange: [
+									// Follows `title` until the editor sets a different value.
+									({ value, siblingData, originalDoc }) => {
+										const input = typeof value === "string" ? value.trim() : "";
+										if (!input || input === originalDoc?.title)
+											return siblingData?.title ?? (input || null);
+										return input;
+									},
+								],
+							},
 						},
 						standardFields.description,
 						standardFields.wysiwyg,
@@ -313,6 +345,21 @@ export const PracticalGuides: CollectionConfig = {
 			},
 		},
 		{
+			name: "lastUpdatedAt",
+			type: "date",
+			required: false,
+			label: { fr: "Date de mise à jour" },
+			admin: {
+				position: "sidebar",
+				description:
+					"Facultative. Si renseignée, une mention « Mis à jour le » est affichée sur le site à côté de « Publié le ».",
+				date: {
+					displayFormat: "dd/MM/yyyy",
+				},
+			},
+		},
+		...guideViewCountFields,
+		{
 			name: "image",
 			type: "upload",
 			relationTo: "medias",
@@ -332,7 +379,7 @@ export const PracticalGuides: CollectionConfig = {
 				position: "sidebar",
 			},
 		},
-		slugField("practical-guides"),
+		slugField("practical-guides", { editable: true }),
 		{
 			name: "conditions",
 			type: "relationship",

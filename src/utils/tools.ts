@@ -3,7 +3,7 @@ import type { AugmentedCourse } from "~/server/api/routers/courses";
 import type { AugmentedPracticalGuide } from "~/server/api/routers/practical-guides";
 
 import type { DefaultTypedEditorState } from "@payloadcms/richtext-lexical";
-import type { SerializedLexicalNodeWithParent } from "@payloadcms/richtext-lexical/html";
+import { CHATBOT_ENABLED } from "~/utils/chatbot";
 
 export type Link = {
 	text: string;
@@ -49,7 +49,7 @@ export function generateSummaryFromRichText(
 
 		nodes.forEach((node) => {
 			if (node.tag === "h2") {
-				const text = extractTextFromNodes(node.children ?? []);
+				const text = lexicalToText(node.children ?? []);
 
 				links.push({
 					linkProps: { href: `#${slugify(text)}` },
@@ -59,7 +59,7 @@ export function generateSummaryFromRichText(
 
 			if (
 				node.type === "block" &&
-				node.fields?.blockType === "callout" &&
+				["callout", "carousel"].includes(node.fields?.blockType) &&
 				node.fields.titleAs === "h2" &&
 				node.fields.title
 			) {
@@ -82,8 +82,41 @@ export function generateSummaryFromRichText(
 	return h2FromNodes(content.root.children);
 }
 
-export function extractTextFromNodes(node: SerializedLexicalNodeWithParent[]) {
-	return node.map((child: any) => child.text ?? "").join(" ");
+const INLINE_NODE_TYPES = new Set(["text", "link", "autolink"]);
+
+/**
+ * Plain text of a Lexical tree: an editor state, a node or a list of nodes.
+ * Inline runs are concatenated as is, so formatting inside a word does not
+ * split it; line breaks, tabs and block boundaries become a single space.
+ */
+export function lexicalToText(node: unknown): string {
+	const collect = (n: unknown): string => {
+		if (Array.isArray(n)) return n.map(collect).join("");
+		if (!n || typeof n !== "object") return "";
+
+		const { type, text, children, root } = n as {
+			type?: string;
+			text?: unknown;
+			children?: unknown;
+			root?: unknown;
+		};
+		if (root) return collect(root);
+		if (typeof text === "string") return text;
+		if (type === "linebreak" || type === "tab") return " ";
+
+		const inner = Array.isArray(children) ? collect(children) : "";
+		return type && INLINE_NODE_TYPES.has(type) ? inner : ` ${inner} `;
+	};
+
+	return collect(node).replace(/\s+/g, " ").trim();
+}
+
+export function firstParagraphText(content?: DefaultTypedEditorState): string {
+	const paragraph = content?.root?.children?.find(
+		(node) => node.type === "paragraph" && lexicalToText(node),
+	);
+
+	return paragraph ? lexicalToText(paragraph) : "";
 }
 
 export const sanitizeArray = (values: string[]): string[] =>
@@ -97,6 +130,14 @@ export const deserialize = (value?: string | string[]) => {
 	return sanitizeArray(typeof value === "string" ? value.split(",") : []);
 };
 
+export const populated = <T>(docs: (T | number)[] | null | undefined): T[] =>
+	(docs ?? []).filter(
+		(doc): doc is T => doc !== null && typeof doc === "object",
+	);
+
+export const buildCourseRedirect = (course: AugmentedCourse) =>
+	course.slug ? `/formations/${course.slug}` : (course.link ?? "/formations");
+
 export function courseQuery(
 	course: AugmentedCourse,
 	condition: string,
@@ -106,7 +147,7 @@ export function courseQuery(
 		course.conditions.some((c) => c.slug.toLowerCase() === condition) &&
 		(course.description.toLowerCase().includes(query) ||
 			course.title.toLowerCase().includes(query) ||
-			course.theme.name.toLowerCase().includes(query))
+			course.themes.some((t) => t.name.toLowerCase().includes(query)))
 	);
 }
 
@@ -138,10 +179,14 @@ export const skipLinks: SkipLinkType[] = [
 		anchor: "#search-global",
 		label: "Aller à la recherche",
 	},
-	{
-		anchor: "#chatbot",
-		label: "Aller à l'assistant conversationnel",
-	},
+	...(CHATBOT_ENABLED
+		? [
+				{
+					anchor: "#chatbot",
+					label: "Aller à l'assistant conversationnel",
+				},
+			]
+		: []),
 ];
 
 const HEX_COLOR_REGEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;

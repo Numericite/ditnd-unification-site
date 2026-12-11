@@ -1,9 +1,13 @@
 // storage-adapter-import-placeholder
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { nodemailerAdapter } from "@payloadcms/email-nodemailer";
-import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import {
+	type DefaultTypedEditorState,
+	lexicalEditor,
+} from "@payloadcms/richtext-lexical";
 import path from "node:path";
 import { buildConfig } from "payload";
+import { createTransport } from "nodemailer";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { s3Storage } from "@payloadcms/storage-s3";
@@ -11,10 +15,12 @@ import { searchPlugin } from "@payloadcms/plugin-search";
 import { seoPlugin } from "@payloadcms/plugin-seo";
 import { beforeSyncPracticalGuide } from "./search";
 import { mdaRedirectsPlugin } from "./plugins/redirects";
+import { coursesTeamPlugin } from "./plugins/coursesTeam";
 
 import { Users } from "./collections/Users";
 import { Personas } from "./collections/Personas";
 import { Conditions } from "./collections/Conditions";
+import { Commissions } from "./collections/Commissions";
 import { Courses } from "./collections/Courses";
 import { PracticalGuides } from "./collections/PracticalGuides";
 import { Themes } from "./collections/Themes";
@@ -25,6 +31,9 @@ import { GlossaryCategories } from "./collections/GlossaryCategories";
 import { MapCategories } from "./collections/MapCategories";
 import { MapMarkers } from "./collections/MapMarkers";
 import { Maps } from "./collections/Maps";
+import { News } from "./collections/News";
+import { Pages } from "./collections/Pages";
+import { PageSections } from "./collections/PageSections";
 import { en } from "@payloadcms/translations/languages/en";
 import { fr } from "@payloadcms/translations/languages/fr";
 
@@ -33,9 +42,12 @@ import {
 	addPracticalGuidesTableVector,
 	addCoursesTable,
 	addCoursesTableVector,
+	addPagesTable,
+	addPagesTableVector,
 	hideForNonAdmin,
 	isAdmin,
 } from "./hooks";
+import { firstParagraphText } from "~/utils/tools";
 
 const hasAwsCreds = Boolean(
 	process.env.S3_ACCESS_KEY_ID &&
@@ -45,11 +57,16 @@ const hasAwsCreds = Boolean(
 );
 import { CMSHome } from "./globals/cms/Home";
 import { CMSFooter } from "./globals/cms/Footer";
-import { CMSAbout } from "./globals/cms/About";
-import { CMSCartographie } from "./globals/cms/Cartographie";
-import { CMSNewsletter } from "./globals/cms/Newsletter";
+import { CMSMenu } from "./globals/cms/Menu";
+import { CMSCoursesPage } from "./globals/cms/CoursesPage";
 import { PracticalGuideViews } from "./collections/PracticalGuidesViews";
+import { withSafeLinkFeature } from "./features/link/safeLinkFeature";
 import { SimplifiedContentGenerator } from "./globals/SimplifiedContentGenerator";
+import {
+	type SectionRef,
+	documentPath,
+	withPopulatedSection,
+} from "~/utils/pages";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -64,7 +81,7 @@ export default buildConfig({
 		defaultFromAddress:
 			process.env.SMTP_FROM_ADDRESS || "contact@maisondelautisme.gouv.fr",
 		defaultFromName: process.env.SMTP_FROM_NAME || "Maison de l'autisme",
-		transportOptions: {
+		transport: createTransport({
 			host: smtpHost || "localhost",
 			port: smtpPort,
 			secure: smtpPort === 465,
@@ -73,7 +90,7 @@ export default buildConfig({
 					? { user: smtpUser, pass: smtpPassword }
 					: undefined,
 			ignoreTLS: !smtpUser && !smtpPassword,
-		},
+		}),
 	}),
 	admin: {
 		user: Users.slug,
@@ -96,15 +113,32 @@ export default buildConfig({
 			},
 		},
 		livePreview: {
-			url: ({ data, collectionConfig }) => {
-				if (!data || collectionConfig?.slug !== "practical-guides") return;
+			url: async ({ data, collectionConfig, req }) => {
+				if (!data) return;
 
-				const basePath =
-					data._status === "draft"
-						? `/draft/${data.slug}`
-						: `/fiches-pratiques/${data.slug}`;
+				if (collectionConfig?.slug === "pages") {
+					const basePath =
+						data._status === "draft"
+							? `/draft/${data.slug}?collection=pages`
+							: documentPath("pages", await withPopulatedSection(req, data));
+					return `${basePath}${data._status !== "draft" ? `?v=${data.updatedAt}` : `&v=${data.updatedAt}`}`;
+				}
 
-				return `${basePath}?v=${data.updatedAt}`;
+				if (collectionConfig?.slug === "practical-guides") {
+					const basePath =
+						data._status === "draft"
+							? `/draft/${data.slug}`
+							: documentPath("practical-guides", data);
+					return `${basePath}?v=${data.updatedAt}`;
+				}
+
+				if (collectionConfig?.slug === "courses") {
+					const basePath =
+						data._status === "draft"
+							? `/draft/${data.slug}?collection=courses`
+							: documentPath("courses", data);
+					return `${basePath}${data._status !== "draft" ? `?v=${data.updatedAt}` : `&v=${data.updatedAt}`}`;
+				}
 			},
 			breakpoints: [
 				{
@@ -126,13 +160,17 @@ export default buildConfig({
 					height: 900,
 				},
 			],
-			collections: ["practical-guides"],
+			collections: ["practical-guides", "pages", "courses"],
 		},
 	},
 	collections: [
 		Medias,
+		Pages,
+		PageSections,
 		PracticalGuides,
 		Courses,
+		Commissions,
+		News,
 		Journeys,
 		PracticalGuideViews,
 		Glossary,
@@ -146,14 +184,15 @@ export default buildConfig({
 		Users,
 	],
 	globals: [
+		CMSMenu,
 		CMSHome,
 		CMSFooter,
-		CMSAbout,
-		CMSCartographie,
-		CMSNewsletter,
+		CMSCoursesPage,
 		SimplifiedContentGenerator,
 	],
-	editor: lexicalEditor(),
+	editor: lexicalEditor({
+		features: ({ defaultFeatures }) => withSafeLinkFeature(defaultFeatures),
+	}),
 	i18n: {
 		supportedLanguages: { en, fr },
 		translations: {
@@ -173,8 +212,12 @@ export default buildConfig({
 	},
 	db: postgresAdapter({
 		extensions: ["vector"],
-		beforeSchemaInit: [addPracticalGuidesTable, addCoursesTable],
-		afterSchemaInit: [addPracticalGuidesTableVector, addCoursesTableVector],
+		beforeSchemaInit: [addPracticalGuidesTable, addCoursesTable, addPagesTable],
+		afterSchemaInit: [
+			addPracticalGuidesTableVector,
+			addCoursesTableVector,
+			addPagesTableVector,
+		],
 		// Par défaut l'adaptateur pousse le schéma dès que NODE_ENV n'est pas
 		// "production" — ce qui inclut les `payload run` des scripts seed, qui ne
 		// positionnent aucun NODE_ENV et synchronisaient donc silencieusement toute
@@ -251,7 +294,7 @@ export default buildConfig({
 			},
 		}),
 		seoPlugin({
-			collections: ["practical-guides", "courses"],
+			collections: ["practical-guides", "courses", "pages"],
 			uploadsCollection: "medias",
 			tabbedUI: true,
 			generateTitle: ({ doc }) => {
@@ -260,23 +303,36 @@ export default buildConfig({
 					? `${title} - Maison de l'autisme`
 					: "Maison de l'autisme";
 			},
-			generateDescription: ({ doc }) => {
-				const description = (doc as Record<string, unknown>)?.description;
-				return typeof description === "string" ? description : "";
+			generateDescription: ({ doc, collectionConfig }) => {
+				const data = doc as Record<string, unknown>;
+				if (typeof data?.description === "string") return data.description;
+
+				if (collectionConfig?.slug === "pages") {
+					const text = firstParagraphText(
+						data?.content as DefaultTypedEditorState | undefined,
+					);
+					return text.length > 155 ? `${text.slice(0, 152).trimEnd()}…` : text;
+				}
+
+				return "";
 			},
-			generateURL: ({ doc, collectionConfig }) => {
-				const slug = (doc as Record<string, unknown>)?.slug;
-				const basePath =
-					collectionConfig?.slug === "courses"
-						? "formations"
-						: "fiches-pratiques";
-				return typeof slug === "string"
-					? `${process.env.NEXT_PUBLIC_SITE_URL || ""}/${basePath}/${slug}`
-					: "";
+			generateURL: async ({ doc, collectionConfig, req }) => {
+				const path = documentPath(
+					collectionConfig?.slug,
+					await withPopulatedSection(
+						req,
+						(doc ?? {}) as { slug?: string | null; section?: SectionRef },
+					),
+				);
+				return path ? `${process.env.NEXT_PUBLIC_SITE_URL || ""}${path}` : "";
 			},
 		}),
 		s3Storage({
 			enabled: hasAwsCreds && process.env.NODE_ENV === "production",
+			// Le plugin n'est actif qu'en production, mais il ajoute des colonnes
+			// (`prefix`, `_objectKey`) à `medias`. Sans ceci, le schéma de dev —
+			// et donc les migrations générées — ne les contiennent pas.
+			alwaysInsertFields: true,
 			collections: {
 				medias: true,
 			},
@@ -289,5 +345,6 @@ export default buildConfig({
 				region: process.env.S3_REGION || "",
 			},
 		}),
+		coursesTeamPlugin,
 	],
 });

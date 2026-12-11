@@ -3,14 +3,38 @@ import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import Head from "next/head";
 import { tss } from "tss-react/dsfr";
 import PageContent from "~/components/ui/PageContent";
-import { personStore, tdhStore } from "~/state/store";
+import {
+	lockedMenuStore,
+	menuStore,
+	personStore,
+	tdhStore,
+} from "~/state/store";
 import { personsAndProTiles } from "~/utils/pictograms";
+import type { GetServerSideProps } from "next";
+import { createCaller } from "~/server/api/root";
+import { createTRPCContext } from "~/server/api/trpc";
+import type { SectionLink } from "~/server/pages";
+import { type SitePlanEntry, buildSitePlan } from "~/utils/sitePlan";
 
-export default function PlanDuSite() {
+type Props = {
+	sections: Awaited<ReturnType<typeof getSitemap>>["sections"];
+	rootPages: SectionLink[];
+};
+
+export default function PlanDuSite({ sections, rootPages }: Props) {
 	const { classes, cx } = useStyles();
 
-	const personas = personsAndProTiles(personStore.get());
-	const conditions = tdhStore.get();
+	const plan = buildSitePlan({
+		lockedMenu: lockedMenuStore.get(),
+		menu: menuStore.get(),
+		personas: personsAndProTiles(personStore.get()),
+		conditions: tdhStore.get(),
+		sections: sections.map(({ section, links }) => ({
+			section: { slug: section.slug, title: section.title },
+			links,
+		})),
+		rootPages,
+	});
 
 	return (
 		<>
@@ -18,7 +42,7 @@ export default function PlanDuSite() {
 				<title>Plan du site - Maison de l'autisme</title>
 				<meta
 					name="description"
-					content="Plan du site de la Maison de l'autisme : retrouvez l'ensemble des pages et rubriques du site national d'informations sur l'autisme et les troubles du neurodéveloppement."
+					content="Plan du site de la Maison de l'autisme : retrouvez l'ensemble des pages et rubriques du site national d'informations sur l'autisme et ses troubles associés."
 				/>
 			</Head>
 			<div className={fr.cx("fr-container", "fr-pb-10v")}>
@@ -31,101 +55,15 @@ export default function PlanDuSite() {
 					<h1>Plan du site</h1>
 
 					<nav aria-label="Plan du site">
-						<section className={cx(classes.section)}>
-							<h2>Accueil</h2>
-							<ul className={cx(classes.sitemapList)}>
-								<li>
-									<a className={fr.cx("fr-link")} href="/">
-										Page d'accueil
-									</a>
-								</li>
-							</ul>
-						</section>
-
-						<section className={cx(classes.section)}>
-							<h2>Mon parcours</h2>
-							<p className={fr.cx("fr-text--sm", "fr-mb-2w")}>
-								Trouvez les ressources adaptées à votre profil
-							</p>
-							{personas.length > 0 && (
-								<ul className={cx(classes.sitemapList)}>
-									{personas.map((persona) => (
-										<li key={persona.slug}>
-											<a
-												className={fr.cx("fr-link")}
-												href={`/parcours/${persona.slug}`}
-											>
-												{persona.name}
-											</a>
-											{conditions && conditions.length > 0 && (
-												<ul className={cx(classes.sitemapList)}>
-													{conditions.map((condition) => (
-														<li key={`${persona.slug}-${condition.slug}`}>
-															<a
-																className={fr.cx("fr-link")}
-																href={`/parcours/${persona.slug}/${condition.slug}`}
-																title={`${persona.name} par le ${condition.acronym || condition.name}`}
-															>
-																par le {condition.acronym || condition.name}
-															</a>
-														</li>
-													))}
-												</ul>
-											)}
-										</li>
-									))}
-								</ul>
-							)}
-						</section>
-
-						<section className={cx(classes.section)}>
-							<h2>S'informer</h2>
-							<p className={fr.cx("fr-text--sm", "fr-mb-2w")}>
-								Ressources et informations sur l'autisme et les troubles du
-								neurodéveloppement
-							</p>
-							<ul className={cx(classes.sitemapList)}>
-								<li>
-									<a className={fr.cx("fr-link")} href="/fiches-pratiques">
-										Fiches pratiques
-									</a>
-								</li>
-								<li>
-									<a className={fr.cx("fr-link")} href="/formations">
-										Formations
-									</a>
-								</li>
-							</ul>
-						</section>
-
-						<section className={cx(classes.section)}>
-							<h2>À propos</h2>
-							<ul className={cx(classes.sitemapList)}>
-								<li>
-									<a
-										className={fr.cx("fr-link")}
-										href="/a-propos/maison-de-l-autisme"
-									>
-										Maison de l'autisme
-									</a>
-								</li>
-								<li>
-									<a className={fr.cx("fr-link")} href="/a-propos/gncra">
-										GNCRA
-									</a>
-								</li>
-								<li>
-									<a className={fr.cx("fr-link")} href="/a-propos/cra">
-										CRA
-									</a>
-								</li>
-								<li>
-									<a className={fr.cx("fr-link")} href="/a-propos/glossaire">
-										Glossaire
-									</a>
-								</li>
-							</ul>
-						</section>
+						{plan.map((group, index) => (
+							<section
+								key={`${group.title}-${index}`}
+								className={cx(classes.section)}
+							>
+								<h2>{group.href ? <PlanLink entry={group} /> : group.title}</h2>
+								<PlanList entries={group.children} />
+							</section>
+						))}
 
 						<section className={cx(classes.section)}>
 							<h2>Informations et obligations légales</h2>
@@ -141,13 +79,8 @@ export default function PlanDuSite() {
 									</a>
 								</li>
 								<li>
-									<a className={fr.cx("fr-link")} href="/contact-particuliers">
-										Contact particuliers
-									</a>
-								</li>
-								<li>
-									<a className={fr.cx("fr-link")} href="/contact-pros-cra">
-										Contact professionnels
+									<a className={fr.cx("fr-link")} href="/donnees-personnelles">
+										Données personnelles
 									</a>
 								</li>
 							</ul>
@@ -158,6 +91,62 @@ export default function PlanDuSite() {
 		</>
 	);
 }
+
+function PlanLink({
+	entry,
+	className,
+}: {
+	entry: SitePlanEntry;
+	className?: string;
+}) {
+	return entry.external ? (
+		<a
+			className={className}
+			href={entry.href}
+			target="_blank"
+			rel="noopener noreferrer"
+			title={`${entry.title}, nouvelle fenêtre`}
+		>
+			{entry.title}
+		</a>
+	) : (
+		<a className={className} href={entry.href} title={entry.linkTitle}>
+			{entry.title}
+		</a>
+	);
+}
+
+function PlanList({ entries }: { entries: SitePlanEntry[] }) {
+	const { classes } = useStyles();
+	if (entries.length === 0) return null;
+	return (
+		<ul className={classes.sitemapList}>
+			{entries.map((entry, index) => (
+				<li key={`${entry.href ?? entry.title}-${index}`}>
+					{entry.href ? (
+						<PlanLink entry={entry} className={fr.cx("fr-link")} />
+					) : (
+						entry.title
+					)}
+					<PlanList entries={entry.children} />
+				</li>
+			))}
+		</ul>
+	);
+}
+
+const getSitemap = async () => {
+	const caller = createCaller(await createTRPCContext());
+	const [sections, rootPages] = await Promise.all([
+		caller.page.listSections(),
+		caller.page.listRootPages(),
+	]);
+	return { sections, rootPages };
+};
+
+export const getServerSideProps: GetServerSideProps<Props> = async () => ({
+	props: await getSitemap(),
+});
 
 const useStyles = tss.withName({ PlanDuSite }).create({
 	section: {

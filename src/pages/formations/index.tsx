@@ -1,6 +1,6 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import Head from "next/head";
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useState } from "react";
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import SingleSkipLink from "~/components/ui/SingleSkipLink";
 import {
@@ -8,7 +8,6 @@ import {
 	type CoursesFiltersQuery,
 } from "~/components/Courses/SearchCoursesDisplay";
 import { CoursesFiltersDisplay } from "~/components/Courses/CoursesFiltersDisplay";
-import type { FiltersQuery } from "~/components/PracticalGuides/GuidesFiltersDisplay";
 import { tss } from "tss-react/dsfr";
 import { deserialize } from "~/utils/tools";
 import PageContent from "~/components/ui/PageContent";
@@ -17,10 +16,17 @@ import { createCaller } from "~/server/api/root";
 import { createTRPCContext } from "~/server/api/trpc";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
 import { DEFAULT_PAGE_SIZE, type PaginatedResult } from "~/utils/pagination";
+import { getPayload } from "payload";
+import payloadConfig from "~/payload/payload.config";
+import Link from "next/link";
+import { REFERENCE_POPULATE } from "~/utils/links";
+import { type NavLink, resolveLinks } from "~/utils/menu";
 
 type CoursesPaginatedResult = PaginatedResult<AugmentedCourse>;
 
 type Props = {
+	intro: string | null;
+	moreLink: NavLink | null;
 	initialFilters: CoursesFiltersQuery;
 	initialQuery: string;
 	initialPage: number;
@@ -28,6 +34,8 @@ type Props = {
 };
 
 export default function Courses({
+	intro,
+	moreLink,
 	initialFilters,
 	initialQuery,
 	initialPage,
@@ -41,25 +49,67 @@ export default function Courses({
 		<>
 			<Head>
 				<title>
-					Formations sur l'autisme et les troubles du neurodéveloppement -
+					Catalogue des formations sur l'autisme et ses troubles associés -
 					Maison de l'autisme
 				</title>
 				<meta
 					name="description"
-					content="Découvrez les formations sur l'autisme et les troubles du neurodéveloppement : sensibilisation, accompagnement, pratiques professionnelles."
+					content="Découvrez les formations sur l'autisme et ses troubles associés : sensibilisation, accompagnement, pratiques professionnelles."
 				/>
 			</Head>
-			<div className={fr.cx("fr-container", "fr-pb-8w")}>
-				<Breadcrumb
-					currentPageLabel="Formations"
-					homeLinkProps={{
-						href: "/",
-					}}
-					segments={[]}
-				/>
+			<div className={classes.header}>
+				<div className={fr.cx("fr-container")}>
+					<Breadcrumb
+						className={classes.breadcrumb}
+						currentPageLabel="Catalogue des formations"
+						homeLinkProps={{
+							href: "/",
+						}}
+						segments={[
+							{ label: "Me former", linkProps: { href: "/se-former" } },
+						]}
+					/>
+					<h1 className={classes.title}>Catalogue des formations</h1>
+					{intro && <p className={classes.intro}>{intro}</p>}
+					{moreLink &&
+						(moreLink.external ? (
+							<a
+								className={cx(
+									fr.cx(
+										"fr-link",
+										"fr-link--sm",
+										"fr-icon-external-link-line",
+										"fr-link--icon-right",
+									),
+									classes.moreLink,
+								)}
+								href={moreLink.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								title={`${moreLink.title} - nouvelle fenêtre`}
+							>
+								{moreLink.title}
+							</a>
+						) : (
+							<Link
+								className={cx(
+									fr.cx(
+										"fr-link",
+										"fr-link--sm",
+										"fr-icon-arrow-right-line",
+										"fr-link--icon-right",
+									),
+									classes.moreLink,
+								)}
+								href={moreLink.href}
+							>
+								{moreLink.title}
+							</Link>
+						))}
+				</div>
+			</div>
+			<div className={fr.cx("fr-container", "fr-pt-4w", "fr-pb-8w")}>
 				<PageContent>
-					<h1 className={fr.cx("fr-mb-4w")}>Formations</h1>
-
 					<div className={fr.cx("fr-grid-row", "fr-grid-row--gutters")}>
 						<aside
 							className={cx(
@@ -74,11 +124,7 @@ export default function Courses({
 									anchor="#results"
 								/>
 								<div className={fr.cx("fr-mt-2w")}>
-									<CoursesFiltersDisplay
-										setFilters={
-											setFilters as Dispatch<SetStateAction<FiltersQuery>>
-										}
-									/>
+									<CoursesFiltersDisplay setFilters={setFilters} />
 								</div>
 							</div>
 						</aside>
@@ -119,23 +165,44 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 		),
 		themes: deserialize(ctx.query.themes as string | string[] | undefined),
 		personas: deserialize(ctx.query.personas as string | string[] | undefined),
-		type: deserialize(ctx.query.type as string | string[] | undefined),
+		formats: deserialize(ctx.query.formats as string | string[] | undefined),
+		durations: deserialize(
+			ctx.query.durations as string | string[] | undefined,
+		),
+		commissions: deserialize(
+			ctx.query.commissions as string | string[] | undefined,
+		),
 	};
 	const initialQuery =
 		typeof ctx.query.search === "string" ? ctx.query.search : "";
 	const initialPage = parsePageParam(ctx.query.page);
 
 	const caller = createCaller(await createTRPCContext());
+	const payload = await getPayload({ config: payloadConfig });
 
-	const initialData = await caller.course.getByFilters({
-		...initialFilters,
-		text: initialQuery,
-		page: initialPage,
-		limit: DEFAULT_PAGE_SIZE,
-	});
+	const [initialData, { catalogue }] = await Promise.all([
+		caller.course.getByFilters({
+			...initialFilters,
+			text: initialQuery,
+			page: initialPage,
+			limit: DEFAULT_PAGE_SIZE,
+		}),
+		payload.findGlobal({
+			slug: "courses-page",
+			select: { catalogue: true },
+			depth: 2,
+			populate: REFERENCE_POPULATE,
+		}),
+	]);
 
 	return {
 		props: {
+			intro: catalogue?.intro?.trim() || null,
+			moreLink: catalogue?.moreLink?.label
+				? (resolveLinks([
+						{ title: catalogue.moreLink.label, link: catalogue.moreLink.link },
+					])[0] ?? null)
+				: null,
 			initialFilters,
 			initialQuery,
 			initialPage,
@@ -145,6 +212,28 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 };
 
 const useStyles = tss.withName({ Courses }).create({
+	header: {
+		backgroundColor: fr.colors.decisions.background.alt.blueFrance.default,
+		paddingTop: fr.spacing("2w"),
+		paddingBottom: fr.spacing("4w"),
+	},
+	breadcrumb: {
+		margin: `0 0 ${fr.spacing("2w")}`,
+	},
+	title: {
+		color: fr.colors.decisions.text.active.blueFrance.default,
+		marginBottom: fr.spacing("2w"),
+	},
+	intro: {
+		maxWidth: "58rem",
+		marginBottom: 0,
+		whiteSpace: "pre-line",
+		color: fr.colors.decisions.text.default.grey.default,
+	},
+	moreLink: {
+		display: "inline-block",
+		marginTop: fr.spacing("2w"),
+	},
 	borderRight: {
 		borderRight: "2px solid var(--border-default-grey)",
 	},

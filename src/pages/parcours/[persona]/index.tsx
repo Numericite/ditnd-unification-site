@@ -1,10 +1,17 @@
 import { fr } from "@codegouvfr/react-dsfr";
+import configPromise from "@payload-config";
+import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
+import { getPayload } from "payload";
 import { tss } from "tss-react/dsfr";
 import { PersonaTiles, type TagItem } from "~/components/HomePage/PersonaTiles";
+import ErrorPage from "~/components/ui/ErrorPage/ErrorPage";
 import PageContent from "~/components/ui/PageContent";
-import { personStore, proStore, tdhStore } from "~/state/store";
+import { legacyRedirect } from "~/server/redirects";
+import { ContactBanner } from "~/components/ui/PersonaPage/ContactBanner";
+import { homeCMSStore, personStore, proStore, tdhStore } from "~/state/store";
+import { findHomeSection } from "~/utils/homeSections";
 import { personsAndProTiles } from "~/utils/pictograms";
 
 function isProfessional(persona_slug: string) {
@@ -17,15 +24,30 @@ function isProfessionalSub(_persona_slug: string) {
 	return false;
 }
 
-export default function JourneyPage() {
+type Props = { isNotFound?: boolean };
+
+export default function JourneyPage({ isNotFound }: Props) {
 	const { classes, cx } = useStyles();
 
 	const router = useRouter();
 	const persona_slug = router.query.persona as string;
 
+	if (isNotFound) {
+		return (
+			<>
+				<Head>
+					<title>Page non trouvée - Maison de l'autisme</title>
+					<meta name="robots" content="noindex" />
+				</Head>
+				<ErrorPage />
+			</>
+		);
+	}
+
 	const conditions = tdhStore.get();
 	const professionalPersonas = proStore.get();
 	const personas = personsAndProTiles(personStore.get());
+	const contactCMS = findHomeSection(homeCMSStore.get(), "contact");
 
 	const persona = isProfessionalSub(persona_slug)
 		? professionalPersonas.find((p) => p.slug === persona_slug)
@@ -81,9 +103,9 @@ export default function JourneyPage() {
 				/>
 			</Head>
 
-			<div className={cx(classes.coloredContainer)}>
-				<div className={fr.cx("fr-pb-4w", "fr-container")}>
-					<PageContent>
+			<PageContent>
+				<div className={cx(classes.coloredContainer)}>
+					<div className={fr.cx("fr-pb-4w", "fr-container")}>
 						<PersonaTiles
 							key={persona_slug}
 							tiles={personas}
@@ -93,12 +115,37 @@ export default function JourneyPage() {
 							breadCrumb
 							mainTitle
 						/>
-					</PageContent>
+						{contactCMS && (
+							<ContactBanner
+								contactCMS={contactCMS}
+								className={fr.cx("fr-mt-4w")}
+							/>
+						)}
+					</div>
 				</div>
-			</div>
+			</PageContent>
 		</>
 	);
 }
+
+export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
+	const persona = ctx.params?.persona;
+	const payload = await getPayload({ config: configPromise });
+	const { totalDocs } =
+		typeof persona === "string"
+			? await payload.count({
+					collection: "personas",
+					where: { slug: { equals: persona } },
+				})
+			: { totalDocs: 0 };
+	if (totalDocs > 0) return { props: {} };
+
+	const redirect = await legacyRedirect(ctx.resolvedUrl);
+	if (redirect) return redirect;
+
+	ctx.res.statusCode = 404;
+	return { props: { isNotFound: true } };
+};
 
 const useStyles = tss.withName("JourneyPersonaPage").create({
 	coloredContainer: {

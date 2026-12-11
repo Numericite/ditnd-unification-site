@@ -25,6 +25,7 @@ type Props =
 			persona: string;
 			condition: string;
 			conditionDescription: string;
+			customTitle: string | null;
 	  };
 
 export default function JourneyPage(props: Props) {
@@ -42,7 +43,8 @@ export default function JourneyPage(props: Props) {
 		);
 	}
 
-	const { journey, persona, condition, conditionDescription } = props;
+	const { journey, persona, condition, conditionDescription, customTitle } =
+		props;
 
 	const isProPersona = isProfessionalPersona(persona);
 
@@ -54,7 +56,7 @@ export default function JourneyPage(props: Props) {
 	const journeyIntro =
 		journey.persona.journeyIntro ??
 		`Je suis un ${journey.persona.name.toLowerCase()} interessé par le`;
-	const pageTitle = `${journeyIntro} ${conditionLabel}`;
+	const pageTitle = customTitle ?? `${journeyIntro} ${conditionLabel}`;
 
 	const breadcrumbSegments = isProPersona
 		? [
@@ -94,28 +96,34 @@ export default function JourneyPage(props: Props) {
 			</div>
 			<PageContent>
 				<div className={fr.cx("fr-container")}>
-					<div className={fr.cx("fr-py-4w")}>
+					<div className={fr.cx("fr-pb-4w")}>
 						<div
 							className={fr.cx("fr-grid-row", "fr-grid-row--gutters")}
 							style={{ alignItems: "stretch" }}
 						>
 							<div
-								className={fr.cx("fr-col-12", "fr-col-lg-6")}
+								className={fr.cx("fr-col-12", "fr-col-lg-8")}
 								style={{ alignContent: "center" }}
 							>
 								<h1>{pageTitle}</h1>
-								<p>{conditionDescription}</p>
+								<p className={classes.description}>{conditionDescription}</p>
 							</div>
-							<div className={fr.cx("fr-col-12", "fr-col-lg-6")}>
+							<div
+								className={cx(
+									fr.cx("fr-col-12", "fr-col-lg-4"),
+									classes.imageColumn,
+								)}
+							>
 								<Image
-									className={fr.cx("fr-responsive-img")}
+									className={classes.image}
 									fetchPriority="high"
 									priority
 									alt=""
 									role="presentation"
 									src={journey.image?.url ?? "/placeholder.16x9.png"}
-									width={580}
-									height={350}
+									width={384}
+									height={384}
+									sizes="12rem"
 								/>
 							</div>
 						</div>
@@ -138,6 +146,17 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 		return { props: { isNotFound: true } };
 	}
 
+	const lowerCondition = condition.toLowerCase();
+	if (condition !== lowerCondition) {
+		const queryString = ctx.resolvedUrl.split("?")[1];
+		return {
+			redirect: {
+				destination: `/parcours/${persona}/${lowerCondition}${queryString ? `?${queryString}` : ""}`,
+				permanent: true,
+			},
+		};
+	}
+
 	const caller = createCaller(await createTRPCContext());
 
 	try {
@@ -152,12 +171,24 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 			return { props: { isNotFound: true } };
 		}
 
+		const customText = conditionData
+			? journey.conditionTexts?.find((row) => {
+					const id =
+						typeof row.condition === "object"
+							? row.condition.id
+							: row.condition;
+					return id === conditionData.id;
+				})
+			: undefined;
+
 		return {
 			props: {
 				journey,
 				persona,
 				condition,
-				conditionDescription: conditionData?.fullDescription ?? "",
+				conditionDescription:
+					customText?.description ?? conditionData?.fullDescription ?? "",
+				customTitle: customText?.title ?? null,
 			},
 		};
 	} catch {
@@ -175,6 +206,24 @@ const useStyles = tss.withName("JourneyConditionPage").create({
 		top: "var(--sticky-top)",
 		".fr-summary__link:before": {
 			visibility: "hidden",
+		},
+	},
+	description: {
+		whiteSpace: "pre-line",
+	},
+	imageColumn: {
+		display: "flex",
+		justifyContent: "center",
+		alignItems: "center",
+		[fr.breakpoints.down("lg")]: {
+			order: -1,
+		},
+	},
+	image: {
+		height: "12rem",
+		width: "auto",
+		[fr.breakpoints.down("lg")]: {
+			height: "9rem",
 		},
 	},
 	centeredContainer: {

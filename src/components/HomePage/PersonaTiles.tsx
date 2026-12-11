@@ -1,12 +1,14 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import { useState, useRef, useEffect } from "react";
+import { trackEvent } from "~/components/Matomo/Matomo";
 import { homeCMSStore, proStore, tdhStore } from "~/state/store";
 import { PersonaGrid } from "../ui/HomePage/PersonaGrid";
 import Tag from "@codegouvfr/react-dsfr/Tag";
 import { useRouter } from "next/router";
 import { tss } from "tss-react/dsfr";
-import type { Persona } from "~/payload/payload-types";
-import type { PictogramName } from "~/utils/pictograms";
+import type { HomePersonaTilesSection, Persona } from "~/payload/payload-types";
+import { findHomeSection } from "~/utils/homeSections";
+import { type PictogramName, pictogramMap } from "~/utils/pictograms";
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 
 export type PersonaTypes =
@@ -38,13 +40,19 @@ export type TagItem = {
 // 	display: "condition",
 // };
 
-const titleByDisplay: Record<PersonaTypes, string> = {
-	default: "Qui êtes vous?",
-	person: "Sur quel trouble voulez-vous vous informer ?",
-	professional: "Quel type de professionnel êtes-vous ?",
-	afterProfessional: "Sur quel trouble voulez-vous vous informer ?",
-	condition: "",
-};
+type SectionContent = { title: string; description?: string };
+
+const EMPTY_CONTENT: SectionContent = { title: "" };
+
+const getContentByDisplay = (
+	section: HomePersonaTilesSection | undefined,
+): Record<PersonaTypes, SectionContent> => ({
+	default: section?.persona ?? EMPTY_CONTENT,
+	person: section?.condition ?? EMPTY_CONTENT,
+	professional: { title: "Quel type de professionnel êtes-vous ?" },
+	afterProfessional: section?.condition ?? EMPTY_CONTENT,
+	condition: EMPTY_CONTENT,
+});
 
 type Props = {
 	tiles: PersonaTile[];
@@ -69,9 +77,6 @@ export const PersonaTiles = ({
 		defaultDisplay || "default",
 	);
 	const [tags, setTags] = useState<TagItem[]>(defaultTags || []);
-	const [subTitle, setSubTitle] = useState(
-		titleByDisplay[defaultDisplay || "default"],
-	);
 
 	const pendingFocusToTag = useRef(false);
 	const tagsContainerRef = useRef<HTMLDivElement>(null);
@@ -110,12 +115,17 @@ export const PersonaTiles = ({
 
 	const homeCMS = homeCMSStore.get();
 
+	const { title: subTitle, description } = getContentByDisplay(
+		findHomeSection(homeCMS, "personaTiles"),
+	)[display];
+
 	// TODO: Réactiver la tuile "Un trouble que je ne sais pas identifier"
 	// const tdhTiles = [unknownTile, ...tdh];
 	const tdhTiles = [...tdh];
 
 	const handleClick = (tile: PersonaTile, prevDisplay: PersonaTypes) => {
 		pendingFocusToTag.current = true;
+		trackEvent("Parcours", "choix", tile.slug);
 		setTags((prev) => [
 			...prev,
 			{
@@ -130,19 +140,17 @@ export const PersonaTiles = ({
 		person: (tile) => {
 			handleClick(tile, "default");
 			setDisplay("person");
-			setSubTitle(titleByDisplay.person);
 		},
 		professional: (tile) => {
 			// TODO: Réactiver le sous-niveau spécifique aux professionnels
 			// quand les sous-groupes pros seront disponibles côté back-office.
 			// handleClick(tile, "default");
 			// setDisplay("professional");
-			// setSubTitle(titleByDisplay.professional);
 			handleClick(tile, "default");
 			setDisplay("person");
-			setSubTitle(titleByDisplay.person);
 		},
 		afterProfessional: (tile) => {
+			trackEvent("Parcours", "choix", tile.slug);
 			router.push(`/parcours/${tile.slug}`);
 		},
 		condition: (tile) => {
@@ -151,7 +159,8 @@ export const PersonaTiles = ({
 				// (le slug "professional" était alors un niveau intermédiaire à retirer de l'URL).
 				// .filter((tag) => tag.slug !== "professional")
 				.map((tag) => tag.slug);
-			router.push(`/parcours/${personaSlug}/${tile.slug}`);
+			trackEvent("Parcours", "choix", tile.slug.toLowerCase());
+			router.push(`/parcours/${personaSlug}/${tile.slug.toLowerCase()}`);
 		},
 		default: () => {
 			setDisplay("default");
@@ -163,7 +172,6 @@ export const PersonaTiles = ({
 		if (isDismissible) {
 			pendingFocusToTileSlug.current = tag.slug;
 			setDisplay(tag.display);
-			setSubTitle(titleByDisplay[tag.display]);
 			tag.display === "default"
 				? setTags([])
 				: setTags([...tags].filter((t) => t.slug !== tag.slug));
@@ -178,7 +186,6 @@ export const PersonaTiles = ({
 		});
 
 		setDisplay(tag.display);
-		setSubTitle(titleByDisplay[tag.display]);
 	}
 
 	const renderContent = () => {
@@ -233,6 +240,12 @@ export const PersonaTiles = ({
 	};
 
 	const lastTag = tags.at(-1);
+	const lastTagPictogram = [...tiles, ...professionalPersonas].find(
+		(tile) => tile.slug === lastTag?.slug,
+	)?.pictogram;
+	const TitlePictogram = lastTagPictogram
+		? pictogramMap[lastTagPictogram]
+		: null;
 
 	return (
 		<>
@@ -258,6 +271,11 @@ export const PersonaTiles = ({
 				)}
 				{mainTitle && (
 					<h1 className={cx(classes.coloredTitle)}>
+						{TitlePictogram && (
+							<span aria-hidden="true" className={classes.titlePictogram}>
+								<TitlePictogram />
+							</span>
+						)}
 						{lastTag?.slug !== "professional" && lastTag?.label}
 					</h1>
 				)}
@@ -267,12 +285,14 @@ export const PersonaTiles = ({
 				<legend className={cx(classes.legend)}>
 					<h2>{subTitle}</h2>
 				</legend>
-				<div
-					className={fr.cx("fr-text--sm", "fr-mb-8v")}
-					style={{ whiteSpace: "pre-line" }}
-				>
-					{homeCMS.tiles.description}
-				</div>
+				{description && (
+					<div
+						className={fr.cx("fr-text--sm", "fr-mb-8v")}
+						style={{ whiteSpace: "pre-line" }}
+					>
+						{description}
+					</div>
+				)}
 
 				{!hideTags && (
 					<div
@@ -318,7 +338,37 @@ const useStyles = tss.withName({ PersonaTiles }).create(() => ({
 		padding: 0,
 	},
 	coloredTitle: {
+		display: "flex",
+		alignItems: "center",
+		gap: fr.spacing("2w"),
+		marginTop: fr.spacing("3w"),
 		color: fr.colors.decisions.artwork.major.blueFrance.default,
+		[fr.breakpoints.down("md")]: {
+			flexDirection: "column",
+			alignItems: "flex-start",
+		},
+	},
+	titlePictogram: {
+		flexShrink: 0,
+		display: "flex",
+		alignItems: "center",
+		justifyContent: "center",
+		width: "6rem",
+		height: "6rem",
+		borderRadius: "50%",
+		backgroundColor: fr.colors.decisions.background.default.grey.default,
+		"& svg": {
+			width: "4rem",
+			height: "4rem",
+		},
+		[fr.breakpoints.down("md")]: {
+			width: "4.5rem",
+			height: "4.5rem",
+			"& svg": {
+				width: "2.5rem",
+				height: "2.5rem",
+			},
+		},
 	},
 	customBreadcrumb: {
 		paddingTop: fr.spacing("2w"),

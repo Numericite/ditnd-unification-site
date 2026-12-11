@@ -1,14 +1,12 @@
-import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import { TRPCError } from "@trpc/server";
-import { fr } from "@codegouvfr/react-dsfr";
 import Head from "next/head";
 import type { GetServerSideProps } from "next";
 import { createCaller } from "~/server/api/root";
 import { createTRPCContext } from "~/server/api/trpc";
+import { legacyRedirect } from "~/server/redirects";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
 import type { Media } from "~/payload/payload-types";
 import SeoMeta from "~/components/ui/SeoMeta";
-import PageContent from "~/components/ui/PageContent";
 import CourseDisplay from "~/components/Courses/CourseDisplay";
 import ErrorPage from "~/components/ui/ErrorPage/ErrorPage";
 
@@ -43,7 +41,11 @@ export default function CoursePage(props: Props) {
 	const metaTitle = course.meta?.title?.trim() || course.title;
 	const metaDescription =
 		course.meta?.description?.trim() || course.description?.trim();
-	const metaImage = metaImageObj?.url || course.image?.url || undefined;
+	const metaImage =
+		metaImageObj?.url ||
+		course.imageBanner?.url ||
+		course.image?.url ||
+		undefined;
 
 	return (
 		<>
@@ -54,21 +56,7 @@ export default function CoursePage(props: Props) {
 				type="article"
 				pathname={`/formations/${course.slug}`}
 			/>
-			<div className={fr.cx("fr-container", "fr-pb-8w")}>
-				<Breadcrumb
-					currentPageLabel={course.title}
-					homeLinkProps={{ href: "/" }}
-					segments={[
-						{
-							label: "Formations",
-							linkProps: { href: "/formations" },
-						},
-					]}
-				/>
-				<PageContent>
-					<CourseDisplay course={course} />
-				</PageContent>
-			</div>
+			<CourseDisplay course={course} />
 		</>
 	);
 }
@@ -89,6 +77,9 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 		return { props: { course } };
 	} catch (error) {
 		if (error instanceof TRPCError && error.code === "NOT_FOUND") {
+			const redirect = await legacyRedirect(ctx.resolvedUrl);
+			if (redirect) return redirect;
+
 			ctx.res.statusCode = 404;
 			return { props: { isNotFound: true } };
 		}

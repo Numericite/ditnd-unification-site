@@ -50,7 +50,7 @@ const useStyles = tss.withName({ WysiwygContent }).create(() => ({
 			fontSize: "1rem",
 			lineHeight: "1.5rem",
 		},
-		"ul:not(.fr-quote__source)": {
+		"ul:not(.fr-quote__source, [data-carousel])": {
 			paddingInlineStart: "2.5rem",
 			marginBottom: "1.5rem",
 			"li:has(ul)": {
@@ -64,11 +64,21 @@ const useStyles = tss.withName({ WysiwygContent }).create(() => ({
 		},
 		".fr-callout": {
 			marginBottom: "1.5rem",
+			".fr-callout__text": {
+				fontSize: "1rem",
+				lineHeight: "1.5rem",
+			},
 			".payload-richtext": {
 				"--text-spacing": "0 0 1rem",
 				"> :last-child": {
 					marginBottom: 0,
 				},
+			},
+		},
+		".payload-richtext > .fr-table :is(th, td)": {
+			whiteSpace: "nowrap",
+			img: {
+				maxWidth: "12.5rem !important",
 			},
 		},
 		a: {

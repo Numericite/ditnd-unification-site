@@ -64,3 +64,88 @@ describe("Practical guides listing filters", () => {
 			.and("not.contain", `${keyword} autisme seul`);
 	});
 });
+
+describe("Courses listing filters", () => {
+	beforeEach(() => {
+		cy.loginAsAdmin();
+	});
+
+	const checkbox = (group: string, label: string) =>
+		filterGroup(group).contains("label", label).siblings("input");
+
+	it("filters the courses by format and duration", () => {
+		const keyword = uniqueTitle("Filtre format");
+		const onSite = `${keyword} présentiel courte`;
+		const remote = `${keyword} distanciel longue`;
+		cy.createCourse({ title: onSite, format: ["pres"], duration: "lt1j" });
+		cy.createCourse({ title: remote, format: ["dist"], duration: "gt3j" });
+
+		cy.visit(`/formations?search=${encodeURIComponent(keyword)}`);
+		cy.waitForHydration();
+		cy.get("#results").should("contain", onSite).and("contain", remote);
+		cy.get("#results")
+			.contains(".fr-card", onSite)
+			.should("contain", "Présentiel");
+
+		filterGroup("Format").contains("label", "Présentiel").click();
+		cy.location("search").should("include", "formats=pres");
+		checkbox("Format", "Présentiel").should("be.checked");
+		checkbox("Format", "Distanciel").should("not.be.checked");
+		cy.get("#results").should("contain", onSite).and("not.contain", remote);
+
+		filterGroup("Durée").contains("label", "Supérieur à 3j").click();
+		cy.location("search").should("include", "durations=gt3j");
+		cy.get("#results").should("contain", "Aucune formation trouvée");
+
+		filterGroup("Format").contains("label", "Présentiel").click();
+		cy.location("search").should("not.include", "formats=");
+		cy.get("#results").should("contain", remote).and("not.contain", onSite);
+	});
+
+	it("lists a course with several formats under each of them, once", () => {
+		const keyword = uniqueTitle("Filtre multiformat");
+		const hybrid = `${keyword} présentiel et distanciel`;
+		const remote = `${keyword} distanciel seul`;
+		cy.createCourse({ title: hybrid, format: ["dist", "pres"] }).then(
+			(course) => {
+				cy.visit(`/formations/${course.slug}`);
+				cy.contains("dt", "Formats")
+					.parent()
+					.find("dd")
+					.should("have.length", 1)
+					.and("have.text", "Présentiel, Distanciel");
+			},
+		);
+		cy.createCourse({ title: remote, format: ["dist"] });
+
+		cy.visit(`/formations?search=${encodeURIComponent(keyword)}`);
+		cy.waitForHydration();
+		cy.get("#results")
+			.contains(".fr-card", hybrid)
+			.should("contain", "Présentiel, Distanciel");
+		cy.get("#results")
+			.contains(".fr-card", remote)
+			.find(".fr-badge")
+			.should("have.text", "Distanciel");
+
+		filterGroup("Format").contains("label", "Présentiel").click();
+		cy.location("search").should("include", "formats=pres");
+		cy.get("#results").should("contain", hybrid).and("not.contain", remote);
+
+		filterGroup("Format").contains("label", "Distanciel").click();
+		cy.location("search").should((search) => {
+			const formats = new URLSearchParams(search).get("formats")?.split(",");
+			expect(formats).to.have.members(["pres", "dist"]);
+		});
+		cy.get("#results")
+			.find(".fr-card")
+			.filter(`:contains("${hybrid}")`)
+			.should("have.length", 1);
+		cy.get("#results").should("contain", remote);
+	});
+
+	it("shows no course for a format value that does not exist", () => {
+		cy.visit("/formations?formats=inconnu");
+		cy.get("#results").should("contain", "Aucune formation trouvée");
+	});
+});

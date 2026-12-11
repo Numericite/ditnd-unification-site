@@ -1,4 +1,8 @@
 import { withPayload } from "@payloadcms/next/withPayload";
+import {
+	LEGACY_UPLOAD_REDIRECTS,
+	PAGE_REDIRECTS,
+} from "./src/utils/page-redirects.js";
 /**
  * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially useful
  * for Docker builds.
@@ -27,10 +31,22 @@ const config = {
 	async redirects() {
 		return [
 			{
-				source: "/a-propos/cras",
-				destination: "/a-propos/cra",
+				source: "/:path*",
+				has: [{ type: "host", value: "www\\.maisondelautisme\\.gouv\\.fr" }],
+				destination: "https://maisondelautisme.gouv.fr/:path*",
 				permanent: true,
 			},
+			...PAGE_REDIRECTS.map((redirect) => ({ ...redirect, permanent: true })),
+			// Sitemaps Yoast de l'ancien site WordPress.
+			...["/sitemap_index.xml", "/page-sitemap.xml", "/wp-sitemap.xml"].map(
+				(source) => ({ source, destination: "/sitemap.xml", statusCode: 301 }),
+			),
+			// PDF de l'ancien site disparus ou mal recopiés ailleurs. À traiter ici :
+			// le rewrite /app/uploads/* vers S3 passe avant les redirections en base.
+			...LEGACY_UPLOAD_REDIRECTS.map((redirect) => ({
+				...redirect,
+				permanent: true,
+			})),
 		];
 	},
 	async rewrites() {

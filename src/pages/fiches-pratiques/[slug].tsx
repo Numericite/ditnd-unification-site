@@ -15,6 +15,7 @@ import type { Media } from "~/payload/payload-types";
 import type { GetServerSideProps } from "next";
 import { createCaller } from "~/server/api/root";
 import { createTRPCContext } from "~/server/api/trpc";
+import { legacyRedirect } from "~/server/redirects";
 import type { AugmentedPracticalGuide } from "~/server/api/routers/practical-guides";
 import ErrorPage from "~/components/ui/ErrorPage/ErrorPage";
 
@@ -46,7 +47,9 @@ function getParcoursBreadcrumbSegments(
 		},
 		{
 			label: conditionSlug.toUpperCase(),
-			linkProps: { href: `/parcours/${personaSlug}/${conditionSlug}` },
+			linkProps: {
+				href: `/parcours/${personaSlug}/${conditionSlug.toLowerCase()}`,
+			},
 		},
 	];
 }
@@ -122,7 +125,7 @@ export default function PracticalGuidePage(props: Props) {
 	const metaDescription =
 		guide.meta?.description?.trim() ||
 		guide.description?.trim() ||
-		`${guide.title} : fiche pratique sur l'autisme et les troubles du neurodéveloppement.`;
+		`${guide.title} : fiche pratique sur l'autisme et ses troubles associés.`;
 	const metaImage =
 		metaImageObj?.url ||
 		guide.imageBanner?.url ||
@@ -178,6 +181,9 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 		const guide = await caller.practicalGuide.getBySlug({ slug });
 
 		if (!guide) {
+			const redirect = await legacyRedirect(ctx.resolvedUrl);
+			if (redirect) return redirect;
+
 			ctx.res.statusCode = 404;
 			return { props: { isNotFound: true } };
 		}
@@ -195,6 +201,9 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 			},
 		};
 	} catch {
+		const redirect = await legacyRedirect(ctx.resolvedUrl);
+		if (redirect) return redirect;
+
 		ctx.res.statusCode = 404;
 		return { props: { isNotFound: true } };
 	}

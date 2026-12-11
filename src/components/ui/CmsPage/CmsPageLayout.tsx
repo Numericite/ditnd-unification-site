@@ -14,6 +14,7 @@ type Props = {
 	content: DefaultTypedEditorState;
 	imageBanner?: Media | null;
 	createdAt?: string;
+	lastUpdatedAt?: string | null;
 	showShareSocials?: boolean;
 	extraLinks?: Link[];
 	children?: ReactNode;
@@ -26,6 +27,7 @@ export default function CmsPageLayout({
 	content,
 	imageBanner,
 	createdAt,
+	lastUpdatedAt,
 	showShareSocials = false,
 	extraLinks,
 	children,
@@ -55,9 +57,11 @@ export default function CmsPageLayout({
 	) : null;
 
 	const dateLine = createdAt ? (
-		<p
-			className={fr.cx("fr-text--sm")}
-		>{`Publié le ${new Date(createdAt).toLocaleDateString("fr-FR")}`}</p>
+		<p className={fr.cx("fr-text--sm")}>
+			{`Publié le ${new Date(createdAt).toLocaleDateString("fr-FR")}`}
+			{lastUpdatedAt &&
+				` - Mis à jour le ${new Date(lastUpdatedAt).toLocaleDateString("fr-FR")}`}
+		</p>
 	) : null;
 
 	const heading = (
@@ -136,6 +140,10 @@ const useStyles = tss.withName({ CmsPageLayout }).create(() => ({
 		width: "100%",
 		height: "240px",
 		objectFit: "cover",
+		[fr.breakpoints.down("md")]: {
+			height: "auto",
+			aspectRatio: "10 / 3",
+		},
 	},
 	summarySticky: {
 		position: "sticky",

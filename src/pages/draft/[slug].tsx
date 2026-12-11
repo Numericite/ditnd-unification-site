@@ -1,23 +1,29 @@
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import Head from "next/head";
 import PracticalGuidesDisplay from "~/components/PracticalGuides/PracticalGuidesDisplay";
+import CourseDisplay from "~/components/Courses/CourseDisplay";
+import PageView from "~/components/Pages/PageView";
 import { fr } from "@codegouvfr/react-dsfr";
 import PageContent from "~/components/ui/PageContent";
 import type { GetServerSideProps } from "next";
 import { getPayload } from "payload";
 import payloadConfig from "~/payload/payload.config";
-import { resolveRelations } from "~/server/api/trpc";
+import { onlyPublished, resolveRelations } from "~/server/api/trpc";
 import type { AugmentedPracticalGuide } from "~/server/api/routers/practical-guides";
+import type { AugmentedPage } from "~/server/api/routers/pages";
+import type { AugmentedCourse } from "~/server/api/routers/courses";
+import { withCommissionSummaries } from "~/server/api/routers/commissions";
+import type { Condition, Media, Persona, Theme } from "~/payload/payload-types";
+import { populated } from "~/utils/tools";
 import ErrorPage from "~/components/ui/ErrorPage/ErrorPage";
 
 type Props =
 	| { isNotFound: true }
-	| {
-			isNotFound?: false;
-			guide: AugmentedPracticalGuide;
-	  };
+	| { isNotFound?: false; kind: "guide"; guide: AugmentedPracticalGuide }
+	| { isNotFound?: false; kind: "page"; page: AugmentedPage }
+	| { isNotFound?: false; kind: "course"; course: AugmentedCourse };
 
-export default function PracticalGuideDraftPage(props: Props) {
+export default function DraftPage(props: Props) {
 	if (props.isNotFound) {
 		return (
 			<>
@@ -30,74 +36,169 @@ export default function PracticalGuideDraftPage(props: Props) {
 		);
 	}
 
-	const { guide } = props;
-
-	return (
-		<>
-			<Head>
-				<title>{guide.title} (brouillon) - Maison de l'autisme</title>
-				<meta
-					name="description"
-					content={`${guide.title} : brouillon de fiche pratique - Maison de l'autisme`}
-				/>
-			</Head>
-			<div className={fr.cx("fr-container")}>
-				<Breadcrumb
-					currentPageLabel={guide.title}
-					homeLinkProps={{
-						href: "/",
-					}}
-					segments={[
-						{
-							label: "Fiches Pratiques",
-							linkProps: {
-								href: "/fiches-pratiques",
+	if (props.kind === "guide") {
+		const { guide } = props;
+		return (
+			<>
+				<Head>
+					<title>{guide.title} (brouillon) - Maison de l'autisme</title>
+					<meta name="robots" content="noindex" />
+				</Head>
+				<div className={fr.cx("fr-container")}>
+					<Breadcrumb
+						currentPageLabel={guide.title}
+						homeLinkProps={{ href: "/" }}
+						segments={[
+							{
+								label: "Fiches Pratiques",
+								linkProps: { href: "/fiches-pratiques" },
 							},
-						},
-					]}
-				/>
-				<PageContent>
-					<PracticalGuidesDisplay guide={guide} />
-				</PageContent>
-			</div>
-		</>
-	);
+						]}
+					/>
+					<PageContent>
+						<PracticalGuidesDisplay guide={guide} />
+					</PageContent>
+				</div>
+			</>
+		);
+	}
+
+	if (props.kind === "course") {
+		const { course } = props;
+		return (
+			<>
+				<Head>
+					<title>{course.title} (brouillon) - Maison de l'autisme</title>
+					<meta name="robots" content="noindex" />
+				</Head>
+				<CourseDisplay course={course} />
+			</>
+		);
+	}
+
+	return <PageView page={props.page} draft />;
+}
+
+async function getAuthenticatedPayloadUser(
+	ctx: Parameters<GetServerSideProps>[0],
+) {
+	const payload = await getPayload({ config: payloadConfig });
+	const headers = new Headers();
+	for (const [key, value] of Object.entries(ctx.req.headers)) {
+		if (typeof value === "string") headers.set(key, value);
+		else if (Array.isArray(value)) headers.set(key, value.join(", "));
+	}
+	const { user } = await payload.auth({ headers });
+	return { payload, user };
 }
 
 export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 	const slug = ctx.params?.slug;
+	const collection = ctx.query?.collection;
 
 	if (typeof slug !== "string") {
 		ctx.res.statusCode = 404;
 		return { props: { isNotFound: true } };
 	}
 
-	const payload = await getPayload({ config: payloadConfig });
+	const { payload, user } = await getAuthenticatedPayloadUser(ctx);
 
-	// Verify the requester is an authenticated Payload admin.
-	// Payload's Local API bypasses collection access rules, so we must
-	// gate draft access ourselves before issuing the find().
-	const headers = new Headers();
-	for (const [key, value] of Object.entries(ctx.req.headers)) {
-		if (typeof value === "string") headers.set(key, value);
-		else if (Array.isArray(value)) headers.set(key, value.join(", "));
-	}
-
-	const { user } = await payload.auth({ headers });
-
-	if (!user || (user as { role?: string }).role !== "admin") {
-		// Return 404 (not a redirect) so we don't leak the existence of
-		// unpublished slugs to anonymous visitors.
+	const role = (user as { role?: string } | null)?.role;
+	const canPreview =
+		role === "admin" ||
+		role === "editor" ||
+		(role === "courses-team" && collection === "courses");
+	if (!canPreview) {
 		ctx.res.statusCode = 404;
 		return { props: { isNotFound: true } };
 	}
 
+	if (collection === "pages") {
+		try {
+			const result = await payload.find({
+				collection: "pages",
+				limit: 1,
+				depth: 2,
+				draft: true,
+				where: { slug: { equals: slug } },
+			});
+
+			const page = result.docs[0];
+			if (!page) {
+				ctx.res.statusCode = 404;
+				return { props: { isNotFound: true } };
+			}
+
+			const metaImage = page.meta?.image;
+
+			return {
+				props: {
+					kind: "page",
+					page: {
+						...page,
+						imageBanner:
+							typeof page.imageBanner === "object" && page.imageBanner !== null
+								? (page.imageBanner as Media)
+								: null,
+						meta: {
+							...page.meta,
+							image:
+								typeof metaImage === "object" && metaImage !== null
+									? (metaImage as Media)
+									: null,
+						},
+					} as AugmentedPage,
+				},
+			};
+		} catch {
+			ctx.res.statusCode = 404;
+			return { props: { isNotFound: true } };
+		}
+	}
+
+	if (collection === "courses") {
+		try {
+			const result = await payload.find({
+				collection: "courses",
+				limit: 1,
+				depth: 2,
+				draft: true,
+				where: { slug: { equals: slug } },
+			});
+
+			const course = result.docs[0];
+			if (!course) {
+				ctx.res.statusCode = 404;
+				return { props: { isNotFound: true } };
+			}
+
+			const [withSummary] = await withCommissionSummaries(payload, [course]);
+
+			return {
+				props: {
+					kind: "course",
+					course: {
+						...withSummary,
+						conditions: populated<Condition>(course.conditions),
+						persona: populated<Persona>(course.persona),
+						themes: populated<Theme>(course.themes),
+					} as AugmentedCourse,
+				},
+			};
+		} catch {
+			ctx.res.statusCode = 404;
+			return { props: { isNotFound: true } };
+		}
+	}
+
+	// Default: practical-guides
 	try {
 		const result = await payload.find({
 			collection: "practical-guides",
 			limit: 1,
 			depth: 2,
 			draft: true,
+			joins: false,
 			where: { slug: { equals: slug } },
 		});
 
@@ -107,17 +208,21 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 			return { props: { isNotFound: true } };
 		}
 
+		const { relatedPracticalGuides: _, ...guideWithoutJoin } = guide;
 		const augmented = {
-			...guide,
+			...guideWithoutJoin,
 			themes: await resolveRelations(guide.themes, "themes"),
-			courses: await resolveRelations(guide.courses, "courses"),
+			courses: await withCommissionSummaries(
+				payload,
+				onlyPublished(await resolveRelations(guide.courses, "courses")),
+			),
 			"practical-guides": await resolveRelations(
 				guide["practical-guides"],
 				"practical-guides",
 			),
 		} as AugmentedPracticalGuide;
 
-		return { props: { guide: augmented } };
+		return { props: { kind: "guide", guide: augmented } };
 	} catch {
 		ctx.res.statusCode = 404;
 		return { props: { isNotFound: true } };

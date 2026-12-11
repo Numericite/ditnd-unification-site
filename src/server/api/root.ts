@@ -5,12 +5,15 @@ import { themeRouter } from "./routers/themes";
 import { practicalGuidesRouter } from "./routers/practical-guides";
 import { journeyRouter } from "./routers/journeys";
 import { courseRouter } from "./routers/courses";
+import { commissionRouter } from "./routers/commissions";
 import { searchRouter } from "./routers/search";
 import { aiRouter } from "./routers/ai";
 import { cmsRouter } from "./routers/cms";
 import { contactRouter } from "./routers/contact";
 import { mapsRouter } from "./routers/maps";
 import { newsletterRouter } from "./routers/newsletter";
+import { newsRouter } from "./routers/news";
+import { pagesRouter } from "./routers/pages";
 
 /**
  * This is the primary router for your server.
@@ -22,6 +25,7 @@ export const appRouter = createTRPCRouter({
 	persona: personaRouter,
 	theme: themeRouter,
 	course: courseRouter,
+	commission: commissionRouter,
 	search: searchRouter,
 	practicalGuide: practicalGuidesRouter,
 	journey: journeyRouter,
@@ -30,6 +34,8 @@ export const appRouter = createTRPCRouter({
 	contact: contactRouter,
 	maps: mapsRouter,
 	newsletter: newsletterRouter,
+	news: newsRouter,
+	page: pagesRouter,
 });
 
 // export type definition of API

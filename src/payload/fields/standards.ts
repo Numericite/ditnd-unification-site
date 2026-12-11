@@ -1,5 +1,6 @@
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
-import type { Field } from "payload";
+import type { Field, TextareaFieldValidation } from "payload";
+import { textarea } from "payload/shared";
 import { AccordionBlock } from "../plugins/blocks/AccordionBlock";
 import { CalloutBlock } from "../plugins/blocks/CalloutBlock";
 import { CitationBlock } from "../plugins/blocks/CitationBlock";
@@ -7,7 +8,10 @@ import { CustomImageBlock } from "../plugins/blocks/CustomImageBlock";
 import { YouTubeBlock } from "../plugins/blocks/YouTubeBlock";
 import { HighlightBlock } from "../plugins/blocks/HighlightBlock";
 import { MapBlock } from "../plugins/blocks/MapBlock";
+import { CarouselBlock } from "../plugins/blocks/CarouselBlock";
 import { defaultWysiwygFeatures } from "./defaultWysiwygFeatures";
+
+export const DESCRIPTION_MAX_LENGTH = 120;
 
 export const standardFields = {
 	title: {
@@ -21,7 +25,7 @@ export const standardFields = {
 		label: "Description",
 		type: "textarea",
 		required: true,
-		maxLength: 120,
+		maxLength: DESCRIPTION_MAX_LENGTH,
 		admin: {
 			description:
 				"Description courte affichée sur les cartes (120 caractères max)",
@@ -29,12 +33,12 @@ export const standardFields = {
 				Field: "../payload/components/DescriptionTextarea",
 			},
 		},
-		validate: (val: string | undefined | null) => {
-			if (val && val.length > 120) {
-				return `La description ne doit pas dépasser 120 caractères (actuellement ${val.length})`;
+		validate: ((value, options) => {
+			if (value && value.length > DESCRIPTION_MAX_LENGTH) {
+				return `La description ne doit pas dépasser ${DESCRIPTION_MAX_LENGTH} caractères (actuellement ${value.length})`;
 			}
-			return true;
-		},
+			return textarea(value, options);
+		}) satisfies TextareaFieldValidation,
 	},
 	longDescription: {
 		name: "description",
@@ -86,6 +90,7 @@ export const standardFields = {
 						HighlightBlock,
 						CalloutBlock,
 						MapBlock,
+						CarouselBlock,
 					],
 				}),
 		}),

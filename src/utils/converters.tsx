@@ -11,19 +11,24 @@ import {
 	type JSXConverters,
 } from "@payloadcms/richtext-lexical/react";
 import {
-	extractTextFromNodes,
+	buildCourseRedirect,
+	populated,
 	extractYouTubeId,
 	ImageSizes,
+	lexicalToText,
 	slugify,
 } from "./tools";
-import type { Media } from "~/payload/payload-types";
+import type { Condition, Media, Theme } from "~/payload/payload-types";
+import { internalDocToHref } from "./internalLinks";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
 import CardDisplay from "~/components/ui/Cards/CardDisplay";
+import CardsCarousel from "~/components/ui/Cards/CardsCarousel";
 import { fr } from "@codegouvfr/react-dsfr";
 import type { AugmentedPracticalGuide } from "~/server/api/routers/practical-guides";
 import WysiwygAccordionGroup from "~/components/ui/CmsPage/WysiwygAccordionGroup";
 import Image from "next/image";
 import LiteYouTube from "~/components/ui/CmsPage/LiteYoutube";
+import Transcription from "~/components/ui/CmsPage/Transcription";
 import { Table } from "@codegouvfr/react-dsfr/Table";
 import { Download } from "@codegouvfr/react-dsfr/Download";
 import { Quote, type QuoteProps } from "@codegouvfr/react-dsfr/Quote";
@@ -44,6 +49,14 @@ interface HighlightFields {
 	size?: "sm" | "default" | "lg";
 }
 
+type HeadingLevel = "h2" | "h3" | "h4" | "h5" | "h6";
+
+interface CarouselFields {
+	title?: string;
+	titleAs?: HeadingLevel;
+	items?: { relationTo: string; value: unknown }[];
+}
+
 interface CalloutFields {
 	title?: string;
 	titleAs?: CallOutProps["titleAs"];
@@ -53,7 +66,6 @@ interface CalloutFields {
 }
 
 const imageStyle = { maxWidth: "100%", height: "auto" } as const;
-const cardWrapperStyle = { maxWidth: "350px" } as const;
 
 export const headingConverter: JSXConverters<DefaultNodeTypes>["heading"] = (
 	args,
@@ -66,7 +78,7 @@ export const headingConverter: JSXConverters<DefaultNodeTypes>["heading"] = (
 			converters,
 		});
 
-		const headingText = extractTextFromNodes(node.children ?? []);
+		const headingText = lexicalToText(node.children ?? []);
 
 		return <h2 id={slugify(headingText)}>{childrenJSX}</h2>;
 	}
@@ -183,26 +195,6 @@ export const tableConverter: JSXConverter<any> = ({
 	return <Table data={[...data]} headers={headers} />;
 };
 
-const internalDocToHref = (doc: {
-	relationTo: string;
-	value: unknown;
-}): string | undefined => {
-	const value = doc.value;
-	const slug =
-		value && typeof value === "object" && "slug" in value
-			? (value as { slug?: string | null }).slug
-			: undefined;
-
-	if (!slug) return undefined;
-
-	switch (doc.relationTo) {
-		case "practical-guides":
-			return `/fiches-pratiques/${slug}`;
-		default:
-			return undefined;
-	}
-};
-
 export const linkConverter: JSXConverters<DefaultNodeTypes>["link"] = (
 	args,
 ) => {
@@ -218,8 +210,11 @@ export const linkConverter: JSXConverters<DefaultNodeTypes>["link"] = (
 		converters,
 	});
 
+	// Cible introuvable : texte simple plutôt qu'un faux lien sans href.
+	if (!href) return <>{childrenJSX}</>;
+
 	if (node.fields.newTab) {
-		const linkText = extractTextFromNodes(node.children ?? []);
+		const linkText = lexicalToText(node.children ?? []);
 
 		return (
 			<a
@@ -351,10 +346,11 @@ export const customImageSizeConverter: JSXConverter<SerializedBlockNode> = ({
 }) => {
 	const value = node.fields;
 
-	if (!value?.image) return null;
+	if (typeof value?.image !== "object" || !value.image?.url) return null;
 
 	const image = value.image;
 	const size = value.size;
+	const transcription = (value.transcription as string | undefined)?.trim();
 
 	const a11yProps =
 		value.altType === "nonDecorative"
@@ -376,6 +372,7 @@ export const customImageSizeConverter: JSXConverter<SerializedBlockNode> = ({
 					width={image.width}
 					height={image.height}
 				/>
+				{transcription && <Transcription content={transcription} />}
 			</div>
 		);
 	}
@@ -403,6 +400,7 @@ export const customImageSizeConverter: JSXConverter<SerializedBlockNode> = ({
 					width={customWidth}
 					height={height}
 				/>
+				{transcription && <Transcription content={transcription} />}
 			</div>
 		);
 	}
@@ -433,6 +431,7 @@ export const customImageSizeConverter: JSXConverter<SerializedBlockNode> = ({
 				width={width}
 				height={height}
 			/>
+			{transcription && <Transcription content={transcription} />}
 		</div>
 	);
 };
@@ -459,56 +458,129 @@ export const youtubeConverter: JSXConverter<SerializedBlockNode> = ({
 	const sizeUnit = (node.fields?.sizeUnit as string) || "percent";
 	const sizeValue = (node.fields?.sizeValue as number) ?? 100;
 	const width = sizeUnit === "percent" ? `${sizeValue}%` : `${sizeValue}px`;
+	const thumbnail = node.fields?.thumbnail as Media | undefined;
+	const transcription = (
+		node.fields?.transcription as string | undefined
+	)?.trim();
 
 	return (
 		<div className={fr.cx("fr-my-3v")} style={{ width, maxWidth: "100%" }}>
-			<LiteYouTube videoId={videoId} />
+			<LiteYouTube
+				videoId={videoId}
+				thumbnailUrl={
+					thumbnail?.sizes?.large?.url ?? thumbnail?.url ?? undefined
+				}
+			/>
+			{transcription && <Transcription content={transcription} />}
 		</div>
 	);
 };
 
+const relationCard = (
+	relationTo: string,
+	value: unknown,
+	titleAs: HeadingLevel,
+	horizontal = false,
+) => {
+	if (!value || typeof value !== "object") return null;
+
+	if (relationTo === "practical-guides") {
+		const guide = value as AugmentedPracticalGuide;
+
+		return (
+			<CardDisplay
+				title={guide.simplifiedTitle || guide.title}
+				description={horizontal ? (guide.description ?? undefined) : undefined}
+				imageUrl={guide.image?.url ?? undefined}
+				imageAlt=""
+				conditions={populated<Condition>(guide.conditions)}
+				themes={populated<Theme>(guide.themes)}
+				redirect={`/fiches-pratiques/${guide.slug}`}
+				titleAs={titleAs}
+				horizontal={horizontal}
+			/>
+		);
+	}
+
+	if (relationTo === "courses") {
+		const course = value as AugmentedCourse;
+		if (course._status !== "published") return null;
+
+		return (
+			<CardDisplay
+				title={course.simplifiedTitle || course.title}
+				description={horizontal ? (course.description ?? undefined) : undefined}
+				imageUrl={course.image?.url ?? course.imageBanner?.url ?? undefined}
+				imageAlt=""
+				conditions={populated<Condition>(course.conditions)}
+				themes={populated<Theme>(course.themes)}
+				redirect={buildCourseRedirect(course)}
+				titleAs={titleAs}
+				horizontal={horizontal}
+			/>
+		);
+	}
+
+	return null;
+};
+
 export const relationshipConverter: JSXConverters<DefaultNodeTypes>["relationship"] =
 	({ node }) => {
-		if (node.relationTo === "practical-guides") {
-			const value = node.value as AugmentedPracticalGuide;
+		const card = relationCard(node.relationTo, node.value, "h3", true);
+		if (!card) return null;
 
-			return (
-				<div className={fr.cx("fr-mb-4v")} style={cardWrapperStyle}>
-					<CardDisplay
-						title={value.title}
-						imageUrl={value.image?.url ?? undefined}
-						imageAlt=""
-						conditions={value.conditions ?? []}
-						themes={value.themes}
-						redirect={`/fiches-pratiques/${value.slug}`}
-						titleAs="h3"
-					/>
-				</div>
-			);
-		}
-
-		if (node.relationTo === "courses") {
-			const value = node.value as AugmentedCourse;
-
-			return (
-				<div className={fr.cx("fr-mb-4v")} style={cardWrapperStyle}>
-					<CardDisplay
-						title={value.title}
-						imageUrl={value.image?.url ?? undefined}
-						imageAlt=""
-						conditions={value.conditions}
-						themes={[value.theme]}
-						redirect={value.link}
-						titleAs="h3"
-						noImg
-						kind="courses"
-					/>
-				</div>
-			);
-		}
-
-		return null;
+		return <div className={fr.cx("fr-mb-4v")}>{card}</div>;
 	};
+
+const nextHeadingLevel: Record<HeadingLevel, HeadingLevel> = {
+	h2: "h3",
+	h3: "h4",
+	h4: "h5",
+	h5: "h6",
+	h6: "h6",
+};
+
+const carouselLabel = (relations: string[]) => {
+	if (relations.every((relationTo) => relationTo === "practical-guides"))
+		return "Fiches pratiques";
+	if (relations.every((relationTo) => relationTo === "courses"))
+		return "Formations";
+	return "Fiches pratiques et formations";
+};
+
+export const carouselConverter: JSXConverter<SerializedBlockNode> = ({
+	node,
+}) => {
+	const value = node.fields as CarouselFields | undefined;
+	const title = value?.title?.trim() || undefined;
+	const titleAs = value?.titleAs ?? "h3";
+	const cardTitleAs = title ? nextHeadingLevel[titleAs] : "h3";
+
+	const entries = (value?.items ?? []).flatMap((item, index) => {
+		const card = relationCard(item.relationTo, item.value, cardTitleAs);
+		return card
+			? [
+					{
+						key: `${item.relationTo}-${index}`,
+						relationTo: item.relationTo,
+						card,
+					},
+				]
+			: [];
+	});
+
+	if (!entries.length) return null;
+
+	return (
+		<CardsCarousel
+			items={entries}
+			label={carouselLabel(entries.map((entry) => entry.relationTo))}
+			title={title}
+			titleAs={titleAs}
+			titleId={title && titleAs === "h2" ? slugify(title) : undefined}
+		/>
+	);
+};
 
 export const getConverters = () => ({
 	...defaultJSXConverters,
@@ -524,6 +596,7 @@ export const getConverters = () => ({
 		highlight: highlightConverter,
 		callout: calloutConverter,
 		map: mapConverter,
+		carousel: carouselConverter,
 	},
 	inlineBlocks: {
 		lang: langConverter,
