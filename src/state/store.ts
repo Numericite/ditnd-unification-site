@@ -24,8 +24,6 @@ export type TDH = {
 
 export const tdhStore = observable<TDH[]>([]);
 
-export const themeCountStore = observable<number>(0);
-
 export const homeCMSStore = observable<Home>();
 
 export const personStore = observable<PersonaTile[]>([]);

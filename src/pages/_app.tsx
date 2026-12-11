@@ -16,7 +16,6 @@ import {
 	contactPathStore,
 	personStore,
 	proStore,
-	themeCountStore,
 	tdhStore,
 } from "~/state/store";
 import { tss } from "tss-react/dsfr";
@@ -75,7 +74,6 @@ function seedStoresFromGlobalData(globalData: GlobalData) {
 	personStore.set(globalData.persons);
 	proStore.set(globalData.professionals);
 	tdhStore.set(globalData.conditions);
-	themeCountStore.set(globalData.themeCount);
 	footerTitleStore.set(globalData.footerTitle);
 	footerLinksStore.set(globalData.footerLinks);
 	menuStore.set(globalData.menu);

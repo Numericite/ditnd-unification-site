@@ -455,14 +455,8 @@ export interface PracticalGuide {
 	 * Utilisé dans l'URL de la page. Laissez vide pour le générer à partir du titre. Le modifier change l'URL publique : pensez à ajouter une redirection.
 	 */
 	slug: string;
-	/**
-	 * Cochez « Tous TND » pour sélectionner tous les troubles : le site affiche alors un seul badge « Tous TND ».
-	 */
 	conditions?: (number | Condition)[] | null;
 	persona: (number | Persona)[];
-	/**
-	 * Cochez « Tous les thèmes » pour sélectionner tous les thèmes : le site affiche alors un seul badge « Tous les thèmes ».
-	 */
 	themes: (number | Theme)[];
 	"practical-guides"?: (number | PracticalGuide)[] | null;
 	courses?: (number | Course)[] | null;
@@ -578,14 +572,8 @@ export interface Course {
 	 * Renseigné par l'import des formations.
 	 */
 	ditndId?: number | null;
-	/**
-	 * Cochez « Tous TND » pour sélectionner tous les troubles : le site affiche alors un seul badge « Tous TND ».
-	 */
 	conditions: (number | Condition)[];
 	persona: (number | Persona)[];
-	/**
-	 * Cochez « Tous les thèmes » pour sélectionner tous les thèmes : le site affiche alors un seul badge « Tous les thèmes ».
-	 */
 	themes: (number | Theme)[];
 	updatedAt: string;
 	createdAt: string;

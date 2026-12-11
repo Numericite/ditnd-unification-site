@@ -3,9 +3,6 @@ import Badge from "@codegouvfr/react-dsfr/Badge";
 import Card from "@codegouvfr/react-dsfr/Card";
 import Tag from "@codegouvfr/react-dsfr/Tag";
 import type { Condition, Theme } from "~/payload/payload-types";
-import { tdhStore, themeCountStore } from "~/state/store";
-import { ALL_CONDITIONS_LABEL } from "~/utils/conditions-filter";
-import { ALL_THEMES_LABEL, isFullSelection } from "~/utils/full-selection";
 import { shortenDescription } from "~/utils/tools";
 import { tss } from "tss-react/dsfr";
 
@@ -37,14 +34,6 @@ export default function CardDisplay({
 	horizontal = false,
 }: Props) {
 	const { classes, cx } = useStyles();
-
-	// Relié à tous les troubles (ou thèmes) : un seul badge « Tous TND »
-	// (ou « Tous les thèmes ») plutôt que la liste complète.
-	const showAllConditionsTag = isFullSelection(
-		conditions,
-		tdhStore.get().length,
-	);
-	const showAllThemesTag = isFullSelection(themes, themeCountStore.get());
 
 	const imgProps = !noImg
 		? {
@@ -87,42 +76,26 @@ export default function CardDisplay({
 			start={
 				<div className={cx(classes.tags)}>
 					<ul className={cx(fr.cx("fr-tags-group"), classes.tags)}>
-						{showAllConditionsTag ? (
-							<li>
-								<Tag small={horizontal}>
-									<strong>{ALL_CONDITIONS_LABEL}</strong>
+						{conditions.map((condition) => (
+							<li key={condition.id}>
+								<Tag
+									small={horizontal}
+									style={{
+										color: condition.textColor,
+										backgroundColor: condition.backgroundColor,
+									}}
+								>
+									<strong>{condition.slug.toUpperCase()}</strong>
 								</Tag>
 							</li>
-						) : (
-							conditions.map((condition) => (
-								<li key={condition.id}>
-									<Tag
-										small={horizontal}
-										style={{
-											color: condition.textColor,
-											backgroundColor: condition.backgroundColor,
-										}}
-									>
-										<strong>{condition.slug.toUpperCase()}</strong>
-									</Tag>
-								</li>
-							))
-						)}
-						{showAllThemesTag ? (
-							<li>
+						))}
+						{themes.map((theme, index) => (
+							<li key={index}>
 								<Tag small={horizontal}>
-									<strong>{ALL_THEMES_LABEL}</strong>
+									<strong>{theme.name}</strong>
 								</Tag>
 							</li>
-						) : (
-							themes.map((theme, index) => (
-								<li key={index}>
-									<Tag small={horizontal}>
-										<strong>{theme.name}</strong>
-									</Tag>
-								</li>
-							))
-						)}
+						))}
 					</ul>
 				</div>
 			}
