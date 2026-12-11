@@ -1,7 +1,8 @@
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import Head from "next/head";
 import PracticalGuidesDisplay from "~/components/PracticalGuides/PracticalGuidesDisplay";
-import CmsPageLayout from "~/components/ui/CmsPage/CmsPageLayout";
+import CourseDisplay from "~/components/Courses/CourseDisplay";
+import PageView from "~/components/Pages/PageView";
 import { fr } from "@codegouvfr/react-dsfr";
 import PageContent from "~/components/ui/PageContent";
 import type { GetServerSideProps } from "next";
@@ -10,13 +11,17 @@ import payloadConfig from "~/payload/payload.config";
 import { onlyPublished, resolveRelations } from "~/server/api/trpc";
 import type { AugmentedPracticalGuide } from "~/server/api/routers/practical-guides";
 import type { AugmentedPage } from "~/server/api/routers/pages";
-import type { Media } from "~/payload/payload-types";
+import type { AugmentedCourse } from "~/server/api/routers/courses";
+import { withCommissionSummaries } from "~/server/api/routers/commissions";
+import type { Condition, Media, Persona, Theme } from "~/payload/payload-types";
+import { populated } from "~/utils/tools";
 import ErrorPage from "~/components/ui/ErrorPage/ErrorPage";
 
 type Props =
 	| { isNotFound: true }
 	| { isNotFound?: false; kind: "guide"; guide: AugmentedPracticalGuide }
-	| { isNotFound?: false; kind: "page"; page: AugmentedPage };
+	| { isNotFound?: false; kind: "page"; page: AugmentedPage }
+	| { isNotFound?: false; kind: "course"; course: AugmentedCourse };
 
 export default function DraftPage(props: Props) {
 	if (props.isNotFound) {
@@ -58,31 +63,20 @@ export default function DraftPage(props: Props) {
 		);
 	}
 
-	const { page } = props;
-	return (
-		<>
-			<Head>
-				<title>{page.title} (brouillon) - Maison de l'autisme</title>
-				<meta name="robots" content="noindex" />
-			</Head>
-			<div className={fr.cx("fr-container")}>
-				<Breadcrumb
-					currentPageLabel={page.title}
-					homeLinkProps={{ href: "/" }}
-					segments={[]}
-				/>
-				<PageContent>
-					<CmsPageLayout
-						title={page.title}
-						content={page.content}
-						imageBanner={page.imageBanner ?? undefined}
-						createdAt={page.publishedAt ?? page.createdAt}
-						lastUpdatedAt={page.lastUpdatedAt}
-					/>
-				</PageContent>
-			</div>
-		</>
-	);
+	if (props.kind === "course") {
+		const { course } = props;
+		return (
+			<>
+				<Head>
+					<title>{course.title} (brouillon) - Maison de l'autisme</title>
+					<meta name="robots" content="noindex" />
+				</Head>
+				<CourseDisplay course={course} />
+			</>
+		);
+	}
+
+	return <PageView page={props.page} draft />;
 }
 
 async function getAuthenticatedPayloadUser(
@@ -109,7 +103,12 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 
 	const { payload, user } = await getAuthenticatedPayloadUser(ctx);
 
-	if (!user || (user as { role?: string }).role !== "admin") {
+	const role = (user as { role?: string } | null)?.role;
+	const canPreview =
+		role === "admin" ||
+		role === "editor" ||
+		(role === "courses-team" && collection === "courses");
+	if (!canPreview) {
 		ctx.res.statusCode = 404;
 		return { props: { isNotFound: true } };
 	}
@@ -157,6 +156,41 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 		}
 	}
 
+	if (collection === "courses") {
+		try {
+			const result = await payload.find({
+				collection: "courses",
+				limit: 1,
+				depth: 2,
+				draft: true,
+				where: { slug: { equals: slug } },
+			});
+
+			const course = result.docs[0];
+			if (!course) {
+				ctx.res.statusCode = 404;
+				return { props: { isNotFound: true } };
+			}
+
+			const [withSummary] = await withCommissionSummaries(payload, [course]);
+
+			return {
+				props: {
+					kind: "course",
+					course: {
+						...withSummary,
+						conditions: populated<Condition>(course.conditions),
+						persona: populated<Persona>(course.persona),
+						themes: populated<Theme>(course.themes),
+					} as AugmentedCourse,
+				},
+			};
+		} catch {
+			ctx.res.statusCode = 404;
+			return { props: { isNotFound: true } };
+		}
+	}
+
 	// Default: practical-guides
 	try {
 		const result = await payload.find({
@@ -178,7 +212,10 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 		const augmented = {
 			...guideWithoutJoin,
 			themes: await resolveRelations(guide.themes, "themes"),
-			courses: onlyPublished(await resolveRelations(guide.courses, "courses")),
+			courses: await withCommissionSummaries(
+				payload,
+				onlyPublished(await resolveRelations(guide.courses, "courses")),
+			),
 			"practical-guides": await resolveRelations(
 				guide["practical-guides"],
 				"practical-guides",

@@ -1,20 +1,25 @@
 import type { AugmentedPracticalGuide } from "~/server/api/routers/practical-guides";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
+import type { PageCard } from "~/server/api/routers/pages";
+import { courseFormatLabels } from "~/utils/courses";
 
+import { buildCourseRedirect } from "~/utils/tools";
 import CardDisplay from "./CardDisplay";
 
 type Props = {
 	guides?: AugmentedPracticalGuide[];
 	courses?: AugmentedCourse[];
+	pages?: PageCard[];
 	className?: string;
 	titleAs?: "h2" | "h3" | "h4" | "h5" | "h6" | undefined;
-	kind: "guides" | "courses";
+	kind: "guides" | "courses" | "pages";
 	from?: string;
 };
 
 export default function CardsDisplayGroup({
 	guides,
 	courses,
+	pages,
 	kind,
 	className,
 	titleAs,
@@ -37,17 +42,19 @@ export default function CardsDisplayGroup({
 							>
 								<CardDisplay
 									{...course}
+									title={course.simplifiedTitle || course.title}
 									imageUrl={
 										course.image?.url ?? course.imageBanner?.url ?? undefined
 									}
 									imageAlt=""
+									type={
+										courseFormatLabels(course.format).join(", ") || undefined
+									}
 									conditions={course.conditions}
 									themes={course.themes}
-									redirect={
-										course.slug ? `/formations/${course.slug}` : course.link
-									}
+									redirect={buildCourseRedirect(course)}
 									titleAs={titleAs}
-									kind={kind}
+									commission={course.commissionSummary}
 								/>
 							</div>
 						))}
@@ -71,7 +78,29 @@ export default function CardsDisplayGroup({
 									themes={guide.themes}
 									redirect={buildGuideRedirect(guide.slug)}
 									titleAs={titleAs}
-									kind={kind}
+								/>
+							</div>
+						))}
+					</>
+				);
+			case "pages":
+				return (
+					<>
+						{pages?.map((page) => (
+							<div
+								key={page.id}
+								className={className}
+								style={{ display: "flex" }}
+							>
+								<CardDisplay
+									title={page.title}
+									description={page.description ?? undefined}
+									imageUrl={page.imageUrl ?? undefined}
+									imageAlt=""
+									conditions={[]}
+									themes={[]}
+									redirect={page.href}
+									titleAs={titleAs}
 								/>
 							</div>
 						))}

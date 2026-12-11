@@ -11,12 +11,12 @@ import { EmptyScreenZone } from "../ui/EmptyScreenZone";
 import { ResultsCount } from "../ui/SearchPage/ResultsCount";
 import { DEFAULT_PAGE_SIZE, type PaginatedResult } from "~/utils/pagination";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
+import type { FiltersQuery } from "../PracticalGuides/GuidesFiltersDisplay";
 
-export type CoursesFiltersQuery = {
-	conditions: string[];
-	themes: string[];
-	personas: string[];
-	type: string[];
+export type CoursesFiltersQuery = FiltersQuery & {
+	formats: string[];
+	durations: string[];
+	commissions: string[];
 };
 
 const parsePage = (value: string | string[] | undefined): number => {
@@ -32,7 +32,9 @@ const filtersAreEqual = (a: CoursesFiltersQuery, b: CoursesFiltersQuery) => {
 		sameArray(a.conditions, b.conditions) &&
 		sameArray(a.themes, b.themes) &&
 		sameArray(a.personas, b.personas) &&
-		sameArray(a.type, b.type)
+		sameArray(a.formats, b.formats) &&
+		sameArray(a.durations, b.durations) &&
+		sameArray(a.commissions, b.commissions)
 	);
 };
 
@@ -83,7 +85,9 @@ export const SearchCoursesDisplay = ({
 		normalizeQueryValue(router.query.conditions),
 		normalizeQueryValue(router.query.themes),
 		normalizeQueryValue(router.query.personas),
-		normalizeQueryValue(router.query.type),
+		normalizeQueryValue(router.query.formats),
+		normalizeQueryValue(router.query.durations),
+		normalizeQueryValue(router.query.commissions),
 		normalizeQueryValue(router.query.search),
 	].join("|");
 
@@ -120,7 +124,11 @@ export const SearchCoursesDisplay = ({
 
 	return (
 		<>
-			<SearchBarUI value={query} onClick={(query) => setQuery(query)} />
+			<SearchBarUI
+				value={query}
+				onClick={(query) => setQuery(query)}
+				label="Rechercher une formation par sujet, thématique…"
+			/>
 			<ResultsCount total={total} hidden={isLoading} />
 			{isLoading ? (
 				<EmptyScreenZone>

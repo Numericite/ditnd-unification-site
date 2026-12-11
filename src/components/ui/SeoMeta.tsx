@@ -3,7 +3,7 @@ import Head from "next/head";
 const SITE_NAME = "Maison de l'autisme";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "";
 const DEFAULT_DESCRIPTION =
-	"Site national d'informations sur l'autisme et les troubles du neurodéveloppement.";
+	"Site national d'informations sur l'autisme et ses troubles associés.";
 const DEFAULT_IMAGE = "/main-logo.png";
 const NOINDEX = process.env.NEXT_PUBLIC_NOINDEX === "true";
 
@@ -33,7 +33,9 @@ export default function SeoMeta({
 		? rawImage
 		: `${SITE_URL}${rawImage}`;
 
-	const url = pathname ? `${SITE_URL}${pathname}` : undefined;
+	// URL canonique : sans query string ni ancre (filtres, pagination,
+	// paramètres de campagne), pour ne pas indexer une variante par combinaison.
+	const url = pathname ? `${SITE_URL}${pathname.split(/[?#]/)[0]}` : undefined;
 
 	return (
 		<Head>
@@ -56,6 +58,8 @@ export default function SeoMeta({
 			<meta key="og:site_name" property="og:site_name" content={SITE_NAME} />
 			<meta key="og:locale" property="og:locale" content="fr_FR" />
 			<meta key="og:image" property="og:image" content={finalImage} />
+			{/* Absolue uniquement : sans NEXT_PUBLIC_SITE_URL, pas de canonical. */}
+			{url && SITE_URL && <link key="canonical" rel="canonical" href={url} />}
 			{url && <meta key="og:url" property="og:url" content={url} />}
 			<meta
 				key="twitter:card"

@@ -23,8 +23,11 @@ import {
 	withoutAllConditions,
 } from "~/utils/conditions-filter";
 import { findDocsWithAllConditions } from "~/server/api/all-conditions";
+import { isCourseDuration, isCourseFormat } from "~/utils/courses";
+import { type CommissionSummary, withCommissionSummaries } from "./commissions";
 
 export interface AugmentedCourse extends Course {
+	commissionSummary?: CommissionSummary | null;
 	themes: Theme[];
 	persona: Persona[];
 	conditions: Condition[];
@@ -54,7 +57,10 @@ export const courseRouter = createTRPCRouter({
 				});
 			}
 
-			return course as AugmentedCourse;
+			const [withSummary] = await withCommissionSummaries(ctx.payload, [
+				course,
+			]);
+			return withSummary as AugmentedCourse;
 		}),
 
 	getByFilters: publicProcedure
@@ -63,7 +69,9 @@ export const courseRouter = createTRPCRouter({
 				conditions: z.array(z.string()),
 				themes: z.array(z.string()),
 				personas: z.array(z.string()),
-				type: z.array(z.string()),
+				formats: z.array(z.string()),
+				durations: z.array(z.string()),
+				commissions: z.array(z.string()).default([]),
 				text: z.string(),
 				page: z.number().int().min(1).default(1),
 				limit: z
@@ -78,7 +86,17 @@ export const courseRouter = createTRPCRouter({
 			async ({ input, ctx }): Promise<PaginatedResult<AugmentedCourse>> => {
 				const whereConditions: Where[] = [{ _status: { equals: "published" } }];
 
-				const { conditions, themes, personas, type, text, page, limit } = input;
+				const {
+					conditions,
+					themes,
+					personas,
+					formats,
+					durations,
+					commissions,
+					text,
+					page,
+					limit,
+				} = input;
 
 				if (conditions?.length) {
 					if (isAllConditionsSelected(conditions)) {
@@ -107,9 +125,30 @@ export const courseRouter = createTRPCRouter({
 					});
 				}
 
-				if (type?.length) {
+				// Format et durée sont des colonnes enum : une valeur inconnue venue
+				// de l'URL ferait échouer la requête SQL. On l'écarte, et sans valeur
+				// valide on renvoie zéro résultat, comme pour un slug inconnu.
+				if (formats?.length) {
+					const validFormats = formats.filter(isCourseFormat);
+					if (!validFormats.length)
+						return emptyPage<AugmentedCourse>(page, limit);
 					whereConditions.push({
-						type: { in: type },
+						format: { in: validFormats },
+					});
+				}
+
+				if (durations?.length) {
+					const validDurations = durations.filter(isCourseDuration);
+					if (!validDurations.length)
+						return emptyPage<AugmentedCourse>(page, limit);
+					whereConditions.push({
+						duration: { in: validDurations },
+					});
+				}
+
+				if (commissions?.length) {
+					whereConditions.push({
+						"commission.slug": { in: commissions },
 					});
 				}
 
@@ -126,6 +165,7 @@ export const courseRouter = createTRPCRouter({
 						).drizzle.execute(sql`
 						SELECT doc_id
 						FROM courses_search_vectors
+						WHERE doc_id IN (SELECT id::text FROM courses WHERE _status = 'published')
 						ORDER BY embedding <=> ${JSON.stringify(queryEmbedding)}::vector
 						LIMIT ${VECTOR_SEARCH_CAP}
 					`);
@@ -187,10 +227,10 @@ export const courseRouter = createTRPCRouter({
 
 					const total = result.docs.length;
 					const offset = (page - 1) * limit;
-					const items = result.docs.slice(
-						offset,
-						offset + limit,
-					) as AugmentedCourse[];
+					const items = (await withCommissionSummaries(
+						ctx.payload,
+						result.docs.slice(offset, offset + limit),
+					)) as AugmentedCourse[];
 
 					return {
 						items,
@@ -215,7 +255,10 @@ export const courseRouter = createTRPCRouter({
 				});
 
 				return {
-					items: result.docs as AugmentedCourse[],
+					items: (await withCommissionSummaries(
+						ctx.payload,
+						result.docs,
+					)) as AugmentedCourse[],
 					total: result.totalDocs,
 					pageCount: result.totalPages,
 					page: result.page ?? page,
