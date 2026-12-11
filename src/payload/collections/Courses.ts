@@ -13,8 +13,10 @@ import {
 	COURSE_DURATIONS,
 	COURSE_FORMATS,
 	courseDurationLabel,
-	courseFormatLabel,
+	courseFormatLabels,
 } from "~/utils/courses";
+import { ALL_CONDITIONS_LABEL } from "~/utils/conditions-filter";
+import { ALL_PERSONAS_LABEL, ALL_THEMES_LABEL } from "~/utils/full-selection";
 
 // Calcule le texte indexé d'une formation publiée et met à jour son vecteur
 // de recherche. Utilisé par le hook afterChange et par le script de
@@ -29,7 +31,7 @@ export const indexCourseSearchVector = async (
 	const title = typeof doc.title === "string" ? doc.title : "";
 	const description =
 		typeof doc.description === "string" ? doc.description : "";
-	const format = courseFormatLabel(doc.format);
+	const formats = courseFormatLabels(doc.format);
 	const duration = courseDurationLabel(doc.duration);
 
 	// Resolve single relation names
@@ -71,7 +73,10 @@ export const indexCourseSearchVector = async (
 	if (conditionNames.length)
 		metadata.push(`Troubles : ${conditionNames.join(", ")}`);
 	if (themeNames.length) metadata.push(`Thèmes : ${themeNames.join(", ")}`);
-	if (format) metadata.push(`Format : ${format}`);
+	if (formats.length)
+		metadata.push(
+			`${formats.length > 1 ? "Formats" : "Format"} : ${formats.join(", ")}`,
+		);
 	if (duration) metadata.push(`Durée : ${duration}`);
 
 	const fullText = [title, description, ...metadata]
@@ -160,12 +165,14 @@ export const courseCardSelect = {
 	title: true,
 	simplifiedTitle: true,
 	description: true,
+	showDescriptionOnCard: true,
 	slug: true,
 	link: true,
 	format: true,
 	duration: true,
 	themes: true,
 	conditions: true,
+	commission: true,
 	image: true,
 	imageBanner: true,
 	_status: true,
@@ -231,7 +238,17 @@ export const Courses: CollectionConfig = {
 								],
 							},
 						},
-						standardFields.longDescription,
+						standardFields.description,
+						{
+							name: "showDescriptionOnCard",
+							type: "checkbox",
+							defaultValue: true,
+							label: { fr: "Afficher la description sur les cartes" },
+							admin: {
+								description:
+									"Décochez pour n'afficher que le titre et les étiquettes sur les cartes de la formation.",
+							},
+						},
 						{
 							name: "link",
 							type: "text",
@@ -248,10 +265,14 @@ export const Courses: CollectionConfig = {
 								{
 									name: "format",
 									type: "select",
+									hasMany: true,
 									required: true,
 									label: { fr: "Format" },
 									options: [...COURSE_FORMATS],
-									admin: { width: "33%" },
+									admin: {
+										width: "33%",
+										description: "Plusieurs choix possibles.",
+									},
 								},
 								{
 									name: "duration",
@@ -277,15 +298,6 @@ export const Courses: CollectionConfig = {
 									},
 								},
 							],
-						},
-						{
-							name: "compliantWithGuidelines",
-							type: "checkbox",
-							defaultValue: false,
-							label: { fr: "Conforme aux repères" },
-							admin: {
-								description: "Non affiché sur le site pour l'instant.",
-							},
 						},
 						{
 							...standardFields.wysiwyg,
@@ -372,6 +384,16 @@ export const Courses: CollectionConfig = {
 			label: { fr: "Troubles du neurodéveloppement" },
 			admin: {
 				position: "sidebar",
+				description:
+					"Cochez « Tous TND » pour sélectionner tous les troubles : le site affiche alors un seul badge « Tous TND ».",
+				components: {
+					beforeInput: [
+						{
+							path: "../payload/components/SelectAllRelation",
+							clientProps: { label: ALL_CONDITIONS_LABEL },
+						},
+					],
+				},
 			},
 		},
 		{
@@ -383,6 +405,14 @@ export const Courses: CollectionConfig = {
 			label: { fr: "Persona" },
 			admin: {
 				position: "sidebar",
+				components: {
+					beforeInput: [
+						{
+							path: "../payload/components/SelectAllRelation",
+							clientProps: { label: ALL_PERSONAS_LABEL },
+						},
+					],
+				},
 			},
 		},
 		{
@@ -394,6 +424,28 @@ export const Courses: CollectionConfig = {
 			label: { fr: "Thèmes" },
 			admin: {
 				position: "sidebar",
+				description:
+					"Cochez « Tous les thèmes » pour sélectionner tous les thèmes : le site affiche alors un seul badge « Tous les thèmes ».",
+				components: {
+					beforeInput: [
+						{
+							path: "../payload/components/SelectAllRelation",
+							clientProps: { label: ALL_THEMES_LABEL },
+						},
+					],
+				},
+			},
+		},
+		{
+			name: "commission",
+			type: "relationship",
+			required: false,
+			relationTo: "commissions",
+			label: { fr: "Commission" },
+			admin: {
+				position: "sidebar",
+				description:
+					"Commission qui a évalué la formation : son badge s'affiche sur la carte et la page de la formation.",
 			},
 		},
 	],

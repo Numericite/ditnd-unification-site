@@ -12,7 +12,8 @@ const courses = [
 		themes: [1],
 		persona: [1],
 		conditions: [4],
-		format: "dist" as CourseFormat,
+		commission: 4,
+		format: ["dist"] as CourseFormat[],
 		duration: "lt1j" as CourseDuration,
 	},
 	{
@@ -23,7 +24,8 @@ const courses = [
 		themes: [1],
 		persona: [1],
 		conditions: [4],
-		format: "pres" as CourseFormat,
+		commission: 1,
+		format: ["pres"] as CourseFormat[],
 		duration: "1-3j" as CourseDuration,
 	},
 	{
@@ -34,7 +36,7 @@ const courses = [
 		themes: [2],
 		persona: [1],
 		conditions: [1],
-		format: "dist" as CourseFormat,
+		format: ["dist"] as CourseFormat[],
 		duration: "gt3j" as CourseDuration,
 	},
 ];
@@ -48,7 +50,8 @@ async function createCourse(
 		themes: number[];
 		persona: number[];
 		conditions: number[];
-		format: CourseFormat;
+		commission?: number;
+		format: CourseFormat[];
 		duration: CourseDuration;
 		content: DefaultTypedEditorState;
 	},

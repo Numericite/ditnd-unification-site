@@ -1,6 +1,9 @@
 import { TRPCError } from "@trpc/server";
 import Head from "next/head";
 import type { GetServerSideProps } from "next";
+import { getPayload } from "payload";
+import payloadConfig from "~/payload/payload.config";
+import { getCatalogueTitle } from "~/server/coursesCatalogue";
 import { createCaller } from "~/server/api/root";
 import { createTRPCContext } from "~/server/api/trpc";
 import { legacyRedirect } from "~/server/redirects";
@@ -15,6 +18,7 @@ type Props =
 	| {
 			isNotFound?: false;
 			course: AugmentedCourse;
+			catalogueTitle: string;
 	  };
 
 export default function CoursePage(props: Props) {
@@ -30,7 +34,7 @@ export default function CoursePage(props: Props) {
 		);
 	}
 
-	const { course } = props;
+	const { course, catalogueTitle } = props;
 
 	const metaImageRef = course.meta?.image;
 	const metaImageObj =
@@ -56,7 +60,7 @@ export default function CoursePage(props: Props) {
 				type="article"
 				pathname={`/formations/${course.slug}`}
 			/>
-			<CourseDisplay course={course} />
+			<CourseDisplay course={course} catalogueTitle={catalogueTitle} />
 		</>
 	);
 }
@@ -70,11 +74,15 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 	}
 
 	const caller = createCaller(await createTRPCContext());
+	const payload = await getPayload({ config: payloadConfig });
 
 	try {
-		const course = await caller.course.getBySlug({ slug });
+		const [course, catalogueTitle] = await Promise.all([
+			caller.course.getBySlug({ slug }),
+			getCatalogueTitle(payload),
+		]);
 
-		return { props: { course } };
+		return { props: { course, catalogueTitle } };
 	} catch (error) {
 		if (error instanceof TRPCError && error.code === "NOT_FOUND") {
 			const redirect = await legacyRedirect(ctx.resolvedUrl);

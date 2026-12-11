@@ -482,7 +482,20 @@ export function markdownToLexical(markdown: string): SerializedLexicalRoot {
 			open[1]?.toLowerCase() === "multiple" ? "multiple" : "single",
 			items,
 		);
-		if (accordion) children.push(accordion);
+		if (!accordion) continue;
+		// Albert sometimes closes the accordion after a long item and reopens
+		// one for the next: two accordions with nothing between them are
+		// glued back into one. Two separate but adjacent accordions in the
+		// source would be merged too: an accepted trade-off.
+		const previous = children.at(-1);
+		if (
+			previous?.type === "block" &&
+			previous.fields.openMode === accordion.fields.openMode
+		) {
+			previous.fields.items.push(...accordion.fields.items);
+		} else {
+			children.push(accordion);
+		}
 	}
 	flushPending();
 

@@ -81,7 +81,7 @@ Cypress.Commands.add("createCourse", (data = {}) =>
 		.request("POST", "/api/courses?depth=0", {
 			description: "Formation créée par les tests E2E.",
 			link: "https://example.test/formation",
-			format: "dist",
+			format: ["dist"],
 			conditions: [4],
 			persona: [1],
 			themes: [1],

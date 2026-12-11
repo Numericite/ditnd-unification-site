@@ -15,11 +15,13 @@ import { searchPlugin } from "@payloadcms/plugin-search";
 import { seoPlugin } from "@payloadcms/plugin-seo";
 import { beforeSyncPracticalGuide } from "./search";
 import { mdaRedirectsPlugin } from "./plugins/redirects";
+import { mdaImportExportPlugin } from "./plugins/importExport";
 import { coursesTeamPlugin } from "./plugins/coursesTeam";
 
 import { Users } from "./collections/Users";
 import { Personas } from "./collections/Personas";
 import { Conditions } from "./collections/Conditions";
+import { Commissions } from "./collections/Commissions";
 import { Courses } from "./collections/Courses";
 import { PracticalGuides } from "./collections/PracticalGuides";
 import { Themes } from "./collections/Themes";
@@ -57,6 +59,7 @@ const hasAwsCreds = Boolean(
 import { CMSHome } from "./globals/cms/Home";
 import { CMSFooter } from "./globals/cms/Footer";
 import { CMSMenu } from "./globals/cms/Menu";
+import { CMSCoursesPage } from "./globals/cms/CoursesPage";
 import { PracticalGuideViews } from "./collections/PracticalGuidesViews";
 import { withSafeLinkFeature } from "./features/link/safeLinkFeature";
 import { SimplifiedContentGenerator } from "./globals/SimplifiedContentGenerator";
@@ -167,6 +170,7 @@ export default buildConfig({
 		PageSections,
 		PracticalGuides,
 		Courses,
+		Commissions,
 		News,
 		Journeys,
 		PracticalGuideViews,
@@ -180,7 +184,13 @@ export default buildConfig({
 		Themes,
 		Users,
 	],
-	globals: [CMSMenu, CMSHome, CMSFooter, SimplifiedContentGenerator],
+	globals: [
+		CMSMenu,
+		CMSHome,
+		CMSFooter,
+		CMSCoursesPage,
+		SimplifiedContentGenerator,
+	],
 	editor: lexicalEditor({
 		features: ({ defaultFeatures }) => withSafeLinkFeature(defaultFeatures),
 	}),
@@ -336,6 +346,8 @@ export default buildConfig({
 				region: process.env.S3_REGION || "",
 			},
 		}),
+		// Après les autres plugins : il doit voir les champs qu'ils ajoutent (SEO…).
+		mdaImportExportPlugin,
 		coursesTeamPlugin,
 	],
 });
