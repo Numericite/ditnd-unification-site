@@ -124,7 +124,11 @@ export const SearchCoursesDisplay = ({
 
 	return (
 		<>
-			<SearchBarUI value={query} onClick={(query) => setQuery(query)} />
+			<SearchBarUI
+				value={query}
+				onClick={(query) => setQuery(query)}
+				label="Rechercher une formation par sujet, thématique…"
+			/>
 			<ResultsCount total={total} hidden={isLoading} />
 			{isLoading ? (
 				<EmptyScreenZone>
