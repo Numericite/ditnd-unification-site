@@ -21,10 +21,13 @@ import payloadConfig from "~/payload/payload.config";
 import Link from "next/link";
 import { REFERENCE_POPULATE } from "~/utils/links";
 import { type NavLink, resolveLinks } from "~/utils/menu";
+import { DEFAULT_CATALOGUE_TITLE } from "~/server/coursesCatalogue";
 
 type CoursesPaginatedResult = PaginatedResult<AugmentedCourse>;
 
 type Props = {
+	title: string;
+	metaDescription: string | null;
 	intro: string | null;
 	moreLink: NavLink | null;
 	initialFilters: CoursesFiltersQuery;
@@ -34,6 +37,8 @@ type Props = {
 };
 
 export default function Courses({
+	title,
+	metaDescription,
 	intro,
 	moreLink,
 	initialFilters,
@@ -48,20 +53,16 @@ export default function Courses({
 	return (
 		<>
 			<Head>
-				<title>
-					Catalogue des formations sur l'autisme et ses troubles associés -
-					Maison de l'autisme
-				</title>
-				<meta
-					name="description"
-					content="Découvrez les formations sur l'autisme et ses troubles associés : sensibilisation, accompagnement, pratiques professionnelles."
-				/>
+				<title>{`${title} - Maison de l'autisme`}</title>
+				{metaDescription && (
+					<meta name="description" content={metaDescription} />
+				)}
 			</Head>
 			<div className={classes.header}>
 				<div className={fr.cx("fr-container")}>
 					<Breadcrumb
 						className={classes.breadcrumb}
-						currentPageLabel="Catalogue des formations"
+						currentPageLabel={title}
 						homeLinkProps={{
 							href: "/",
 						}}
@@ -69,7 +70,7 @@ export default function Courses({
 							{ label: "Me former", linkProps: { href: "/se-former" } },
 						]}
 					/>
-					<h1 className={classes.title}>Catalogue des formations</h1>
+					<h1 className={classes.title}>{title}</h1>
 					{intro && <p className={classes.intro}>{intro}</p>}
 					{moreLink &&
 						(moreLink.external ? (
@@ -197,6 +198,8 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 
 	return {
 		props: {
+			title: catalogue?.title?.trim() || DEFAULT_CATALOGUE_TITLE,
+			metaDescription: catalogue?.metaDescription?.trim() || null,
 			intro: catalogue?.intro?.trim() || null,
 			moreLink: catalogue?.moreLink?.label
 				? (resolveLinks([

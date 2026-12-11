@@ -82,6 +82,7 @@ import * as migration_20261209_065410_courses_format_has_many from './20261209_0
 import * as migration_20261211_090000_add_medias_icon_size from './20261211_090000_add_medias_icon_size';
 import * as migration_20261211_095113_import_export from './20261211_095113_import_export';
 import * as migration_20261211_120000_course_card_description_toggle from './20261211_120000_course_card_description_toggle';
+import * as migration_20261211_130000_courses_catalogue_title from './20261211_130000_courses_catalogue_title';
 
 export const migrations = [
   {
@@ -502,6 +503,11 @@ export const migrations = [
   {
     up: migration_20261211_120000_course_card_description_toggle.up,
     down: migration_20261211_120000_course_card_description_toggle.down,
-    name: '20261211_120000_course_card_description_toggle'
+    name: '20261211_120000_course_card_description_toggle',
+  },
+  {
+    up: migration_20261211_130000_courses_catalogue_title.up,
+    down: migration_20261211_130000_courses_catalogue_title.down,
+    name: '20261211_130000_courses_catalogue_title'
   },
 ];

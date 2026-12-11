@@ -13,6 +13,7 @@ import type { AugmentedPracticalGuide } from "~/server/api/routers/practical-gui
 import type { AugmentedPage } from "~/server/api/routers/pages";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
 import { withCommissionSummaries } from "~/server/api/routers/commissions";
+import { getCatalogueTitle } from "~/server/coursesCatalogue";
 import type { Condition, Media, Persona, Theme } from "~/payload/payload-types";
 import { populated } from "~/utils/tools";
 import ErrorPage from "~/components/ui/ErrorPage/ErrorPage";
@@ -21,7 +22,12 @@ type Props =
 	| { isNotFound: true }
 	| { isNotFound?: false; kind: "guide"; guide: AugmentedPracticalGuide }
 	| { isNotFound?: false; kind: "page"; page: AugmentedPage }
-	| { isNotFound?: false; kind: "course"; course: AugmentedCourse };
+	| {
+			isNotFound?: false;
+			kind: "course";
+			course: AugmentedCourse;
+			catalogueTitle: string;
+	  };
 
 export default function DraftPage(props: Props) {
 	if (props.isNotFound) {
@@ -64,14 +70,14 @@ export default function DraftPage(props: Props) {
 	}
 
 	if (props.kind === "course") {
-		const { course } = props;
+		const { course, catalogueTitle } = props;
 		return (
 			<>
 				<Head>
 					<title>{course.title} (brouillon) - Maison de l'autisme</title>
 					<meta name="robots" content="noindex" />
 				</Head>
-				<CourseDisplay course={course} />
+				<CourseDisplay course={course} catalogueTitle={catalogueTitle} />
 			</>
 		);
 	}
@@ -172,11 +178,15 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 				return { props: { isNotFound: true } };
 			}
 
-			const [withSummary] = await withCommissionSummaries(payload, [course]);
+			const [[withSummary], catalogueTitle] = await Promise.all([
+				withCommissionSummaries(payload, [course]),
+				getCatalogueTitle(payload),
+			]);
 
 			return {
 				props: {
 					kind: "course",
+					catalogueTitle,
 					course: {
 						...withSummary,
 						conditions: populated<Condition>(course.conditions),
