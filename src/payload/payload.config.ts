@@ -15,6 +15,7 @@ import { searchPlugin } from "@payloadcms/plugin-search";
 import { seoPlugin } from "@payloadcms/plugin-seo";
 import { beforeSyncPracticalGuide } from "./search";
 import { mdaRedirectsPlugin } from "./plugins/redirects";
+import { mdaImportExportPlugin } from "./plugins/importExport";
 import { coursesTeamPlugin } from "./plugins/coursesTeam";
 
 import { Users } from "./collections/Users";
@@ -345,6 +346,8 @@ export default buildConfig({
 				region: process.env.S3_REGION || "",
 			},
 		}),
+		// Après les autres plugins : il doit voir les champs qu'ils ajoutent (SEO…).
+		mdaImportExportPlugin,
 		coursesTeamPlugin,
 	],
 });
