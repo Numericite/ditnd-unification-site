@@ -413,6 +413,42 @@
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
+        },
+        "sizes_icon_url": {
+          "name": "sizes_icon_url",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sizes_icon_width": {
+          "name": "sizes_icon_width",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sizes_icon_height": {
+          "name": "sizes_icon_height",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sizes_icon_mime_type": {
+          "name": "sizes_icon_mime_type",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sizes_icon_filesize": {
+          "name": "sizes_icon_filesize",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sizes_icon_filename": {
+          "name": "sizes_icon_filename",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
@@ -556,6 +592,21 @@
           "columns": [
             {
               "expression": "sizes_banner_filename",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "medias_sizes_icon_sizes_icon_filename_idx": {
+          "name": "medias_sizes_icon_sizes_icon_filename_idx",
+          "columns": [
+            {
+              "expression": "sizes_icon_filename",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
