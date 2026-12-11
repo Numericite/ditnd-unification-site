@@ -79,7 +79,10 @@ import * as migration_20261127_140312_courses_page_platform_cards from './202611
 import * as migration_20261130_091231_courses_team_role from './20261130_091231_courses_team_role';
 import * as migration_20261130_094150_courses_catalogue_intro_drop_compliance from './20261130_094150_courses_catalogue_intro_drop_compliance';
 import * as migration_20261209_065410_courses_format_has_many from './20261209_065410_courses_format_has_many';
-import * as migration_20261209_094737_courses_catalogue_title from './20261209_094737_courses_catalogue_title';
+import * as migration_20261211_090000_add_medias_icon_size from './20261211_090000_add_medias_icon_size';
+import * as migration_20261211_095113_import_export from './20261211_095113_import_export';
+import * as migration_20261211_120000_course_card_description_toggle from './20261211_120000_course_card_description_toggle';
+import * as migration_20261211_130000_courses_catalogue_title from './20261211_130000_courses_catalogue_title';
 
 export const migrations = [
   {
@@ -488,8 +491,23 @@ export const migrations = [
     name: '20261209_065410_courses_format_has_many',
   },
   {
-    up: migration_20261209_094737_courses_catalogue_title.up,
-    down: migration_20261209_094737_courses_catalogue_title.down,
-    name: '20261209_094737_courses_catalogue_title'
+    up: migration_20261211_090000_add_medias_icon_size.up,
+    down: migration_20261211_090000_add_medias_icon_size.down,
+    name: '20261211_090000_add_medias_icon_size',
+  },
+  {
+    up: migration_20261211_095113_import_export.up,
+    down: migration_20261211_095113_import_export.down,
+    name: '20261211_095113_import_export',
+  },
+  {
+    up: migration_20261211_120000_course_card_description_toggle.up,
+    down: migration_20261211_120000_course_card_description_toggle.down,
+    name: '20261211_120000_course_card_description_toggle',
+  },
+  {
+    up: migration_20261211_130000_courses_catalogue_title.up,
+    down: migration_20261211_130000_courses_catalogue_title.down,
+    name: '20261211_130000_courses_catalogue_title'
   },
 ];

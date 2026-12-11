@@ -63,7 +63,7 @@ export default function CardDisplay({
 			background
 			badge={
 				type ? (
-					<Badge noIcon severity="info">
+					<Badge noIcon small severity="info">
 						{type}
 					</Badge>
 				) : null

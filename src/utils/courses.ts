@@ -35,3 +35,11 @@ export const courseFormatLabels = (
 
 export const courseDurationLabel = (value: string | null | undefined) =>
 	COURSE_DURATIONS.find((duration) => duration.value === value)?.label;
+
+export const courseCardDescription = (course: {
+	description?: string | null;
+	showDescriptionOnCard?: boolean | null;
+}) =>
+	course.showDescriptionOnCard === false
+		? undefined
+		: (course.description ?? undefined);
