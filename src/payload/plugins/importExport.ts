@@ -174,7 +174,10 @@ const adminOnlyHandler =
 	(req) =>
 		isAdmin({ req })
 			? handler(req)
-			: Response.json({ errors: [{ message: "Forbidden" }] }, { status: 403 });
+			: Response.json(
+					{ errors: [{ message: "Non autorisé" }] },
+					{ status: 403 },
+				);
 
 const restrictToAdmins = (collection: CollectionConfig): CollectionConfig => ({
 	...collection,
