@@ -45,9 +45,7 @@ export default function CourseDisplay({ course, catalogueTitle }: Props) {
 				iconId: "fr-icon-health-book-line",
 				values: isFullSelection(course.conditions, tdhStore.get().length)
 					? [ALL_CONDITIONS_LABEL]
-					: course.conditions.map(
-							(condition) => `${condition.name} (${condition.acronym})`,
-						),
+					: course.conditions.map((condition) => condition.name),
 			},
 		] satisfies PracticalInfo[]
 	)
