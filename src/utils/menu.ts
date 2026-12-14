@@ -46,7 +46,7 @@ export type NavItem = NavLink | { title: string; children: NavLink[] };
 type MenuItem = NonNullable<Menu["items"]>[number];
 type MenuLink = NonNullable<MenuItem["link"]>;
 
-const resolveLink = (
+export const resolveLink = (
 	title: string,
 	link: MenuLink | null | undefined,
 ): NavLink | null => {

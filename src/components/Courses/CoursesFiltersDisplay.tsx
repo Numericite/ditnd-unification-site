@@ -33,7 +33,7 @@ export const CoursesFiltersDisplay = ({
 		...(commissions?.length
 			? [
 					{
-						label: "Commission",
+						label: "Modalités de sélection",
 						collection: "commissions" as const,
 						value: commissions.map(({ slug, title }) => ({
 							slug,

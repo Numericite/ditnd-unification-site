@@ -441,11 +441,11 @@ export const Courses: CollectionConfig = {
 			type: "relationship",
 			required: false,
 			relationTo: "commissions",
-			label: { fr: "Commission" },
+			label: { fr: "Modalités de sélection" },
 			admin: {
 				position: "sidebar",
 				description:
-					"Commission qui a évalué la formation : son badge s'affiche sur la carte et la page de la formation.",
+					"Modalités de sélection de la formation : leur badge s'affiche sur la carte et la page de la formation.",
 			},
 		},
 	],
