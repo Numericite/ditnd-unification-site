@@ -48,8 +48,9 @@ describe("Button block", () => {
 		cy.contains("a.fr-btn", "Lire la fiche sur le répit")
 			.should("have.attr", "href", `/fiches-pratiques/${LINKED_GUIDE.slug}`)
 			.and("not.have.class", "fr-btn--secondary")
-			.and("not.have.attr", "target")
 			.then(($button) => {
+				// `not.have.attr` sans valeur remplacerait le sujet par undefined.
+				expect($button).not.to.have.attr("target");
 				const style = getComputedStyle($button[0]);
 				expect(style.color).not.to.equal(style.backgroundColor);
 			});
