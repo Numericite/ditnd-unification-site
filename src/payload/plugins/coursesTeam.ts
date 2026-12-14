@@ -152,6 +152,9 @@ const restrict = (collection: CollectionConfig): CollectionConfig => {
 	if (UNRESTRICTED.includes(collection.slug)) return collection;
 	// Les images des formations se téléversent depuis leur formulaire.
 	if (collection.slug === "medias") return lock(collection, ["delete"], false);
+	// Page « Compte » : la collection limite déjà chacun à son propre compte.
+	if (collection.slug === "users")
+		return lock(collection, ["create", "delete"], true);
 	return lock(
 		collection,
 		["create", "update", "delete"],
