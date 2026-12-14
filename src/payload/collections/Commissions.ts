@@ -86,7 +86,7 @@ export const Commissions: CollectionConfig = {
 			validate: validateHttpOrInternalUrl,
 			admin: {
 				description:
-					"Chemin du site (/a-propos) ou adresse complète (https://exemple.fr), ouverte dans un nouvel onglet. Laissez vide pour ne pas afficher le lien.",
+					"Chemin du site (/a-propos) ou adresse complète (https://exemple.fr). Une adresse complète s'ouvre dans un nouvel onglet. Laissez vide pour ne pas afficher le lien.",
 				condition: (_, siblingData) => siblingData?.linkType === "url",
 			},
 		},
