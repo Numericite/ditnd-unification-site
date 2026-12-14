@@ -3982,22 +3982,29 @@
           "primaryKey": false,
           "notNull": true
         },
+        "show_link": {
+          "name": "show_link",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
         "link_type": {
           "name": "link_type",
           "type": "enum_commissions_link_type",
           "typeSchema": "public",
           "primaryKey": false,
-          "notNull": true,
-          "default": "'page'"
+          "notNull": false,
+          "default": "'reference'"
         },
-        "page_id": {
-          "name": "page_id",
-          "type": "integer",
+        "link_internal_url": {
+          "name": "link_internal_url",
+          "type": "varchar",
           "primaryKey": false,
           "notNull": false
         },
-        "url": {
-          "name": "url",
+        "link_external_url": {
+          "name": "link_external_url",
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
@@ -4029,21 +4036,6 @@
           "columns": [
             {
               "expression": "_order",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "commissions_page_idx": {
-          "name": "commissions_page_idx",
-          "columns": [
-            {
-              "expression": "page_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -4100,18 +4092,135 @@
           "with": {}
         }
       },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.commissions_rels": {
+      "name": "commissions_rels",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "order": {
+          "name": "order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "path": {
+          "name": "path",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pages_id": {
+          "name": "pages_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "commissions_rels_order_idx": {
+          "name": "commissions_rels_order_idx",
+          "columns": [
+            {
+              "expression": "order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "commissions_rels_parent_idx": {
+          "name": "commissions_rels_parent_idx",
+          "columns": [
+            {
+              "expression": "parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "commissions_rels_path_idx": {
+          "name": "commissions_rels_path_idx",
+          "columns": [
+            {
+              "expression": "path",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "commissions_rels_pages_id_idx": {
+          "name": "commissions_rels_pages_id_idx",
+          "columns": [
+            {
+              "expression": "pages_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
       "foreignKeys": {
-        "commissions_page_id_pages_id_fk": {
-          "name": "commissions_page_id_pages_id_fk",
-          "tableFrom": "commissions",
-          "tableTo": "pages",
+        "commissions_rels_parent_fk": {
+          "name": "commissions_rels_parent_fk",
+          "tableFrom": "commissions_rels",
+          "tableTo": "commissions",
           "columnsFrom": [
-            "page_id"
+            "parent_id"
           ],
           "columnsTo": [
             "id"
           ],
-          "onDelete": "set null",
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "commissions_rels_pages_fk": {
+          "name": "commissions_rels_pages_fk",
+          "tableFrom": "commissions_rels",
+          "tableTo": "pages",
+          "columnsFrom": [
+            "pages_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
           "onUpdate": "no action"
         }
       },
@@ -13065,8 +13174,9 @@
       "name": "enum_commissions_link_type",
       "schema": "public",
       "values": [
-        "page",
-        "url"
+        "reference",
+        "internal",
+        "external"
       ]
     },
     "public.enum_news_status": {
@@ -13326,6 +13436,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "6abff0b4-d63c-4011-abd9-f7ddb61560a3",
+  "id": "885bad83-2e1b-4dc7-a294-c89ff2f395c3",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

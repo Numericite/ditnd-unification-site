@@ -1,7 +1,8 @@
 import type { Payload } from "payload";
 import type { Commission } from "~/payload/payload-types";
 import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
-import { REFERENCE_POPULATE, referenceHref } from "~/utils/links";
+import { REFERENCE_POPULATE } from "~/utils/links";
+import { resolveLink } from "~/utils/menu";
 
 export type CommissionSummary = Pick<
 	Commission,
@@ -9,24 +10,6 @@ export type CommissionSummary = Pick<
 > & {
 	href: string | null;
 	external: boolean;
-};
-
-const linkOf = ({
-	linkType,
-	page,
-	url,
-}: Pick<Commission, "linkType" | "page" | "url">) => {
-	if (linkType === "url") {
-		const href = url?.trim() || null;
-		return { href, external: Boolean(href && !href.startsWith("/")) };
-	}
-	return {
-		href: referenceHref({
-			relationTo: "pages",
-			value: typeof page === "object" ? page : null,
-		}),
-		external: false,
-	};
 };
 
 export const findCommissions = async (
@@ -43,23 +26,26 @@ export const findCommissions = async (
 			badgeLabel: true,
 			description: true,
 			color: true,
-			linkType: true,
-			page: true,
-			url: true,
+			showLink: true,
+			link: true,
 		},
 		populate: REFERENCE_POPULATE,
 	});
 
 	return result.docs.map(
-		({ id, slug, title, badgeLabel, description, color, ...link }) => ({
-			id,
-			slug,
-			title,
-			badgeLabel: badgeLabel || title,
-			description,
-			color,
-			...linkOf(link),
-		}),
+		({ id, slug, title, badgeLabel, description, color, showLink, link }) => {
+			const target = showLink ? resolveLink(title, link) : null;
+			return {
+				id,
+				slug,
+				title,
+				badgeLabel: badgeLabel || title,
+				description,
+				color,
+				href: target?.href ?? null,
+				external: target?.external ?? false,
+			};
+		},
 	);
 };
 

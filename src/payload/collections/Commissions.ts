@@ -1,8 +1,8 @@
 import type { CollectionConfig } from "payload";
 import { dsfrAccentColors } from "~/utils/dsfr-colors";
+import { createLinkField } from "../fields/menuLink";
 import { slugField } from "../fields/slug";
 import { standardFields } from "../fields/standards";
-import { validateHttpOrInternalUrl } from "../fields/validateHttpUrl";
 import { isAdmin } from "../hooks";
 
 export const Commissions: CollectionConfig = {
@@ -10,7 +10,7 @@ export const Commissions: CollectionConfig = {
 	admin: {
 		useAsTitle: "title",
 		group: { fr: "Taxonomies" },
-		defaultColumns: ["title", "color", "linkType", "page", "url"],
+		defaultColumns: ["title", "color", "showLink", "updatedAt"],
 	},
 	access: {
 		create: isAdmin,
@@ -57,37 +57,20 @@ export const Commissions: CollectionConfig = {
 			options: [...dsfrAccentColors],
 		},
 		{
-			name: "linkType",
-			type: "radio",
-			required: true,
-			defaultValue: "page",
+			name: "showLink",
+			type: "checkbox",
+			defaultValue: false,
+			label: { fr: "Afficher le lien « En savoir plus »" },
+		},
+		{
+			...createLinkField({
+				collections: ["pages"],
+				referenceOption: "Page",
+				referenceLabel: "Page",
+			}),
 			label: { fr: "Lien « En savoir plus »" },
-			options: [
-				{ label: "Page du site", value: "page" },
-				{ label: "Lien en dur", value: "url" },
-			],
-			admin: { layout: "horizontal" },
-		},
-		{
-			name: "page",
-			type: "relationship",
-			relationTo: "pages",
-			required: false,
-			label: { fr: "Page de détail" },
 			admin: {
-				description: "Sans page publiée, le lien n'est pas affiché.",
-				condition: (_, siblingData) => siblingData?.linkType !== "url",
-			},
-		},
-		{
-			name: "url",
-			type: "text",
-			label: { fr: "URL" },
-			validate: validateHttpOrInternalUrl,
-			admin: {
-				description:
-					"Chemin du site (/a-propos) ou adresse complète (https://exemple.fr). Une adresse complète s'ouvre dans un nouvel onglet. Laissez vide pour ne pas afficher le lien.",
-				condition: (_, siblingData) => siblingData?.linkType === "url",
+				condition: (_, siblingData) => Boolean(siblingData?.showLink),
 			},
 		},
 		slugField("commissions", {
