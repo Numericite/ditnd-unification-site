@@ -45,9 +45,7 @@ export default function CourseDisplay({ course, catalogueTitle }: Props) {
 				iconId: "fr-icon-health-book-line",
 				values: isFullSelection(course.conditions, tdhStore.get().length)
 					? [ALL_CONDITIONS_LABEL]
-					: course.conditions.map(
-							(condition) => `${condition.name} (${condition.acronym})`,
-						),
+					: course.conditions.map((condition) => condition.name),
 			},
 		] satisfies PracticalInfo[]
 	)
@@ -178,14 +176,9 @@ export default function CourseDisplay({ course, catalogueTitle }: Props) {
 
 				<div className={classes.content}>
 					{course.content && (
-						<>
-							<h2 className={cx(fr.cx("fr-h4"), classes.contentTitle)}>
-								Description de la formation
-							</h2>
-							<WysiwygContent
-								content={course.content as DefaultTypedEditorState}
-							/>
-						</>
+						<WysiwygContent
+							content={course.content as DefaultTypedEditorState}
+						/>
 					)}
 				</div>
 			</div>
@@ -297,8 +290,5 @@ const useStyles = tss.withName({ CourseDisplay }).create(() => ({
 		"& > *": {
 			marginBottom: 0,
 		},
-	},
-	contentTitle: {
-		color: fr.colors.decisions.text.title.grey.default,
 	},
 }));
