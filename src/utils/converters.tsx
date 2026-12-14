@@ -34,6 +34,7 @@ import { Download } from "@codegouvfr/react-dsfr/Download";
 import { Quote, type QuoteProps } from "@codegouvfr/react-dsfr/Quote";
 import { CallOut, type CallOutProps } from "@codegouvfr/react-dsfr/CallOut";
 import MapBlockRenderer from "~/components/ui/CmsPage/MapBlockRenderer";
+import { courseCardDescription } from "~/utils/courses";
 
 interface CitationFields {
 	quote?: string;
@@ -489,7 +490,7 @@ const relationCard = (
 
 		return (
 			<CardDisplay
-				title={guide.title}
+				title={guide.simplifiedTitle || guide.title}
 				description={horizontal ? (guide.description ?? undefined) : undefined}
 				imageUrl={guide.image?.url ?? undefined}
 				imageAlt=""
@@ -509,7 +510,7 @@ const relationCard = (
 		return (
 			<CardDisplay
 				title={course.simplifiedTitle || course.title}
-				description={horizontal ? (course.description ?? undefined) : undefined}
+				description={horizontal ? courseCardDescription(course) : undefined}
 				imageUrl={course.image?.url ?? course.imageBanner?.url ?? undefined}
 				imageAlt=""
 				conditions={populated<Condition>(course.conditions)}

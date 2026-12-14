@@ -8,10 +8,15 @@ import { tss } from "tss-react/dsfr";
 import WysiwygContent from "~/components/ui/CmsPage/WysiwygContent";
 import PageContent from "~/components/ui/PageContent";
 import type { AugmentedCourse } from "~/server/api/routers/courses";
-import { courseDurationLabel, courseFormatLabel } from "~/utils/courses";
+import { tdhStore, themeCountStore } from "~/state/store";
+import { ALL_CONDITIONS_LABEL } from "~/utils/conditions-filter";
+import { ALL_THEMES_LABEL, isFullSelection } from "~/utils/full-selection";
+import { courseDurationLabel, courseFormatLabels } from "~/utils/courses";
+import CommissionNotice from "./CommissionNotice";
 
 type Props = {
 	course: AugmentedCourse;
+	catalogueTitle: string;
 };
 
 type PracticalInfo = {
@@ -20,23 +25,29 @@ type PracticalInfo = {
 	values: (string | undefined)[];
 };
 
-export default function CourseDisplay({ course }: Props) {
+export default function CourseDisplay({ course, catalogueTitle }: Props) {
 	const { classes, cx } = useStyles();
 
 	const publishedAt = course.publishedAt ?? course.createdAt;
-	const format = courseFormatLabel(course.format);
+	const formats = courseFormatLabels(course.format);
 	const duration = courseDurationLabel(course.duration);
 
 	const practicalInfos = (
 		[
-			{ label: "Format", iconId: "fr-icon-map-pin-2-line", values: [format] },
+			{
+				label: formats.length > 1 ? "Formats" : "Format",
+				iconId: "fr-icon-map-pin-2-line",
+				values: [formats.join(", ")],
+			},
 			{ label: "Durée", iconId: "fr-icon-time-line", values: [duration] },
 			{
 				label: course.conditions.length > 1 ? "Troubles" : "Trouble",
 				iconId: "fr-icon-health-book-line",
-				values: course.conditions.map(
-					(condition) => `${condition.name} (${condition.acronym})`,
-				),
+				values: isFullSelection(course.conditions, tdhStore.get().length)
+					? [ALL_CONDITIONS_LABEL]
+					: course.conditions.map(
+							(condition) => `${condition.name} (${condition.acronym})`,
+						),
 			},
 		] satisfies PracticalInfo[]
 	)
@@ -47,6 +58,12 @@ export default function CourseDisplay({ course }: Props) {
 		.filter((info) => info.values.length > 0);
 
 	const sidebarSections = [
+		course.commissionSummary && (
+			<CommissionNotice
+				key="commission"
+				commission={course.commissionSummary}
+			/>
+		),
 		practicalInfos.length > 0 && (
 			<section key="infos" className={classes.sidebarSection}>
 				<h2 className={cx(fr.cx("fr-h6"), classes.sidebarTitle)}>
@@ -78,11 +95,17 @@ export default function CourseDisplay({ course }: Props) {
 					Thématiques
 				</h2>
 				<ul className={cx(fr.cx("fr-tags-group"), classes.tagsList)}>
-					{course.themes.map((theme) => (
-						<li key={theme.id}>
-							<Tag small>{theme.name}</Tag>
+					{isFullSelection(course.themes, themeCountStore.get()) ? (
+						<li>
+							<Tag small>{ALL_THEMES_LABEL}</Tag>
 						</li>
-					))}
+					) : (
+						course.themes.map((theme) => (
+							<li key={theme.id}>
+								<Tag small>{theme.name}</Tag>
+							</li>
+						))
+					)}
 				</ul>
 			</section>
 		),
@@ -97,8 +120,9 @@ export default function CourseDisplay({ course }: Props) {
 						currentPageLabel={course.title}
 						homeLinkProps={{ href: "/" }}
 						segments={[
+							{ label: "Me former", linkProps: { href: "/se-former" } },
 							{
-								label: "Formations",
+								label: catalogueTitle,
 								linkProps: { href: "/formations" },
 							},
 						]}
@@ -153,11 +177,6 @@ export default function CourseDisplay({ course }: Props) {
 				)}
 
 				<div className={classes.content}>
-					{course.description && (
-						<p className={cx(fr.cx("fr-text--lg"), classes.description)}>
-							{course.description}
-						</p>
-					)}
 					{course.content && (
 						<>
 							<h2 className={cx(fr.cx("fr-h4"), classes.contentTitle)}>
@@ -218,7 +237,7 @@ const useStyles = tss.withName({ CourseDisplay }).create(() => ({
 	sidebar: {
 		display: "flex",
 		flexDirection: "column",
-		"& > section + section": {
+		"& > * + *": {
 			borderTop: `1px solid ${fr.colors.decisions.border.default.grey.default}`,
 			paddingTop: fr.spacing("3w"),
 			marginTop: fr.spacing("3w"),
@@ -278,9 +297,6 @@ const useStyles = tss.withName({ CourseDisplay }).create(() => ({
 		"& > *": {
 			marginBottom: 0,
 		},
-	},
-	description: {
-		color: fr.colors.decisions.text.default.grey.default,
 	},
 	contentTitle: {
 		color: fr.colors.decisions.text.title.grey.default,

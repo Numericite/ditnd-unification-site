@@ -15,6 +15,8 @@ import { generateSimplifiedContent } from "../services/contentSimplification";
 import type { PracticalGuidesSelect } from "../payload-types";
 import { guideViewCountFields } from "../fields/guideViewCount";
 import { lexicalToText } from "~/utils/tools";
+import { ALL_CONDITIONS_LABEL } from "~/utils/conditions-filter";
+import { ALL_PERSONAS_LABEL, ALL_THEMES_LABEL } from "~/utils/full-selection";
 
 export const practicalGuideCardSelect = {
 	title: true,
@@ -389,6 +391,16 @@ export const PracticalGuides: CollectionConfig = {
 			label: { fr: "Troubles du neurodéveloppement" },
 			admin: {
 				position: "sidebar",
+				description:
+					"Cochez « Tous TND » pour sélectionner tous les troubles : le site affiche alors un seul badge « Tous TND ».",
+				components: {
+					beforeInput: [
+						{
+							path: "../payload/components/SelectAllRelation",
+							clientProps: { label: ALL_CONDITIONS_LABEL },
+						},
+					],
+				},
 			},
 		},
 		{
@@ -400,6 +412,14 @@ export const PracticalGuides: CollectionConfig = {
 			label: { fr: "Persona" },
 			admin: {
 				position: "sidebar",
+				components: {
+					beforeInput: [
+						{
+							path: "../payload/components/SelectAllRelation",
+							clientProps: { label: ALL_PERSONAS_LABEL },
+						},
+					],
+				},
 			},
 		},
 		{
@@ -411,6 +431,16 @@ export const PracticalGuides: CollectionConfig = {
 			label: { fr: "Thèmes" },
 			admin: {
 				position: "sidebar",
+				description:
+					"Cochez « Tous les thèmes » pour sélectionner tous les thèmes : le site affiche alors un seul badge « Tous les thèmes ».",
+				components: {
+					beforeInput: [
+						{
+							path: "../payload/components/SelectAllRelation",
+							clientProps: { label: ALL_THEMES_LABEL },
+						},
+					],
+				},
 			},
 		},
 		{

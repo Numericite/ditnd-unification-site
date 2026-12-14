@@ -72,6 +72,7 @@ export interface Config {
 		"page-sections": PageSection;
 		"practical-guides": PracticalGuide;
 		courses: Course;
+		commissions: Commission;
 		news: News;
 		journeys: Journey;
 		"practical-guide-views": PracticalGuideView;
@@ -86,7 +87,10 @@ export interface Config {
 		users: User;
 		redirects: Redirect;
 		"search-results": SearchResult;
+		exports: Export;
+		imports: Import;
 		"payload-kv": PayloadKv;
+		"payload-jobs": PayloadJob;
 		"payload-folders": FolderInterface;
 		"payload-locked-documents": PayloadLockedDocument;
 		"payload-preferences": PayloadPreference;
@@ -95,6 +99,9 @@ export interface Config {
 	collectionsJoins: {
 		"practical-guides": {
 			relatedPracticalGuides: "practical-guides";
+		};
+		commissions: {
+			relatedCourses: "courses";
 		};
 		personas: {
 			relatedPracticalGuides: "practical-guides";
@@ -121,6 +128,7 @@ export interface Config {
 			| PracticalGuidesSelect<false>
 			| PracticalGuidesSelect<true>;
 		courses: CoursesSelect<false> | CoursesSelect<true>;
+		commissions: CommissionsSelect<false> | CommissionsSelect<true>;
 		news: NewsSelect<false> | NewsSelect<true>;
 		journeys: JourneysSelect<false> | JourneysSelect<true>;
 		"practical-guide-views":
@@ -139,7 +147,10 @@ export interface Config {
 		users: UsersSelect<false> | UsersSelect<true>;
 		redirects: RedirectsSelect<false> | RedirectsSelect<true>;
 		"search-results": SearchResultsSelect<false> | SearchResultsSelect<true>;
+		exports: ExportsSelect<false> | ExportsSelect<true>;
+		imports: ImportsSelect<false> | ImportsSelect<true>;
 		"payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
+		"payload-jobs": PayloadJobsSelect<false> | PayloadJobsSelect<true>;
 		"payload-folders": PayloadFoldersSelect<false> | PayloadFoldersSelect<true>;
 		"payload-locked-documents":
 			| PayloadLockedDocumentsSelect<false>
@@ -159,12 +170,14 @@ export interface Config {
 		menu: Menu;
 		home: Home;
 		footer: Footer;
+		"courses-page": CoursesPage;
 		"simplified-content-generator": SimplifiedContentGenerator;
 	};
 	globalsSelect: {
 		menu: MenuSelect<false> | MenuSelect<true>;
 		home: HomeSelect<false> | HomeSelect<true>;
 		footer: FooterSelect<false> | FooterSelect<true>;
+		"courses-page": CoursesPageSelect<false> | CoursesPageSelect<true>;
 		"simplified-content-generator":
 			| SimplifiedContentGeneratorSelect<false>
 			| SimplifiedContentGeneratorSelect<true>;
@@ -175,7 +188,14 @@ export interface Config {
 	};
 	user: User;
 	jobs: {
-		tasks: unknown;
+		tasks: {
+			createCollectionExport: TaskCreateCollectionExport;
+			createCollectionImport: TaskCreateCollectionImport;
+			inline: {
+				input: unknown;
+				output: unknown;
+			};
+		};
 		workflows: unknown;
 	};
 }
@@ -219,6 +239,14 @@ export interface Media {
 	focalX?: number | null;
 	focalY?: number | null;
 	sizes?: {
+		icon?: {
+			url?: string | null;
+			width?: number | null;
+			height?: number | null;
+			mimeType?: string | null;
+			filesize?: number | null;
+			filename?: string | null;
+		};
 		thumbnail?: {
 			url?: string | null;
 			width?: number | null;
@@ -455,8 +483,14 @@ export interface PracticalGuide {
 	 * Utilisé dans l'URL de la page. Laissez vide pour le générer à partir du titre. Le modifier change l'URL publique : pensez à ajouter une redirection.
 	 */
 	slug: string;
+	/**
+	 * Cochez « Tous TND » pour sélectionner tous les troubles : le site affiche alors un seul badge « Tous TND ».
+	 */
 	conditions?: (number | Condition)[] | null;
 	persona: (number | Persona)[];
+	/**
+	 * Cochez « Tous les thèmes » pour sélectionner tous les thèmes : le site affiche alors un seul badge « Tous les thèmes ».
+	 */
 	themes: (number | Theme)[];
 	"practical-guides"?: (number | PracticalGuide)[] | null;
 	courses?: (number | Course)[] | null;
@@ -516,21 +550,27 @@ export interface Course {
 	 * Titre affiché sur les cartes des formations (page « Formations », recherche, recommandations…). Par défaut identique au titre : laissez vide ou inchangé pour qu'il suive le titre.
 	 */
 	simplifiedTitle?: string | null;
+	/**
+	 * Description courte affichée sur les cartes (120 caractères max)
+	 */
 	description: string;
+	/**
+	 * Décochez pour n'afficher que le titre et les étiquettes sur les cartes de la formation.
+	 */
+	showDescriptionOnCard?: boolean | null;
 	/**
 	 * Facultatif. Laissez vide quand la formation est proposée par plusieurs organismes : leurs liens vont dans le contenu.
 	 */
 	link?: string | null;
-	format: "pres" | "dist" | "mixte";
+	/**
+	 * Plusieurs choix possibles.
+	 */
+	format: ("pres" | "dist" | "mixte")[];
 	duration?: ("lt1j" | "1-3j" | "gt3j") | null;
 	/**
 	 * Non affiché sur le site pour l'instant.
 	 */
 	certifying?: ("yes" | "no") | null;
-	/**
-	 * Non affiché sur le site pour l'instant.
-	 */
-	compliantWithGuidelines?: boolean | null;
 	content?: {
 		root: {
 			type: string;
@@ -572,9 +612,19 @@ export interface Course {
 	 * Renseigné par l'import des formations.
 	 */
 	ditndId?: number | null;
+	/**
+	 * Cochez « Tous TND » pour sélectionner tous les troubles : le site affiche alors un seul badge « Tous TND ».
+	 */
 	conditions: (number | Condition)[];
 	persona: (number | Persona)[];
+	/**
+	 * Cochez « Tous les thèmes » pour sélectionner tous les thèmes : le site affiche alors un seul badge « Tous les thèmes ».
+	 */
 	themes: (number | Theme)[];
+	/**
+	 * Commission qui a évalué la formation : son badge s'affiche sur la carte et la page de la formation.
+	 */
+	commission?: (number | null) | Commission;
 	updatedAt: string;
 	createdAt: string;
 	_status?: ("draft" | "published") | null;
@@ -682,6 +732,55 @@ export interface Theme {
 		hasNextPage?: boolean;
 		totalDocs?: number;
 	};
+	relatedCourses?: {
+		docs?: (number | Course)[];
+		hasNextPage?: boolean;
+		totalDocs?: number;
+	};
+	updatedAt: string;
+	createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "commissions".
+ */
+export interface Commission {
+	id: number;
+	_order?: string | null;
+	/**
+	 * Affiché dans le badge des formations évaluées et dans le filtre du catalogue.
+	 */
+	title: string;
+	/**
+	 * Affichée dans l'infobulle du badge et sur la page de la formation (120 caractères max).
+	 */
+	description: string;
+	color:
+		| "green-tilleul-verveine"
+		| "green-bourgeon"
+		| "green-emeraude"
+		| "green-menthe"
+		| "green-archipel"
+		| "blue-ecume"
+		| "blue-cumulus"
+		| "purple-glycine"
+		| "pink-macaron"
+		| "pink-tuile"
+		| "yellow-tournesol"
+		| "yellow-moutarde"
+		| "orange-terre-battue"
+		| "brown-cafe-creme"
+		| "brown-caramel"
+		| "brown-opera"
+		| "beige-gris-galet";
+	/**
+	 * Page ouverte par le lien « En savoir plus ». Sans page publiée, le lien n'est pas affiché.
+	 */
+	page?: (number | null) | Page;
+	/**
+	 * Utilisé dans l'URL du catalogue filtré par commission. Laissez vide pour le générer à partir du nom.
+	 */
+	slug: string;
 	relatedCourses?: {
 		docs?: (number | Course)[];
 		hasNextPage?: boolean;
@@ -1011,6 +1110,80 @@ export interface SearchResult {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "exports".
+ */
+export interface Export {
+	id: number;
+	name?: string | null;
+	format: "csv" | "json";
+	limit?: number | null;
+	page?: number | null;
+	sort?: string | null;
+	sortOrder?: ("asc" | "desc") | null;
+	drafts?: ("yes" | "no") | null;
+	selectionToUse?: ("currentSelection" | "currentFilters" | "all") | null;
+	fields?: string[] | null;
+	collectionSlug: string;
+	where?:
+		| {
+				[k: string]: unknown;
+		  }
+		| unknown[]
+		| string
+		| number
+		| boolean
+		| null;
+	updatedAt: string;
+	createdAt: string;
+	url?: string | null;
+	thumbnailURL?: string | null;
+	filename?: string | null;
+	mimeType?: string | null;
+	filesize?: number | null;
+	width?: number | null;
+	height?: number | null;
+	focalX?: number | null;
+	focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "imports".
+ */
+export interface Import {
+	id: number;
+	collectionSlug: string;
+	importMode?: ("create" | "update" | "upsert") | null;
+	matchField?: string | null;
+	status?: ("pending" | "completed" | "partial" | "failed") | null;
+	summary?: {
+		imported?: number | null;
+		updated?: number | null;
+		total?: number | null;
+		issues?: number | null;
+		issueDetails?:
+			| {
+					[k: string]: unknown;
+			  }
+			| unknown[]
+			| string
+			| number
+			| boolean
+			| null;
+	};
+	updatedAt: string;
+	createdAt: string;
+	url?: string | null;
+	thumbnailURL?: string | null;
+	filename?: string | null;
+	mimeType?: string | null;
+	filesize?: number | null;
+	width?: number | null;
+	height?: number | null;
+	focalX?: number | null;
+	focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -1025,6 +1198,103 @@ export interface PayloadKv {
 		| number
 		| boolean
 		| null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs".
+ */
+export interface PayloadJob {
+	id: number;
+	/**
+	 * Input data provided to the job
+	 */
+	input?:
+		| {
+				[k: string]: unknown;
+		  }
+		| unknown[]
+		| string
+		| number
+		| boolean
+		| null;
+	taskStatus?:
+		| {
+				[k: string]: unknown;
+		  }
+		| unknown[]
+		| string
+		| number
+		| boolean
+		| null;
+	completedAt?: string | null;
+	totalTried?: number | null;
+	/**
+	 * If hasError is true this job will not be retried
+	 */
+	hasError?: boolean | null;
+	/**
+	 * If hasError is true, this is the error that caused it
+	 */
+	error?:
+		| {
+				[k: string]: unknown;
+		  }
+		| unknown[]
+		| string
+		| number
+		| boolean
+		| null;
+	/**
+	 * Task execution log
+	 */
+	log?:
+		| {
+				executedAt: string;
+				completedAt: string;
+				taskSlug:
+					| "inline"
+					| "createCollectionExport"
+					| "createCollectionImport";
+				taskID: string;
+				input?:
+					| {
+							[k: string]: unknown;
+					  }
+					| unknown[]
+					| string
+					| number
+					| boolean
+					| null;
+				output?:
+					| {
+							[k: string]: unknown;
+					  }
+					| unknown[]
+					| string
+					| number
+					| boolean
+					| null;
+				state: "failed" | "succeeded";
+				error?:
+					| {
+							[k: string]: unknown;
+					  }
+					| unknown[]
+					| string
+					| number
+					| boolean
+					| null;
+				id?: string | null;
+		  }[]
+		| null;
+	taskSlug?:
+		| ("inline" | "createCollectionExport" | "createCollectionImport")
+		| null;
+	queue?: string | null;
+	waitUntil?: string | null;
+	processing?: boolean | null;
+	updatedAt: string;
+	createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1052,6 +1322,10 @@ export interface PayloadLockedDocument {
 		| ({
 				relationTo: "courses";
 				value: number | Course;
+		  } | null)
+		| ({
+				relationTo: "commissions";
+				value: number | Commission;
 		  } | null)
 		| ({
 				relationTo: "news";
@@ -1178,6 +1452,16 @@ export interface MediasSelect<T extends boolean = true> {
 	sizes?:
 		| T
 		| {
+				icon?:
+					| T
+					| {
+							url?: T;
+							width?: T;
+							height?: T;
+							mimeType?: T;
+							filesize?: T;
+							filename?: T;
+					  };
 				thumbnail?:
 					| T
 					| {
@@ -1321,11 +1605,11 @@ export interface CoursesSelect<T extends boolean = true> {
 	title?: T;
 	simplifiedTitle?: T;
 	description?: T;
+	showDescriptionOnCard?: T;
 	link?: T;
 	format?: T;
 	duration?: T;
 	certifying?: T;
-	compliantWithGuidelines?: T;
 	content?: T;
 	meta?:
 		| T
@@ -1343,9 +1627,25 @@ export interface CoursesSelect<T extends boolean = true> {
 	conditions?: T;
 	persona?: T;
 	themes?: T;
+	commission?: T;
 	updatedAt?: T;
 	createdAt?: T;
 	_status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "commissions_select".
+ */
+export interface CommissionsSelect<T extends boolean = true> {
+	_order?: T;
+	title?: T;
+	description?: T;
+	color?: T;
+	page?: T;
+	slug?: T;
+	relatedCourses?: T;
+	updatedAt?: T;
+	createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1612,11 +1912,100 @@ export interface SearchResultsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "exports_select".
+ */
+export interface ExportsSelect<T extends boolean = true> {
+	name?: T;
+	format?: T;
+	limit?: T;
+	page?: T;
+	sort?: T;
+	sortOrder?: T;
+	drafts?: T;
+	selectionToUse?: T;
+	fields?: T;
+	collectionSlug?: T;
+	where?: T;
+	updatedAt?: T;
+	createdAt?: T;
+	url?: T;
+	thumbnailURL?: T;
+	filename?: T;
+	mimeType?: T;
+	filesize?: T;
+	width?: T;
+	height?: T;
+	focalX?: T;
+	focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "imports_select".
+ */
+export interface ImportsSelect<T extends boolean = true> {
+	collectionSlug?: T;
+	importMode?: T;
+	matchField?: T;
+	status?: T;
+	summary?:
+		| T
+		| {
+				imported?: T;
+				updated?: T;
+				total?: T;
+				issues?: T;
+				issueDetails?: T;
+		  };
+	updatedAt?: T;
+	createdAt?: T;
+	url?: T;
+	thumbnailURL?: T;
+	filename?: T;
+	mimeType?: T;
+	filesize?: T;
+	width?: T;
+	height?: T;
+	focalX?: T;
+	focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
 	key?: T;
 	data?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs_select".
+ */
+export interface PayloadJobsSelect<T extends boolean = true> {
+	input?: T;
+	taskStatus?: T;
+	completedAt?: T;
+	totalTried?: T;
+	hasError?: T;
+	error?: T;
+	log?:
+		| T
+		| {
+				executedAt?: T;
+				completedAt?: T;
+				taskSlug?: T;
+				taskID?: T;
+				input?: T;
+				output?: T;
+				state?: T;
+				error?: T;
+				id?: T;
+		  };
+	taskSlug?: T;
+	queue?: T;
+	waitUntil?: T;
+	processing?: T;
+	updatedAt?: T;
+	createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1676,10 +2065,6 @@ export interface Menu {
 			visible?: boolean | null;
 		};
 		practicalGuides: {
-			title: string;
-			visible?: boolean | null;
-		};
-		courses: {
 			title: string;
 			visible?: boolean | null;
 		};
@@ -2089,6 +2474,173 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses-page".
+ */
+export interface CoursesPage {
+	id: number;
+	header: {
+		title: string;
+		description: string;
+		/**
+		 * Facultative : sans image, le texte occupe toute la largeur.
+		 */
+		image?: (number | null) | Media;
+		primaryLink: {
+			label: string;
+			link: {
+				type: "reference" | "internal" | "external";
+				reference?:
+					| ({
+							relationTo: "pages";
+							value: number | Page;
+					  } | null)
+					| ({
+							relationTo: "practical-guides";
+							value: number | PracticalGuide;
+					  } | null)
+					| ({
+							relationTo: "courses";
+							value: number | Course;
+					  } | null);
+				/**
+				 * Chemin d'une page du site, par exemple /a-propos/cra.
+				 */
+				internalUrl?: string | null;
+				/**
+				 * Adresse complète, par exemple https://exemple.fr. S'ouvre dans un nouvel onglet.
+				 */
+				externalUrl?: string | null;
+			};
+		};
+		/**
+		 * Facultatif : renseignez le texte du bouton pour l'afficher et choisir sa cible.
+		 */
+		secondaryLink?: {
+			label?: string | null;
+			link?: {
+				type: "reference" | "internal" | "external";
+				reference?:
+					| ({
+							relationTo: "pages";
+							value: number | Page;
+					  } | null)
+					| ({
+							relationTo: "practical-guides";
+							value: number | PracticalGuide;
+					  } | null)
+					| ({
+							relationTo: "courses";
+							value: number | Course;
+					  } | null);
+				/**
+				 * Chemin d'une page du site, par exemple /a-propos/cra.
+				 */
+				internalUrl?: string | null;
+				/**
+				 * Adresse complète, par exemple https://exemple.fr. S'ouvre dans un nouvel onglet.
+				 */
+				externalUrl?: string | null;
+			};
+		};
+	};
+	platforms: {
+		title: string;
+		description: string;
+		/**
+		 * La première carte est mise en avant : image et texte à parts égales, avec un bouton. Les suivantes s'affichent en dessous, avec l'image en entier à gauche du texte et un lien.
+		 */
+		cards: {
+			/**
+			 * Nom de l'organisme (ex : Campus du GNCRA)
+			 */
+			badge?: string | null;
+			title: string;
+			description: string;
+			/**
+			 * Facultative : une illustration par défaut est affichée en son absence
+			 */
+			image?: (number | null) | Media;
+			link: {
+				label: string;
+				/**
+				 * Lien interne (ex : /formations) ou externe (ex : https://...)
+				 */
+				url: string;
+			};
+			id?: string | null;
+		}[];
+	};
+	selection: {
+		title: string;
+		description: string;
+		/**
+		 * Les étapes sont numérotées automatiquement dans l'ordre de la liste.
+		 */
+		steps: {
+			title: string;
+			description: string;
+			id?: string | null;
+		}[];
+		/**
+		 * Facultatif : le bouton n'est affiché que si le texte et l'URL sont renseignés.
+		 */
+		link?: {
+			label?: string | null;
+			/**
+			 * Lien interne (ex : /formations) ou externe (ex : https://...)
+			 */
+			url?: string | null;
+		};
+	};
+	catalogue: {
+		/**
+		 * Titre de la page, repris dans l'onglet du navigateur, les résultats des moteurs de recherche et le fil d'Ariane des fiches formation.
+		 */
+		title: string;
+		/**
+		 * Résumé affiché sous le titre dans les résultats des moteurs de recherche (environ 150 caractères).
+		 */
+		metaDescription: string;
+		/**
+		 * Deux ou trois lignes pour présenter le catalogue. Restez court : les formations doivent rester visibles sans faire défiler la page.
+		 */
+		intro?: string | null;
+		/**
+		 * Facultatif : renseignez le texte du lien pour l'afficher et choisir sa cible.
+		 */
+		moreLink?: {
+			label?: string | null;
+			link?: {
+				type: "reference" | "internal" | "external";
+				reference?:
+					| ({
+							relationTo: "pages";
+							value: number | Page;
+					  } | null)
+					| ({
+							relationTo: "practical-guides";
+							value: number | PracticalGuide;
+					  } | null)
+					| ({
+							relationTo: "courses";
+							value: number | Course;
+					  } | null);
+				/**
+				 * Chemin d'une page du site, par exemple /a-propos/cra.
+				 */
+				internalUrl?: string | null;
+				/**
+				 * Adresse complète, par exemple https://exemple.fr. S'ouvre dans un nouvel onglet.
+				 */
+				externalUrl?: string | null;
+			};
+		};
+	};
+	updatedAt?: string | null;
+	createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "simplified-content-generator".
  */
 export interface SimplifiedContentGenerator {
@@ -2141,12 +2693,6 @@ export interface MenuSelect<T extends boolean = true> {
 							visible?: T;
 					  };
 				practicalGuides?:
-					| T
-					| {
-							title?: T;
-							visible?: T;
-					  };
-				courses?:
 					| T
 					| {
 							title?: T;
@@ -2436,6 +2982,108 @@ export interface FooterSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses-page_select".
+ */
+export interface CoursesPageSelect<T extends boolean = true> {
+	header?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+				primaryLink?:
+					| T
+					| {
+							label?: T;
+							link?:
+								| T
+								| {
+										type?: T;
+										reference?: T;
+										internalUrl?: T;
+										externalUrl?: T;
+								  };
+					  };
+				secondaryLink?:
+					| T
+					| {
+							label?: T;
+							link?:
+								| T
+								| {
+										type?: T;
+										reference?: T;
+										internalUrl?: T;
+										externalUrl?: T;
+								  };
+					  };
+		  };
+	platforms?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				cards?:
+					| T
+					| {
+							badge?: T;
+							title?: T;
+							description?: T;
+							image?: T;
+							link?:
+								| T
+								| {
+										label?: T;
+										url?: T;
+								  };
+							id?: T;
+					  };
+		  };
+	selection?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				steps?:
+					| T
+					| {
+							title?: T;
+							description?: T;
+							id?: T;
+					  };
+				link?:
+					| T
+					| {
+							label?: T;
+							url?: T;
+					  };
+		  };
+	catalogue?:
+		| T
+		| {
+				title?: T;
+				metaDescription?: T;
+				intro?: T;
+				moreLink?:
+					| T
+					| {
+							label?: T;
+							link?:
+								| T
+								| {
+										type?: T;
+										reference?: T;
+										internalUrl?: T;
+										externalUrl?: T;
+								  };
+					  };
+		  };
+	updatedAt?: T;
+	createdAt?: T;
+	globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "simplified-content-generator_select".
  */
 export interface SimplifiedContentGeneratorSelect<T extends boolean = true> {
@@ -2454,6 +3102,78 @@ export interface CollectionsWidget {
 		[k: string]: unknown;
 	};
 	width: "full";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskCreateCollectionExport".
+ */
+export interface TaskCreateCollectionExport {
+	input: {
+		id: string;
+		name: string;
+		batchSize?: number | null;
+		collectionSlug:
+			| "medias"
+			| "pages"
+			| "page-sections"
+			| "practical-guides"
+			| "courses"
+			| "commissions"
+			| "news"
+			| "journeys"
+			| "practical-guide-views"
+			| "glossary"
+			| "glossary-categories"
+			| "map-categories"
+			| "map-markers"
+			| "maps"
+			| "personas"
+			| "conditions"
+			| "themes"
+			| "users"
+			| "redirects"
+			| "search-results"
+			| "exports"
+			| "imports";
+		drafts?: ("yes" | "no") | null;
+		exportCollection: string;
+		fields?: string[] | null;
+		format: "csv" | "json";
+		limit?: number | null;
+		locale?: string | null;
+		maxLimit?: number | null;
+		page?: number | null;
+		sort?: string | null;
+		userCollection?: string | null;
+		userID?: string | null;
+		where?:
+			| {
+					[k: string]: unknown;
+			  }
+			| unknown[]
+			| string
+			| number
+			| boolean
+			| null;
+	};
+	output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskCreateCollectionImport".
+ */
+export interface TaskCreateCollectionImport {
+	input: {
+		importId: string;
+		importCollection: string;
+		userID?: string | null;
+		userCollection?: string | null;
+		batchSize?: number | null;
+		debug?: boolean | null;
+		defaultVersionStatus?: ("draft" | "published") | null;
+		maxLimit?: number | null;
+	};
+	output?: unknown;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -1,6 +1,7 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import { SegmentedControl } from "@codegouvfr/react-dsfr/SegmentedControl";
 import { useState } from "react";
+import { tss } from "tss-react/dsfr";
 import { trackEvent } from "~/components/Matomo/Matomo";
 
 export type ContentMode = "standard" | "simplified";
@@ -19,7 +20,7 @@ function persistMode(mode: ContentMode) {
 
 function announcementFor(mode: ContentMode): string {
 	return mode === "simplified"
-		? "La version simplifiée de la fiche est affichée."
+		? "La version simplifiée de la fiche est affichée. Elle a été générée par une intelligence artificielle et peut faire des erreurs."
 		: "La version standard de la fiche est affichée.";
 }
 
@@ -32,6 +33,7 @@ export default function ContentModeToggle({ mode, onChange }: Props) {
 	// Announcement is empty on first render (avoids reading an unsolicited
 	// status on page load) and only filled after a user-initiated change.
 	const [announcement, setAnnouncement] = useState("");
+	const { classes, cx } = useStyles();
 
 	const select = (next: ContentMode) => {
 		persistMode(next);
@@ -66,17 +68,18 @@ export default function ContentModeToggle({ mode, onChange }: Props) {
 				]}
 			/>
 			{mode === "simplified" && (
-				<p
-					className={fr.cx(
-						"fr-text--sm",
-						"fr-mt-1w",
-						"fr-icon-info-line",
-						"fr-icon--sm",
-					)}
-				>
-					{" "}
-					Cette version simplifiée a été générée par une intelligence
-					artificielle souveraine, hébergée par l'État.
+				<p className={cx(fr.cx("fr-text--sm", "fr-mt-1w"), classes.notice)}>
+					<span
+						className={fr.cx("fr-icon-info-line", "fr-icon--sm")}
+						aria-hidden="true"
+					/>
+					<span>
+						Cette version simplifiée a été générée par une intelligence
+						artificielle souveraine, hébergée par l'État.
+						<br />
+						Elle peut faire des erreurs. En cas de doute, consultez la version
+						standard de la page.
+					</span>
 				</p>
 			)}
 			<output
@@ -89,3 +92,10 @@ export default function ContentModeToggle({ mode, onChange }: Props) {
 		</>
 	);
 }
+
+const useStyles = tss.withName({ ContentModeToggle }).create({
+	notice: {
+		display: "flex",
+		gap: fr.spacing("1v"),
+	},
+});

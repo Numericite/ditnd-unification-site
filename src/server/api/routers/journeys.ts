@@ -12,6 +12,7 @@ import {
 	isPublishedGuide,
 } from "./practical-guides";
 import type { AugmentedCourse } from "./courses";
+import { withCommissionSummaries } from "./commissions";
 
 export interface AugmentedJourney extends Journey {
 	image: Media;
@@ -58,8 +59,11 @@ export const journeyRouter = createTRPCRouter({
 									)
 								).filter(isPublishedGuide),
 								courses: chap.courses
-									? onlyPublished(
-											await resolveRelations(chap.courses, "courses"),
+									? await withCommissionSummaries(
+											ctx.payload,
+											onlyPublished(
+												await resolveRelations(chap.courses, "courses"),
+											),
 										)
 									: [],
 							})),

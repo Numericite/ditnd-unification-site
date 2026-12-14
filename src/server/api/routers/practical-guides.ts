@@ -31,6 +31,7 @@ import {
 } from "~/utils/conditions-filter";
 import { findDocsWithAllConditions } from "~/server/api/all-conditions";
 import { practicalGuideCardSelect } from "~/payload/collections/PracticalGuides";
+import { withCommissionSummaries } from "./commissions";
 
 export interface AugmentedPracticalGuide extends PracticalGuide {
 	themes: Theme[];
@@ -82,8 +83,9 @@ export const practicalGuidesRouter = createTRPCRouter({
 					return {
 						...guideWithoutJoin,
 						themes: await resolveRelations(guide.themes, "themes"),
-						courses: onlyPublished(
-							await resolveRelations(guide.courses, "courses"),
+						courses: await withCommissionSummaries(
+							ctx.payload,
+							onlyPublished(await resolveRelations(guide.courses, "courses")),
 						),
 						"practical-guides": (
 							await resolveRelations(

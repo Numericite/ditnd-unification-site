@@ -276,7 +276,12 @@ Un accordéon finit par la balise `</accordeon>`.
 Dans un accordéon, chaque élément commence par un titre
 entre les balises `<titre>` et `</titre>`.
 
-Exemple :
+Un accordéon peut contenir plusieurs éléments.
+
+Tous les éléments d’un accordéon sont entre la même balise
+`<accordeon mode="...">` et la même balise `</accordeon>`.
+
+Exemple d’un accordéon avec deux éléments :
 
 <accordeon mode="single">
 
@@ -284,12 +289,27 @@ Exemple :
 
 Le texte de la réponse.
 
+<titre>Quel est le délai ?</titre>
+
+Le texte de la deuxième réponse.
+
 </accordeon>
 
-Un accordéon du texte source reste un accordéon.
+Un accordéon du texte source reste un seul accordéon.
 
 Tu recopies les balises `<accordeon mode="...">` et `</accordeon>`
 exactement comme dans le texte source.
+
+Tu écris autant de balises `<accordeon mode="...">` et `</accordeon>`
+que dans le texte source.
+
+Tu écris la balise `</accordeon>` une seule fois,
+après le texte du dernier élément.
+
+Tu ne fermes jamais un accordéon entre deux éléments.
+
+Tu ne coupes jamais un accordéon en plusieurs accordéons,
+même quand un élément contient un long texte.
 
 Tu gardes la valeur de `mode` sans la changer.
 

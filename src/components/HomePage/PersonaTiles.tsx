@@ -8,7 +8,7 @@ import { useRouter } from "next/router";
 import { tss } from "tss-react/dsfr";
 import type { HomePersonaTilesSection, Persona } from "~/payload/payload-types";
 import { findHomeSection } from "~/utils/homeSections";
-import type { PictogramName } from "~/utils/pictograms";
+import { type PictogramName, pictogramMap } from "~/utils/pictograms";
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 
 export type PersonaTypes =
@@ -240,6 +240,12 @@ export const PersonaTiles = ({
 	};
 
 	const lastTag = tags.at(-1);
+	const lastTagPictogram = [...tiles, ...professionalPersonas].find(
+		(tile) => tile.slug === lastTag?.slug,
+	)?.pictogram;
+	const TitlePictogram = lastTagPictogram
+		? pictogramMap[lastTagPictogram]
+		: null;
 
 	return (
 		<>
@@ -265,6 +271,11 @@ export const PersonaTiles = ({
 				)}
 				{mainTitle && (
 					<h1 className={cx(classes.coloredTitle)}>
+						{TitlePictogram && (
+							<span aria-hidden="true" className={classes.titlePictogram}>
+								<TitlePictogram />
+							</span>
+						)}
 						{lastTag?.slug !== "professional" && lastTag?.label}
 					</h1>
 				)}
@@ -327,7 +338,37 @@ const useStyles = tss.withName({ PersonaTiles }).create(() => ({
 		padding: 0,
 	},
 	coloredTitle: {
+		display: "flex",
+		alignItems: "center",
+		gap: fr.spacing("2w"),
+		marginTop: fr.spacing("3w"),
 		color: fr.colors.decisions.artwork.major.blueFrance.default,
+		[fr.breakpoints.down("md")]: {
+			flexDirection: "column",
+			alignItems: "flex-start",
+		},
+	},
+	titlePictogram: {
+		flexShrink: 0,
+		display: "flex",
+		alignItems: "center",
+		justifyContent: "center",
+		width: "6rem",
+		height: "6rem",
+		borderRadius: "50%",
+		backgroundColor: fr.colors.decisions.background.default.grey.default,
+		"& svg": {
+			width: "4rem",
+			height: "4rem",
+		},
+		[fr.breakpoints.down("md")]: {
+			width: "4.5rem",
+			height: "4.5rem",
+			"& svg": {
+				width: "2.5rem",
+				height: "2.5rem",
+			},
+		},
 	},
 	customBreadcrumb: {
 		paddingTop: fr.spacing("2w"),

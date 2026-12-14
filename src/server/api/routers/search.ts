@@ -7,6 +7,7 @@ import type { AugmentedCourse } from "./courses";
 import type { Glossary } from "~/payload/payload-types";
 import { practicalGuideCardSelect } from "~/payload/collections/PracticalGuides";
 import { findPublishedPageCards, type PageCard } from "./pages";
+import { withCommissionSummaries } from "./commissions";
 
 // The site has only a handful of pages: without a cap, the top 30 would list
 // them all for any query. Calibrated on bge-m3: related pages sit around
@@ -250,7 +251,10 @@ export const searchRouter = createTRPCRouter({
 
 			return {
 				guides: sortedGuides as AugmentedPracticalGuide[],
-				courses: sortedCourses as AugmentedCourse[],
+				courses: (await withCommissionSummaries(
+					ctx.payload,
+					sortedCourses,
+				)) as AugmentedCourse[],
 				pages,
 				glossary,
 			};

@@ -1,7 +1,8 @@
-import { forwardRef, useId } from "react";
+import { useId } from "react";
 import { fr } from "@codegouvfr/react-dsfr";
 import { tss } from "tss-react/dsfr";
 import type { HomeContactSection } from "~/payload/payload-types";
+import type { SchedulePanel } from "./PhoneStatus";
 import {
 	type DayOfWeek,
 	formatSlot,
@@ -26,77 +27,84 @@ const SCHEDULE_DAYS: ReadonlyArray<{
 ];
 
 type Props = {
-	id: string;
+	schedulePanel: SchedulePanel;
 	schedule: Schedule;
 	scheduleNote?: string | null;
+	className?: string;
 };
 
-export const PhoneSchedulePanel = forwardRef<HTMLElement, Props>(
-	function PhoneSchedulePanel({ id, schedule, scheduleNote }, ref) {
-		const { classes, cx } = useStyles();
-		const titleId = useId();
-		const todayDayOfWeek = getParisNow().dayOfWeek;
+export function PhoneSchedulePanel({
+	schedulePanel,
+	schedule,
+	scheduleNote,
+	className,
+}: Props) {
+	const { classes, cx } = useStyles();
+	const titleId = useId();
 
-		return (
-			<section
-				ref={ref}
-				id={id}
-				aria-labelledby={titleId}
-				tabIndex={-1}
-				className={classes.panel}
-			>
-				<p id={titleId} className={classes.title}>
-					Horaires de la ligne
-				</p>
-				<table className={classes.table} aria-labelledby={titleId}>
-					<thead className={fr.cx("fr-sr-only")}>
-						<tr>
-							<th scope="col">Jour</th>
-							<th scope="col">Horaires</th>
-						</tr>
-					</thead>
-					<tbody>
-						{SCHEDULE_DAYS.map(({ label, key, dayOfWeek }) => {
-							const day = schedule?.[key];
-							const isToday = dayOfWeek === todayDayOfWeek;
-							const slots = toMinuteSlots(day?.slots);
-							const baseCell = isToday ? classes.todayCell : classes.cell;
-							const hoursCell = isToday
-								? classes.todayCell
-								: day?.closed
-									? classes.closedCell
-									: classes.cell;
-							return (
-								<tr
-									key={key}
-									className={isToday ? classes.todayRow : classes.row}
-								>
-									<th scope="row" className={cx(baseCell, classes.dayCell)}>
-										{isToday ? `${label} (aujourd'hui)` : label}
-									</th>
-									<td className={cx(hoursCell, classes.cellRight)}>
-										{day?.closed ? (
-											"Fermé"
-										) : slots.length > 0 ? (
-											<ul className={classes.slots}>
-												{slots.map((slot) => (
-													<li key={slot.open}>{formatSlot(slot)}</li>
-												))}
-											</ul>
-										) : (
-											"–"
-										)}
-									</td>
-								</tr>
-							);
-						})}
-					</tbody>
-				</table>
-				{scheduleNote && <p className={classes.note}>{scheduleNote}</p>}
-			</section>
-		);
-	},
-);
+	if (!schedulePanel.isOpen) return null;
+
+	const todayDayOfWeek = getParisNow().dayOfWeek;
+
+	return (
+		<section
+			ref={schedulePanel.panelRef}
+			id={schedulePanel.panelId}
+			aria-labelledby={titleId}
+			tabIndex={-1}
+			className={cx(classes.panel, className)}
+		>
+			<p id={titleId} className={classes.title}>
+				Horaires de la ligne
+			</p>
+			<table className={classes.table} aria-labelledby={titleId}>
+				<thead className={fr.cx("fr-sr-only")}>
+					<tr>
+						<th scope="col">Jour</th>
+						<th scope="col">Horaires</th>
+					</tr>
+				</thead>
+				<tbody>
+					{SCHEDULE_DAYS.map(({ label, key, dayOfWeek }) => {
+						const day = schedule?.[key];
+						const isToday = dayOfWeek === todayDayOfWeek;
+						const slots = toMinuteSlots(day?.slots);
+						const baseCell = isToday ? classes.todayCell : classes.cell;
+						const hoursCell = isToday
+							? classes.todayCell
+							: day?.closed
+								? classes.closedCell
+								: classes.cell;
+						return (
+							<tr
+								key={key}
+								className={isToday ? classes.todayRow : classes.row}
+							>
+								<th scope="row" className={cx(baseCell, classes.dayCell)}>
+									{isToday ? `${label} (aujourd'hui)` : label}
+								</th>
+								<td className={cx(hoursCell, classes.cellRight)}>
+									{day?.closed ? (
+										"Fermé"
+									) : slots.length > 0 ? (
+										<ul className={classes.slots}>
+											{slots.map((slot) => (
+												<li key={slot.open}>{formatSlot(slot)}</li>
+											))}
+										</ul>
+									) : (
+										"–"
+									)}
+								</td>
+							</tr>
+						);
+					})}
+				</tbody>
+			</table>
+			{scheduleNote && <p className={classes.note}>{scheduleNote}</p>}
+		</section>
+	);
+}
 
 const useStyles = tss.withName({ PhoneSchedulePanel }).create({
 	panel: {
