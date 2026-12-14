@@ -748,9 +748,13 @@ export interface Commission {
 	id: number;
 	_order?: string | null;
 	/**
-	 * Affiché dans le badge des formations évaluées et dans le filtre du catalogue.
+	 * Affiché dans le filtre du catalogue et dans l'infobulle du badge.
 	 */
 	title: string;
+	/**
+	 * Texte du badge sur les cartes et la page des formations. Laissez vide pour afficher le nom.
+	 */
+	badgeLabel?: string | null;
 	/**
 	 * Affichée dans l'infobulle du badge et sur la page de la formation (120 caractères max).
 	 */
@@ -1639,6 +1643,7 @@ export interface CoursesSelect<T extends boolean = true> {
 export interface CommissionsSelect<T extends boolean = true> {
 	_order?: T;
 	title?: T;
+	badgeLabel?: T;
 	description?: T;
 	color?: T;
 	page?: T;

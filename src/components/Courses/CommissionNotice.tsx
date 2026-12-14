@@ -23,7 +23,7 @@ export default function CommissionNotice({ commission }: Props) {
 					className={fr.cx("ri-verified-badge-line", "fr-icon--xs")}
 					aria-hidden="true"
 				/>
-				{commission.title}
+				{commission.badgeLabel}
 			</p>
 			<p className={cx(fr.cx("fr-text--sm"), classes.description)}>
 				{commission.description}

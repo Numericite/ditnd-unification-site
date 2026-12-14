@@ -5,7 +5,7 @@ import { REFERENCE_POPULATE, referenceHref } from "~/utils/links";
 
 export type CommissionSummary = Pick<
 	Commission,
-	"id" | "slug" | "title" | "description" | "color"
+	"id" | "slug" | "title" | "badgeLabel" | "description" | "color"
 > & {
 	href: string | null;
 };
@@ -21,6 +21,7 @@ export const findCommissions = async (
 		select: {
 			slug: true,
 			title: true,
+			badgeLabel: true,
 			description: true,
 			color: true,
 			page: true,
@@ -28,17 +29,20 @@ export const findCommissions = async (
 		populate: REFERENCE_POPULATE,
 	});
 
-	return result.docs.map(({ id, slug, title, description, color, page }) => ({
-		id,
-		slug,
-		title,
-		description,
-		color,
-		href: referenceHref({
-			relationTo: "pages",
-			value: typeof page === "object" ? page : null,
+	return result.docs.map(
+		({ id, slug, title, badgeLabel, description, color, page }) => ({
+			id,
+			slug,
+			title,
+			badgeLabel: badgeLabel || title,
+			description,
+			color,
+			href: referenceHref({
+				relationTo: "pages",
+				value: typeof page === "object" ? page : null,
+			}),
 		}),
-	}));
+	);
 };
 
 export const commissionOf = (

@@ -81,7 +81,7 @@ export default function CommissionBadge({ commission, className }: Props) {
 					className={fr.cx("ri-verified-badge-line", "fr-icon--xs")}
 					aria-hidden="true"
 				/>
-				{commission.title}
+				{commission.badgeLabel}
 			</button>
 			<div id={popoverId} className={classes.popover} hidden={!open}>
 				<p className={classes.popoverTitle}>{commission.title}</p>

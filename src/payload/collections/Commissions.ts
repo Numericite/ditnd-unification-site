@@ -28,7 +28,16 @@ export const Commissions: CollectionConfig = {
 			label: { fr: "Nom" },
 			admin: {
 				description:
-					"Affiché dans le badge des formations évaluées et dans le filtre du catalogue.",
+					"Affiché dans le filtre du catalogue et dans l'infobulle du badge.",
+			},
+		},
+		{
+			name: "badgeLabel",
+			type: "text",
+			label: { fr: "Nom du cartouche sur les pages de formation" },
+			admin: {
+				description:
+					"Texte du badge sur les cartes et la page des formations. Laissez vide pour afficher le nom.",
 			},
 		},
 		{
