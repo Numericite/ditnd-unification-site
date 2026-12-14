@@ -10,7 +10,7 @@ export const Commissions: CollectionConfig = {
 	admin: {
 		useAsTitle: "title",
 		group: { fr: "Taxonomies" },
-		defaultColumns: ["title", "color", "page", "updatedAt"],
+		defaultColumns: ["title", "color", "linkType", "page", "url"],
 	},
 	access: {
 		create: isAdmin,
