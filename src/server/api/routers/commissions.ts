@@ -8,6 +8,25 @@ export type CommissionSummary = Pick<
 	"id" | "slug" | "title" | "badgeLabel" | "description" | "color"
 > & {
 	href: string | null;
+	external: boolean;
+};
+
+const linkOf = ({
+	linkType,
+	page,
+	url,
+}: Pick<Commission, "linkType" | "page" | "url">) => {
+	if (linkType === "url") {
+		const href = url?.trim() || null;
+		return { href, external: Boolean(href && !href.startsWith("/")) };
+	}
+	return {
+		href: referenceHref({
+			relationTo: "pages",
+			value: typeof page === "object" ? page : null,
+		}),
+		external: false,
+	};
 };
 
 export const findCommissions = async (
@@ -24,23 +43,22 @@ export const findCommissions = async (
 			badgeLabel: true,
 			description: true,
 			color: true,
+			linkType: true,
 			page: true,
+			url: true,
 		},
 		populate: REFERENCE_POPULATE,
 	});
 
 	return result.docs.map(
-		({ id, slug, title, badgeLabel, description, color, page }) => ({
+		({ id, slug, title, badgeLabel, description, color, ...link }) => ({
 			id,
 			slug,
 			title,
 			badgeLabel: badgeLabel || title,
 			description,
 			color,
-			href: referenceHref({
-				relationTo: "pages",
-				value: typeof page === "object" ? page : null,
-			}),
+			...linkOf(link),
 		}),
 	);
 };

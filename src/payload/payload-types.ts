@@ -777,10 +777,15 @@ export interface Commission {
 		| "brown-caramel"
 		| "brown-opera"
 		| "beige-gris-galet";
+	linkType: "page" | "url";
 	/**
-	 * Page ouverte par le lien « En savoir plus ». Sans page publiée, le lien n'est pas affiché.
+	 * Sans page publiée, le lien n'est pas affiché.
 	 */
 	page?: (number | null) | Page;
+	/**
+	 * Chemin du site (/a-propos) ou adresse complète (https://exemple.fr), ouverte dans un nouvel onglet. Laissez vide pour ne pas afficher le lien.
+	 */
+	url?: string | null;
 	/**
 	 * Utilisé dans l'URL du catalogue filtré par modalités de sélection. Laissez vide pour le générer à partir du nom.
 	 */
@@ -1646,7 +1651,9 @@ export interface CommissionsSelect<T extends boolean = true> {
 	badgeLabel?: T;
 	description?: T;
 	color?: T;
+	linkType?: T;
 	page?: T;
+	url?: T;
 	slug?: T;
 	relatedCourses?: T;
 	updatedAt?: T;

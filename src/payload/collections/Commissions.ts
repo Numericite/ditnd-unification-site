@@ -2,6 +2,7 @@ import type { CollectionConfig } from "payload";
 import { dsfrAccentColors } from "~/utils/dsfr-colors";
 import { slugField } from "../fields/slug";
 import { standardFields } from "../fields/standards";
+import { validateHttpOrInternalUrl } from "../fields/validateHttpUrl";
 import { isAdmin } from "../hooks";
 
 export const Commissions: CollectionConfig = {
@@ -56,14 +57,37 @@ export const Commissions: CollectionConfig = {
 			options: [...dsfrAccentColors],
 		},
 		{
+			name: "linkType",
+			type: "radio",
+			required: true,
+			defaultValue: "page",
+			label: { fr: "Lien « En savoir plus »" },
+			options: [
+				{ label: "Page du site", value: "page" },
+				{ label: "Lien en dur", value: "url" },
+			],
+			admin: { layout: "horizontal" },
+		},
+		{
 			name: "page",
 			type: "relationship",
 			relationTo: "pages",
 			required: false,
 			label: { fr: "Page de détail" },
 			admin: {
+				description: "Sans page publiée, le lien n'est pas affiché.",
+				condition: (_, siblingData) => siblingData?.linkType !== "url",
+			},
+		},
+		{
+			name: "url",
+			type: "text",
+			label: { fr: "URL" },
+			validate: validateHttpOrInternalUrl,
+			admin: {
 				description:
-					"Page ouverte par le lien « En savoir plus ». Sans page publiée, le lien n'est pas affiché.",
+					"Chemin du site (/a-propos) ou adresse complète (https://exemple.fr), ouverte dans un nouvel onglet. Laissez vide pour ne pas afficher le lien.",
+				condition: (_, siblingData) => siblingData?.linkType === "url",
 			},
 		},
 		slugField("commissions", {

@@ -52,7 +52,10 @@ export async function seedCommissions(payload: Payload) {
 				data: commission,
 			});
 		} else {
-			await payload.create({ collection: "commissions", data: commission });
+			await payload.create({
+				collection: "commissions",
+				data: { ...commission, linkType: "page" },
+			});
 		}
 	}
 
