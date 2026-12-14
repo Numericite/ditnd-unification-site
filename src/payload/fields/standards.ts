@@ -9,6 +9,7 @@ import { YouTubeBlock } from "../plugins/blocks/YouTubeBlock";
 import { HighlightBlock } from "../plugins/blocks/HighlightBlock";
 import { MapBlock } from "../plugins/blocks/MapBlock";
 import { CarouselBlock } from "../plugins/blocks/CarouselBlock";
+import { ButtonBlock } from "../plugins/blocks/ButtonBlock";
 import { defaultWysiwygFeatures } from "./defaultWysiwygFeatures";
 
 export const DESCRIPTION_MAX_LENGTH = 120;
@@ -91,6 +92,7 @@ export const standardFields = {
 						CalloutBlock,
 						MapBlock,
 						CarouselBlock,
+						ButtonBlock,
 					],
 				}),
 		}),

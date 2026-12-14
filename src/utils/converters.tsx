@@ -33,6 +33,7 @@ import { Table } from "@codegouvfr/react-dsfr/Table";
 import { Download } from "@codegouvfr/react-dsfr/Download";
 import { Quote, type QuoteProps } from "@codegouvfr/react-dsfr/Quote";
 import { CallOut, type CallOutProps } from "@codegouvfr/react-dsfr/CallOut";
+import { Button, type ButtonProps } from "@codegouvfr/react-dsfr/Button";
 import MapBlockRenderer from "~/components/ui/CmsPage/MapBlockRenderer";
 import { courseCardDescription } from "~/utils/courses";
 
@@ -56,6 +57,15 @@ interface CarouselFields {
 	title?: string;
 	titleAs?: HeadingLevel;
 	items?: { relationTo: string; value: unknown }[];
+}
+
+interface ButtonFields {
+	label?: string;
+	linkType?: "internal" | "custom";
+	doc?: { relationTo: string; value: unknown } | null;
+	url?: string | null;
+	newTab?: boolean | null;
+	priority?: ButtonProps["priority"];
 }
 
 interface CalloutFields {
@@ -231,6 +241,39 @@ export const linkConverter: JSXConverters<DefaultNodeTypes>["link"] = (
 	}
 
 	return <a href={href}>{childrenJSX}</a>;
+};
+
+export const buttonConverter: JSXConverter<SerializedBlockNode> = ({
+	node,
+}) => {
+	const value = node.fields as ButtonFields | undefined;
+	const label = value?.label?.trim();
+	const href =
+		value?.linkType === "custom"
+			? value.url
+			: value?.doc
+				? internalDocToHref(value.doc)
+				: undefined;
+
+	// Cible introuvable ou dépubliée : pas de bouton menant nulle part.
+	if (!label || !href) return null;
+
+	const linkProps = value?.newTab
+		? {
+				href,
+				target: "_blank",
+				rel: "noopener noreferrer",
+				title: `${label}, nouvelle fenêtre`,
+			}
+		: { href };
+
+	return (
+		<div className={fr.cx("fr-mb-4v")}>
+			<Button priority={value?.priority ?? "primary"} linkProps={linkProps}>
+				{label}
+			</Button>
+		</div>
+	);
 };
 
 export const accordionConverter: JSXConverter<SerializedBlockNode> = ({
@@ -598,6 +641,7 @@ export const getConverters = () => ({
 		callout: calloutConverter,
 		map: mapConverter,
 		carousel: carouselConverter,
+		button: buttonConverter,
 	},
 	inlineBlocks: {
 		lang: langConverter,
