@@ -17,7 +17,7 @@ export const Commissions: CollectionConfig = {
 		delete: isAdmin,
 	},
 	labels: {
-		singular: "Modalités de sélection",
+		singular: "Modalité de sélection",
 		plural: "Modalités de sélection",
 	},
 	orderable: true,
