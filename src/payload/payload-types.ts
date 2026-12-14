@@ -622,7 +622,7 @@ export interface Course {
 	 */
 	themes: (number | Theme)[];
 	/**
-	 * Commission qui a évalué la formation : son badge s'affiche sur la carte et la page de la formation.
+	 * Modalités de sélection de la formation : leur badge s'affiche sur la carte et la page de la formation.
 	 */
 	commission?: (number | null) | Commission;
 	updatedAt: string;
@@ -778,7 +778,7 @@ export interface Commission {
 	 */
 	page?: (number | null) | Page;
 	/**
-	 * Utilisé dans l'URL du catalogue filtré par commission. Laissez vide pour le générer à partir du nom.
+	 * Utilisé dans l'URL du catalogue filtré par modalités de sélection. Laissez vide pour le générer à partir du nom.
 	 */
 	slug: string;
 	relatedCourses?: {

@@ -16,8 +16,8 @@ export const Commissions: CollectionConfig = {
 		delete: isAdmin,
 	},
 	labels: {
-		singular: "Commission",
-		plural: "Commissions",
+		singular: "Modalités de sélection",
+		plural: "Modalités de sélection",
 	},
 	orderable: true,
 	fields: [
@@ -60,7 +60,7 @@ export const Commissions: CollectionConfig = {
 		slugField("commissions", {
 			editable: true,
 			description:
-				"Utilisé dans l'URL du catalogue filtré par commission. Laissez vide pour le générer à partir du nom.",
+				"Utilisé dans l'URL du catalogue filtré par modalités de sélection. Laissez vide pour le générer à partir du nom.",
 		}),
 		{
 			name: "relatedCourses",
