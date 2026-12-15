@@ -6,6 +6,10 @@ import {
 	sendGravityFormsNotifications,
 	toGravityFormsEntry,
 } from "~/server/gravityForms";
+import {
+	recordFormSubmission,
+	updateFormSubmissionDelivery,
+} from "~/server/formSubmissions";
 import { contactParticuliersSchema } from "~/utils/contactParticuliers";
 import {
 	contactProsCraSchema,
@@ -33,9 +37,28 @@ export const contactRouter = createTRPCRouter({
 				return { ok: true };
 			}
 
+			const profileLabel = PROFILE_LABELS[input.profile];
+			const wishLabel = WISH_LABELS[input.wish];
+
+			const submissionId = await recordFormSubmission(ctx.payload, {
+				form: "contact-pros-cra",
+				firstName: input.firstName,
+				lastName: input.lastName,
+				email: input.email,
+				phone: input.phone || null,
+				profile: profileLabel,
+				craName: input.craName,
+				craRole: input.craRole,
+				wish: wishLabel,
+				message: input.message,
+			});
+
 			const recipient = process.env.CONTACT_PROS_CRA_RECIPIENT;
 
 			if (!recipient) {
+				await updateFormSubmissionDelivery(ctx.payload, submissionId, {
+					deliveryStatus: "failed",
+				});
 				ctx.payload.logger.error(
 					"CONTACT_PROS_CRA_RECIPIENT env var is not set; cannot send contact email",
 				);
@@ -45,8 +68,6 @@ export const contactRouter = createTRPCRouter({
 				});
 			}
 
-			const profileLabel = PROFILE_LABELS[input.profile];
-			const wishLabel = WISH_LABELS[input.wish];
 			const phoneLine = input.phone ? input.phone : "Non renseigné";
 
 			const subject = `[Contact pros CRA] ${input.firstName} ${input.lastName} — ${wishLabel}`;
@@ -88,6 +109,9 @@ export const contactRouter = createTRPCRouter({
 					html,
 				});
 			} catch (err) {
+				await updateFormSubmissionDelivery(ctx.payload, submissionId, {
+					deliveryStatus: "failed",
+				});
 				ctx.payload.logger.error(
 					{ err },
 					"Failed to send contact-pros-cra email",
@@ -97,6 +121,10 @@ export const contactRouter = createTRPCRouter({
 					message: "Failed to send email.",
 				});
 			}
+
+			await updateFormSubmissionDelivery(ctx.payload, submissionId, {
+				deliveryStatus: "sent",
+			});
 
 			return { ok: true };
 		}),
@@ -112,9 +140,28 @@ export const contactRouter = createTRPCRouter({
 				return { ok: true };
 			}
 
+			const submissionId = await recordFormSubmission(ctx.payload, {
+				form: "contact-particuliers",
+				firstName: input.firstName,
+				lastName: input.lastName,
+				email: input.email,
+				civility: input.civility ?? null,
+				objet: input.objet,
+				classification: input.classification,
+				departement: input.departement ?? null,
+				sexe: input.sexe ?? null,
+				ageRange: input.ageRange ?? null,
+				message: input.message,
+				newsletter: input.newsletter ?? false,
+				consent: input.consent,
+			});
+
 			const config = getGravityFormsConfig();
 
 			if (!config) {
+				await updateFormSubmissionDelivery(ctx.payload, submissionId, {
+					deliveryStatus: "failed",
+				});
 				ctx.payload.logger.error(
 					"GRAVITY_FORMS_* env vars are not set; cannot send contact-particuliers entry",
 				);
@@ -135,6 +182,9 @@ export const contactRouter = createTRPCRouter({
 					"Contact particuliers: Gravity Forms entry created",
 				);
 			} catch (err) {
+				await updateFormSubmissionDelivery(ctx.payload, submissionId, {
+					deliveryStatus: "failed",
+				});
 				ctx.payload.logger.error(
 					{ err },
 					"Failed to create contact-particuliers Gravity Forms entry",
@@ -144,6 +194,11 @@ export const contactRouter = createTRPCRouter({
 					message: "Failed to send message.",
 				});
 			}
+
+			await updateFormSubmissionDelivery(ctx.payload, submissionId, {
+				deliveryStatus: "sent",
+				gravityFormsEntryId: entryId ?? null,
+			});
 
 			if (entryId === undefined) {
 				ctx.payload.logger.error(

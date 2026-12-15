@@ -42,6 +42,7 @@ export const EXPORTABLE_COLLECTIONS = [
 	"personas",
 	"conditions",
 	"themes",
+	"form-submissions",
 ] as const satisfies readonly CollectionSlug[];
 
 const PLUGIN_MENU_ITEM =
