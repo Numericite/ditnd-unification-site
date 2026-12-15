@@ -16,6 +16,31 @@ const textField = (name: string, label: string, form?: FormName): Field => ({
 	...(form ? { admin: { condition: isForm(form) } } : {}),
 });
 
+type SelectOption = { label: string; value: string };
+
+// The export plugin writes a select's raw value; the CSV should show what the back-office shows.
+const csvExportsLabel = (options: SelectOption[]) => ({
+	"plugin-import-export": {
+		hooks: {
+			beforeExport: ({ format, value }: { format: string; value: unknown }) =>
+				format === "csv"
+					? (options.find((option) => option.value === value)?.label ?? value)
+					: value,
+		},
+	},
+});
+
+const FORM_OPTIONS: SelectOption[] = [
+	{ label: "Contact professionnels des CRA", value: "contact-pros-cra" },
+	{ label: "Contact particuliers", value: "contact-particuliers" },
+];
+
+const DELIVERY_STATUS_OPTIONS: SelectOption[] = [
+	{ label: "En cours", value: "pending" },
+	{ label: "Envoyée", value: "sent" },
+	{ label: "Échec", value: "failed" },
+];
+
 const checkboxField = (name: string, label: string, form: FormName): Field => ({
 	name,
 	type: "checkbox",
@@ -75,10 +100,8 @@ export const FormSubmissions: CollectionConfig = {
 			required: true,
 			index: true,
 			label: { fr: "Formulaire" },
-			options: [
-				{ label: "Contact professionnels des CRA", value: "contact-pros-cra" },
-				{ label: "Contact particuliers", value: "contact-particuliers" },
-			],
+			options: FORM_OPTIONS,
+			custom: csvExportsLabel(FORM_OPTIONS),
 		},
 		{
 			name: "deliveryStatus",
@@ -86,11 +109,8 @@ export const FormSubmissions: CollectionConfig = {
 			required: true,
 			defaultValue: "pending",
 			label: { fr: "Statut de l'envoi" },
-			options: [
-				{ label: "En cours", value: "pending" },
-				{ label: "Envoyée", value: "sent" },
-				{ label: "Échec", value: "failed" },
-			],
+			options: DELIVERY_STATUS_OPTIONS,
+			custom: csvExportsLabel(DELIVERY_STATUS_OPTIONS),
 			admin: {
 				description:
 					"« Échec » : la demande n'a pas pu être transmise (e-mail ou Gravity Forms) et l'utilisateur a vu une erreur.",
