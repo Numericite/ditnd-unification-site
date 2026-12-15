@@ -8,6 +8,8 @@ import {
 } from "~/server/gravityForms";
 import {
 	recordFormSubmission,
+	toParticuliersSubmission,
+	toProsCraSubmission,
 	updateFormSubmissionDelivery,
 } from "~/server/formSubmissions";
 import { contactParticuliersSchema } from "~/utils/contactParticuliers";
@@ -37,21 +39,10 @@ export const contactRouter = createTRPCRouter({
 				return { ok: true };
 			}
 
-			const profileLabel = PROFILE_LABELS[input.profile];
-			const wishLabel = WISH_LABELS[input.wish];
-
-			const submissionId = await recordFormSubmission(ctx.payload, {
-				form: "contact-pros-cra",
-				firstName: input.firstName,
-				lastName: input.lastName,
-				email: input.email,
-				phone: input.phone || null,
-				profile: profileLabel,
-				craName: input.craName,
-				craRole: input.craRole,
-				wish: wishLabel,
-				message: input.message,
-			});
+			const submissionId = await recordFormSubmission(
+				ctx.payload,
+				toProsCraSubmission(input),
+			);
 
 			const recipient = process.env.CONTACT_PROS_CRA_RECIPIENT;
 
@@ -68,6 +59,8 @@ export const contactRouter = createTRPCRouter({
 				});
 			}
 
+			const profileLabel = PROFILE_LABELS[input.profile];
+			const wishLabel = WISH_LABELS[input.wish];
 			const phoneLine = input.phone ? input.phone : "Non renseigné";
 
 			const subject = `[Contact pros CRA] ${input.firstName} ${input.lastName} — ${wishLabel}`;
@@ -140,21 +133,10 @@ export const contactRouter = createTRPCRouter({
 				return { ok: true };
 			}
 
-			const submissionId = await recordFormSubmission(ctx.payload, {
-				form: "contact-particuliers",
-				firstName: input.firstName,
-				lastName: input.lastName,
-				email: input.email,
-				civility: input.civility ?? null,
-				objet: input.objet,
-				classification: input.classification,
-				departement: input.departement ?? null,
-				sexe: input.sexe ?? null,
-				ageRange: input.ageRange ?? null,
-				message: input.message,
-				newsletter: input.newsletter ?? false,
-				consent: input.consent,
-			});
+			const submissionId = await recordFormSubmission(
+				ctx.payload,
+				toParticuliersSubmission(input),
+			);
 
 			const config = getGravityFormsConfig();
 
