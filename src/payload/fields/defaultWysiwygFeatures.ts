@@ -9,6 +9,7 @@ import {
 import type { Block } from "payload";
 import { DuplicateBlockFeature } from "../features/duplicateBlock/server";
 import { withSafeLinkFeature } from "../features/link/safeLinkFeature";
+import { TableBlockWidthFeature } from "../features/tableBlockWidth/server";
 import { LangBlock } from "../plugins/blocks/LangBlock";
 
 export const defaultWysiwygFeatures = ({
@@ -26,6 +27,7 @@ export const defaultWysiwygFeatures = ({
 				feature.key !== "blockquote",
 		),
 		EXPERIMENTAL_TableFeature(),
+		TableBlockWidthFeature(),
 		FixedToolbarFeature(),
 		DuplicateBlockFeature(),
 		HeadingFeature({
