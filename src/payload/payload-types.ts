@@ -2569,8 +2569,14 @@ export interface CoursesPage {
 		};
 	};
 	platforms: {
-		title: string;
-		description: string;
+		/**
+		 * Facultatif : sans titre, les cartes s'affichent directement.
+		 */
+		title?: string | null;
+		/**
+		 * Facultative.
+		 */
+		description?: string | null;
 		/**
 		 * La première carte est mise en avant : image et texte à parts égales, avec un bouton. Les suivantes s'affichent en dessous, avec l'image en entier à gauche du texte et un lien.
 		 */
