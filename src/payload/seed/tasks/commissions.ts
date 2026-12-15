@@ -34,7 +34,7 @@ export const defaultCommissions: Pick<
 ];
 
 // Upsert par slug : relancer le seed met à jour les commissions existantes
-// sans toucher à leur page de détail ni aux formations rattachées.
+// sans toucher à leur lien ni aux formations rattachées.
 export async function seedCommissions(payload: Payload) {
 	for (const commission of defaultCommissions) {
 		const { docs } = await payload.find({

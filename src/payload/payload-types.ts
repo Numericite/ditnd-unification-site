@@ -622,7 +622,7 @@ export interface Course {
 	 */
 	themes: (number | Theme)[];
 	/**
-	 * Commission qui a évalué la formation : son badge s'affiche sur la carte et la page de la formation.
+	 * Modalités de sélection de la formation : leur badge s'affiche sur la carte et la page de la formation.
 	 */
 	commission?: (number | null) | Commission;
 	updatedAt: string;
@@ -748,9 +748,13 @@ export interface Commission {
 	id: number;
 	_order?: string | null;
 	/**
-	 * Affiché dans le badge des formations évaluées et dans le filtre du catalogue.
+	 * Affiché dans le filtre du catalogue et dans l'infobulle du badge.
 	 */
 	title: string;
+	/**
+	 * Texte du badge sur les cartes et la page des formations. Laissez vide pour afficher le nom.
+	 */
+	badgeLabel?: string | null;
 	/**
 	 * Affichée dans l'infobulle du badge et sur la page de la formation (120 caractères max).
 	 */
@@ -773,12 +777,24 @@ export interface Commission {
 		| "brown-caramel"
 		| "brown-opera"
 		| "beige-gris-galet";
+	showLink?: boolean | null;
+	link?: {
+		type: "reference" | "internal" | "external";
+		reference?: {
+			relationTo: "pages";
+			value: number | Page;
+		} | null;
+		/**
+		 * Chemin d'une page du site, par exemple /a-propos/cra.
+		 */
+		internalUrl?: string | null;
+		/**
+		 * Adresse complète, par exemple https://exemple.fr. S'ouvre dans un nouvel onglet.
+		 */
+		externalUrl?: string | null;
+	};
 	/**
-	 * Page ouverte par le lien « En savoir plus ». Sans page publiée, le lien n'est pas affiché.
-	 */
-	page?: (number | null) | Page;
-	/**
-	 * Utilisé dans l'URL du catalogue filtré par commission. Laissez vide pour le générer à partir du nom.
+	 * Utilisé dans l'URL du catalogue filtré par modalités de sélection. Laissez vide pour le générer à partir du nom.
 	 */
 	slug: string;
 	relatedCourses?: {
@@ -1639,9 +1655,18 @@ export interface CoursesSelect<T extends boolean = true> {
 export interface CommissionsSelect<T extends boolean = true> {
 	_order?: T;
 	title?: T;
+	badgeLabel?: T;
 	description?: T;
 	color?: T;
-	page?: T;
+	showLink?: T;
+	link?:
+		| T
+		| {
+				type?: T;
+				reference?: T;
+				internalUrl?: T;
+				externalUrl?: T;
+		  };
 	slug?: T;
 	relatedCourses?: T;
 	updatedAt?: T;

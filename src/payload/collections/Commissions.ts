@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { dsfrAccentColors } from "~/utils/dsfr-colors";
+import { createLinkField } from "../fields/menuLink";
 import { slugField } from "../fields/slug";
 import { standardFields } from "../fields/standards";
 import { isAdmin } from "../hooks";
@@ -9,15 +10,15 @@ export const Commissions: CollectionConfig = {
 	admin: {
 		useAsTitle: "title",
 		group: { fr: "Taxonomies" },
-		defaultColumns: ["title", "color", "page", "updatedAt"],
+		defaultColumns: ["title", "color", "showLink", "updatedAt"],
 	},
 	access: {
 		create: isAdmin,
 		delete: isAdmin,
 	},
 	labels: {
-		singular: "Commission",
-		plural: "Commissions",
+		singular: "Modalité de sélection",
+		plural: "Modalités de sélection",
 	},
 	orderable: true,
 	fields: [
@@ -28,7 +29,16 @@ export const Commissions: CollectionConfig = {
 			label: { fr: "Nom" },
 			admin: {
 				description:
-					"Affiché dans le badge des formations évaluées et dans le filtre du catalogue.",
+					"Affiché dans le filtre du catalogue et dans l'infobulle du badge.",
+			},
+		},
+		{
+			name: "badgeLabel",
+			type: "text",
+			label: { fr: "Nom du cartouche sur les pages de formation" },
+			admin: {
+				description:
+					"Texte du badge sur les cartes et la page des formations. Laissez vide pour afficher le nom.",
 			},
 		},
 		{
@@ -47,20 +57,26 @@ export const Commissions: CollectionConfig = {
 			options: [...dsfrAccentColors],
 		},
 		{
-			name: "page",
-			type: "relationship",
-			relationTo: "pages",
-			required: false,
-			label: { fr: "Page de détail" },
+			name: "showLink",
+			type: "checkbox",
+			defaultValue: false,
+			label: { fr: "Afficher le lien « En savoir plus »" },
+		},
+		{
+			...createLinkField({
+				collections: ["pages"],
+				referenceOption: "Page",
+				referenceLabel: "Page",
+			}),
+			label: { fr: "Lien « En savoir plus »" },
 			admin: {
-				description:
-					"Page ouverte par le lien « En savoir plus ». Sans page publiée, le lien n'est pas affiché.",
+				condition: (_, siblingData) => Boolean(siblingData?.showLink),
 			},
 		},
 		slugField("commissions", {
 			editable: true,
 			description:
-				"Utilisé dans l'URL du catalogue filtré par commission. Laissez vide pour le générer à partir du nom.",
+				"Utilisé dans l'URL du catalogue filtré par modalités de sélection. Laissez vide pour le générer à partir du nom.",
 		}),
 		{
 			name: "relatedCourses",
