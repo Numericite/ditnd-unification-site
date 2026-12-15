@@ -2574,7 +2574,7 @@ export interface CoursesPage {
 		 */
 		title?: string | null;
 		/**
-		 * Facultative.
+		 * Facultative : sans description, les cartes suivent directement le titre.
 		 */
 		description?: string | null;
 		/**

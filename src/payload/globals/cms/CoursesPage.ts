@@ -185,7 +185,10 @@ export const CMSCoursesPage: GlobalConfig = {
 						{
 							...standardFields.longDescription,
 							required: false,
-							admin: { description: "Facultative." },
+							admin: {
+								description:
+									"Facultative : sans description, les cartes suivent directement le titre.",
+							},
 						},
 						{
 							name: "cards",
