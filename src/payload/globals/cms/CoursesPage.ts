@@ -174,8 +174,19 @@ export const CMSCoursesPage: GlobalConfig = {
 					label: "Offres de formation",
 					name: "platforms",
 					fields: [
-						standardFields.title,
-						standardFields.longDescription,
+						{
+							...standardFields.title,
+							required: false,
+							admin: {
+								description:
+									"Facultatif : sans titre, les cartes s'affichent directement.",
+							},
+						},
+						{
+							...standardFields.longDescription,
+							required: false,
+							admin: { description: "Facultative." },
+						},
 						{
 							name: "cards",
 							type: "array",
