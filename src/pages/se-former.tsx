@@ -3,7 +3,7 @@ import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import Button, { type ButtonProps } from "@codegouvfr/react-dsfr/Button";
 import { ButtonsGroup } from "@codegouvfr/react-dsfr/ButtonsGroup";
 import type { GetServerSideProps } from "next";
-import Head from "next/head";
+import SeoMeta from "~/components/ui/SeoMeta";
 import { useId } from "react";
 import { getPayload } from "payload";
 import { tss } from "tss-react/dsfr";
@@ -16,7 +16,10 @@ import { REFERENCE_POPULATE } from "~/utils/links";
 import { type NavLink, resolveLinks } from "~/utils/menu";
 
 type Props = {
-	coursesPage: Pick<CoursesPage, "header" | "platforms" | "selection"> | null;
+	coursesPage: Pick<
+		CoursesPage,
+		"header" | "platforms" | "selection" | "seFormerMeta"
+	> | null;
 	headerLinks: NavLink[];
 };
 
@@ -27,7 +30,7 @@ export default function SeFormer({ coursesPage, headerLinks }: Props) {
 
 	if (!coursesPage) return <EmptyScreenZone>Contenu manquant</EmptyScreenZone>;
 
-	const { header, platforms, selection } = coursesPage;
+	const { header, platforms, selection, seFormerMeta } = coursesPage;
 	const [firstButton, ...otherButtons] = headerLinks.map(
 		(link, index): ButtonProps => ({
 			children: link.title,
@@ -53,10 +56,13 @@ export default function SeFormer({ coursesPage, headerLinks }: Props) {
 
 	return (
 		<>
-			<Head>
-				<title>Me former - Maison de l'autisme</title>
-				<meta name="description" content={header.description} />
-			</Head>
+			<SeoMeta
+				meta={seFormerMeta}
+				title="Me former"
+				description={header.description}
+				image={headerImage?.url}
+				pathname="/se-former"
+			/>
 			<PageContent>
 				<div className={fr.cx("fr-container", "fr-pb-8w")}>
 					<Breadcrumb
@@ -181,11 +187,12 @@ export default function SeFormer({ coursesPage, headerLinks }: Props) {
 
 export const getServerSideProps: GetServerSideProps<Props> = async () => {
 	const payload = await getPayload({ config: payloadConfig });
-	const { header, platforms, selection } = await payload.findGlobal({
-		slug: "courses-page",
-		depth: 2,
-		populate: REFERENCE_POPULATE,
-	});
+	const { header, platforms, selection, seFormerMeta } =
+		await payload.findGlobal({
+			slug: "courses-page",
+			depth: 2,
+			populate: REFERENCE_POPULATE,
+		});
 
 	if (!header?.title || !platforms?.title || !selection?.title)
 		return { props: { coursesPage: null, headerLinks: [] } };
@@ -197,7 +204,10 @@ export const getServerSideProps: GetServerSideProps<Props> = async () => {
 	);
 
 	return {
-		props: { coursesPage: { header, platforms, selection }, headerLinks },
+		props: {
+			coursesPage: { header, platforms, selection, seFormerMeta },
+			headerLinks,
+		},
 	};
 };
 

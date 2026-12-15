@@ -1,6 +1,6 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
-import Head from "next/head";
+import SeoMeta from "~/components/ui/SeoMeta";
 import { tss } from "tss-react/dsfr";
 import PageContent from "~/components/ui/PageContent";
 import {
@@ -8,6 +8,7 @@ import {
 	menuStore,
 	personStore,
 	tdhStore,
+	seoPagesStore,
 } from "~/state/store";
 import { personsAndProTiles } from "~/utils/pictograms";
 import type { GetServerSideProps } from "next";
@@ -38,13 +39,12 @@ export default function PlanDuSite({ sections, rootPages }: Props) {
 
 	return (
 		<>
-			<Head>
-				<title>Plan du site - Maison de l'autisme</title>
-				<meta
-					name="description"
-					content="Plan du site de la Maison de l'autisme : retrouvez l'ensemble des pages et rubriques du site national d'informations sur l'autisme et ses troubles associés."
-				/>
-			</Head>
+			<SeoMeta
+				meta={seoPagesStore.get()?.siteMap}
+				title="Plan du site"
+				description="Plan du site de la Maison de l'autisme : retrouvez l'ensemble des pages et rubriques du site national d'informations sur l'autisme et ses troubles associés."
+				pathname="/plan-du-site"
+			/>
 			<div className={fr.cx("fr-container", "fr-pb-10v")}>
 				<Breadcrumb
 					currentPageLabel="Plan du site"

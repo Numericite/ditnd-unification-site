@@ -18,6 +18,7 @@ export default function SectionView({ section, links }: Props) {
 	return (
 		<>
 			<SeoMeta
+				meta={section.meta}
 				title={section.title}
 				description={section.description?.trim() || ""}
 				pathname={sectionPath(section.slug)}

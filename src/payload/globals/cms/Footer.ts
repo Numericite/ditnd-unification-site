@@ -2,6 +2,7 @@ import type { GlobalConfig } from "payload";
 import { hideForNonAdmin, isAdmin } from "~/payload/hooks";
 import { standardFields } from "~/payload/fields/standards";
 import { menuLinkField } from "~/payload/fields/menuLink";
+import { seoGroup, seoTab } from "~/payload/fields/seo";
 import {
 	FOOTER_LOCKED_LINKS_AFTER,
 	FOOTER_LOCKED_LINKS_BEFORE,
@@ -81,6 +82,23 @@ export const CMSFooter: GlobalConfig = {
 					name: "personalData",
 					fields: [standardFields.title, standardFields.wysiwyg],
 				},
+				seoTab([
+					seoGroup({
+						name: "accessibilityMeta",
+						label: "Page « Accessibilité »",
+						description: "/accessibilite",
+					}),
+					seoGroup({
+						name: "legalNoticeMeta",
+						label: "Page « Mentions légales »",
+						description: "/mentions-legales",
+					}),
+					seoGroup({
+						name: "personalDataMeta",
+						label: "Page « Données personnelles »",
+						description: "/donnees-personnelles",
+					}),
+				]),
 			],
 		},
 	],

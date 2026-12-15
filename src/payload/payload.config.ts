@@ -60,12 +60,14 @@ import { CMSHome } from "./globals/cms/Home";
 import { CMSFooter } from "./globals/cms/Footer";
 import { CMSMenu } from "./globals/cms/Menu";
 import { CMSCoursesPage } from "./globals/cms/CoursesPage";
+import { CMSSeoPages } from "./globals/cms/SeoPages";
 import { PracticalGuideViews } from "./collections/PracticalGuidesViews";
 import { withSafeLinkFeature } from "./features/link/safeLinkFeature";
 import { SimplifiedContentGenerator } from "./globals/SimplifiedContentGenerator";
 import {
 	type SectionRef,
 	documentPath,
+	sectionPath,
 	withPopulatedSection,
 } from "~/utils/pages";
 
@@ -189,6 +191,7 @@ export default buildConfig({
 		CMSHome,
 		CMSFooter,
 		CMSCoursesPage,
+		CMSSeoPages,
 		SimplifiedContentGenerator,
 	],
 	editor: lexicalEditor({
@@ -295,7 +298,8 @@ export default buildConfig({
 			},
 		}),
 		seoPlugin({
-			collections: ["practical-guides", "courses", "pages"],
+			collections: ["practical-guides", "courses", "pages", "page-sections"],
+			globals: ["home"],
 			uploadsCollection: "medias",
 			tabbedUI: true,
 			generateTitle: ({ doc }) => {
@@ -304,8 +308,12 @@ export default buildConfig({
 					? `${title} - Maison de l'autisme`
 					: "Maison de l'autisme";
 			},
-			generateDescription: ({ doc, collectionConfig }) => {
+			generateDescription: ({ doc, collectionConfig, globalConfig }) => {
 				const data = doc as Record<string, unknown>;
+				if (globalConfig?.slug === "home") {
+					const header = data?.header as { description?: string } | undefined;
+					return header?.description ?? "";
+				}
 				if (typeof data?.description === "string") return data.description;
 
 				if (collectionConfig?.slug === "pages") {
@@ -317,14 +325,20 @@ export default buildConfig({
 
 				return "";
 			},
-			generateURL: async ({ doc, collectionConfig, req }) => {
-				const path = documentPath(
-					collectionConfig?.slug,
-					await withPopulatedSection(
-						req,
-						(doc ?? {}) as { slug?: string | null; section?: SectionRef },
-					),
-				);
+			generateURL: async ({ doc, collectionConfig, globalConfig, req }) => {
+				const data = (doc ?? {}) as {
+					slug?: string | null;
+					section?: SectionRef;
+				};
+				const path =
+					globalConfig?.slug === "home"
+						? "/"
+						: collectionConfig?.slug === "page-sections"
+							? data.slug && sectionPath(data.slug)
+							: documentPath(
+									collectionConfig?.slug,
+									await withPopulatedSection(req, data),
+								);
 				return path ? `${process.env.NEXT_PUBLIC_SITE_URL || ""}${path}` : "";
 			},
 		}),

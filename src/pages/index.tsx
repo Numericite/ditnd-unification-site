@@ -1,4 +1,4 @@
-import Head from "next/head";
+import SeoMeta from "~/components/ui/SeoMeta";
 import { tss } from "tss-react/dsfr";
 import { fr } from "@codegouvfr/react-dsfr";
 import { PersonaTiles } from "~/components/HomePage/PersonaTiles";
@@ -128,14 +128,12 @@ export default function Home({
 
 	return (
 		<>
-			<Head>
-				<title>Maison de l'autisme - Accueil</title>
-				<meta
-					key="description"
-					name="description"
-					content="Maison de l'autisme : site national d'informations pour toutes les personnes concernées par l'autisme et ses troubles associés. Retrouvez des ressources, diagnostics et formations."
-				/>
-			</Head>
+			<SeoMeta
+				meta={homeCMS.meta}
+				title="Maison de l'autisme - Accueil"
+				description="Maison de l'autisme : site national d'informations pour toutes les personnes concernées par l'autisme et ses troubles associés. Retrouvez des ressources, diagnostics et formations."
+				pathname="/"
+			/>
 			<PageContent>
 				<div className={classes.coloredContainer}>
 					<div className={cx(fr.cx("fr-container", "fr-py-5w"), classes.hero)}>

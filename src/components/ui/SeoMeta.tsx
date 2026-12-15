@@ -1,13 +1,25 @@
 import Head from "next/head";
+import type { Media } from "~/payload/payload-types";
+import { seoPagesStore } from "~/state/store";
 
 const SITE_NAME = "Maison de l'autisme";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+const DEFAULT_TITLE = `${SITE_NAME} - Informations sur l'autisme et ses troubles associés`;
 const DEFAULT_DESCRIPTION =
-	"Site national d'informations sur l'autisme et ses troubles associés.";
+	"Site national d'informations pour toutes les personnes concernées par l'autisme et ses troubles associés. Retrouvez des ressources, diagnostics et formations.";
 const DEFAULT_IMAGE = "/main-logo.png";
 const NOINDEX = process.env.NEXT_PUBLIC_NOINDEX === "true";
 
+/** Groupe de champs de l'onglet SEO d'un document. */
+export type SeoMetaGroup = {
+	title?: string | null;
+	description?: string | null;
+	image?: number | Media | null;
+};
+
 type SeoMetaProps = {
+	/** Prioritaire sur `title`, `description` et `image`, qui servent de repli. */
+	meta?: SeoMetaGroup | null;
 	title?: string;
 	description?: string;
 	image?: string | null;
@@ -15,20 +27,46 @@ type SeoMetaProps = {
 	pathname?: string;
 };
 
+/** Remplace les variables `{nom}` du titre et de la description saisis dans le BO. */
+export const fillSeoTemplate = (
+	meta: SeoMetaGroup | null | undefined,
+	values: Record<string, string>,
+): SeoMetaGroup | undefined => {
+	const fill = (text?: string | null) =>
+		text?.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
+	return meta
+		? { ...meta, title: fill(meta.title), description: fill(meta.description) }
+		: undefined;
+};
+
+const mediaUrl = (image: SeoMetaGroup["image"]) =>
+	typeof image === "object" ? image?.url : undefined;
+
+const firstFilled = (...values: (string | null | undefined)[]) =>
+	values.map((value) => value?.trim()).find(Boolean);
+
 export default function SeoMeta({
+	meta,
 	title,
 	description,
 	image,
 	type = "website",
 	pathname,
 }: SeoMetaProps) {
-	const baseTitle = title?.trim() || SITE_NAME;
+	const defaults = seoPagesStore.get()?.defaults;
+
+	const baseTitle =
+		firstFilled(meta?.title, title, defaults?.title) ?? DEFAULT_TITLE;
 	const fullTitle = baseTitle.includes(SITE_NAME)
 		? baseTitle
 		: `${baseTitle} - ${SITE_NAME}`;
-	const finalDescription = description?.trim() || DEFAULT_DESCRIPTION;
+	const finalDescription =
+		firstFilled(meta?.description, description, defaults?.description) ??
+		DEFAULT_DESCRIPTION;
 
-	const rawImage = image?.trim() || DEFAULT_IMAGE;
+	const rawImage =
+		firstFilled(mediaUrl(meta?.image), image, mediaUrl(defaults?.image)) ??
+		DEFAULT_IMAGE;
 	const finalImage = rawImage.startsWith("http")
 		? rawImage
 		: `${SITE_URL}${rawImage}`;

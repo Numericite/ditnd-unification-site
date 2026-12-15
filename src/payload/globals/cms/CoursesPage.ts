@@ -2,6 +2,7 @@ import type { Field, GlobalConfig, TextFieldSingleValidation } from "payload";
 import { text } from "payload/shared";
 import { hideForNonAdmin, isAdmin } from "~/payload/hooks";
 import { menuLinkField } from "~/payload/fields/menuLink";
+import { seoGroup, seoTab } from "~/payload/fields/seo";
 import { standardFields } from "~/payload/fields/standards";
 import { validateHttpOrInternalUrl } from "~/payload/fields/validateHttpUrl";
 
@@ -245,16 +246,6 @@ export const CMSCoursesPage: GlobalConfig = {
 							},
 						},
 						{
-							name: "metaDescription",
-							type: "textarea",
-							required: true,
-							label: { fr: "Meta description" },
-							admin: {
-								description:
-									"Résumé affiché sous le titre dans les résultats des moteurs de recherche (environ 150 caractères).",
-							},
-						},
-						{
 							name: "intro",
 							type: "textarea",
 							label: { fr: "Texte d'introduction" },
@@ -287,6 +278,18 @@ export const CMSCoursesPage: GlobalConfig = {
 						},
 					],
 				},
+				seoTab([
+					seoGroup({
+						name: "seFormerMeta",
+						label: "Page « Me former »",
+						description: "/se-former",
+					}),
+					seoGroup({
+						name: "catalogueMeta",
+						label: "Page du catalogue",
+						description: "/formations",
+					}),
+				]),
 			],
 		},
 	],

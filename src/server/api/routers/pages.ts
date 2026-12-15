@@ -155,7 +155,7 @@ export const pagesRouter = createTRPCRouter({
 			const { docs } = await ctx.payload.find({
 				collection: "page-sections",
 				limit: 1,
-				depth: 0,
+				depth: 1,
 				where: { slug: { equals: input.slug } },
 			});
 			const section = docs[0];

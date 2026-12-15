@@ -16,6 +16,7 @@ import {
 	contactPathStore,
 	personStore,
 	proStore,
+	seoPagesStore,
 	themeCountStore,
 	tdhStore,
 } from "~/state/store";
@@ -72,6 +73,7 @@ type AppPropsWithGlobal = AppProps & {
 
 function seedStoresFromGlobalData(globalData: GlobalData) {
 	homeCMSStore.set(globalData.homeCMS);
+	seoPagesStore.set(globalData.seoPages);
 	personStore.set(globalData.persons);
 	proStore.set(globalData.professionals);
 	tdhStore.set(globalData.conditions);
@@ -113,11 +115,7 @@ function App({ Component, pageProps }: AppPropsWithGlobal) {
 
 	return (
 		<>
-			<SeoMeta
-				title="Maison de l'autisme - Informations sur l'autisme et ses troubles associés"
-				description="Site national d'informations pour toutes les personnes concernées par l'autisme et ses troubles associés. Retrouvez des ressources, diagnostics et formations."
-				pathname={router.asPath}
-			/>
+			<SeoMeta pathname={router.asPath} />
 			<ConsentBannerAndConsentManagement />
 			<Matomo />
 			<div id="top" tabIndex={-1} className={cx(classes.headerContainer)}>

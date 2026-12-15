@@ -4,7 +4,7 @@ import type {
 	PersonaTile,
 	PersonaTypes,
 } from "~/components/HomePage/PersonaTiles";
-import type { Home } from "~/payload/payload-types";
+import type { Home, SeoPage } from "~/payload/payload-types";
 import {
 	LOCKED_MENU_ITEMS,
 	type LockedMenuItem,
@@ -27,6 +27,8 @@ export const tdhStore = observable<TDH[]>([]);
 export const themeCountStore = observable<number>(0);
 
 export const homeCMSStore = observable<Home>();
+
+export const seoPagesStore = observable<SeoPage>();
 
 export const personStore = observable<PersonaTile[]>([]);
 
