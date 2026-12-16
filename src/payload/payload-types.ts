@@ -2200,6 +2200,9 @@ export interface Home {
 				| HomeNewsletterSection
 		  )[]
 		| null;
+	/**
+	 * /
+	 */
 	meta?: {
 		title?: string | null;
 		description?: string | null;

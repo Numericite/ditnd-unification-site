@@ -299,7 +299,6 @@ export default buildConfig({
 		}),
 		seoPlugin({
 			collections: ["practical-guides", "courses", "pages", "page-sections"],
-			globals: ["home"],
 			uploadsCollection: "medias",
 			tabbedUI: true,
 			generateTitle: ({ doc }) => {
@@ -308,12 +307,8 @@ export default buildConfig({
 					? `${title} - Maison de l'autisme`
 					: "Maison de l'autisme";
 			},
-			generateDescription: ({ doc, collectionConfig, globalConfig }) => {
+			generateDescription: ({ doc, collectionConfig }) => {
 				const data = doc as Record<string, unknown>;
-				if (globalConfig?.slug === "home") {
-					const header = data?.header as { description?: string } | undefined;
-					return header?.description ?? "";
-				}
 				if (typeof data?.description === "string") return data.description;
 
 				if (collectionConfig?.slug === "pages") {
@@ -325,20 +320,18 @@ export default buildConfig({
 
 				return "";
 			},
-			generateURL: async ({ doc, collectionConfig, globalConfig, req }) => {
+			generateURL: async ({ doc, collectionConfig, req }) => {
 				const data = (doc ?? {}) as {
 					slug?: string | null;
 					section?: SectionRef;
 				};
 				const path =
-					globalConfig?.slug === "home"
-						? "/"
-						: collectionConfig?.slug === "page-sections"
-							? data.slug && sectionPath(data.slug)
-							: documentPath(
-									collectionConfig?.slug,
-									await withPopulatedSection(req, data),
-								);
+					collectionConfig?.slug === "page-sections"
+						? data.slug && sectionPath(data.slug)
+						: documentPath(
+								collectionConfig?.slug,
+								await withPopulatedSection(req, data),
+							);
 				return path ? `${process.env.NEXT_PUBLIC_SITE_URL || ""}${path}` : "";
 			},
 		}),
