@@ -148,3 +148,7 @@
 
   }
 }
+
+.LexicalEditorTheme__tableFrozenColumn tr > :first-child::after {
+  pointer-events: none;
+}
