@@ -6,6 +6,12 @@ import {
 	sendGravityFormsNotifications,
 	toGravityFormsEntry,
 } from "~/server/gravityForms";
+import {
+	recordFormSubmission,
+	toParticuliersSubmission,
+	toProsCraSubmission,
+	updateFormSubmissionDelivery,
+} from "~/server/formSubmissions";
 import { contactParticuliersSchema } from "~/utils/contactParticuliers";
 import {
 	contactProsCraSchema,
@@ -33,9 +39,17 @@ export const contactRouter = createTRPCRouter({
 				return { ok: true };
 			}
 
+			const submissionId = await recordFormSubmission(
+				ctx.payload,
+				toProsCraSubmission(input),
+			);
+
 			const recipient = process.env.CONTACT_PROS_CRA_RECIPIENT;
 
 			if (!recipient) {
+				await updateFormSubmissionDelivery(ctx.payload, submissionId, {
+					deliveryStatus: "failed",
+				});
 				ctx.payload.logger.error(
 					"CONTACT_PROS_CRA_RECIPIENT env var is not set; cannot send contact email",
 				);
@@ -88,6 +102,9 @@ export const contactRouter = createTRPCRouter({
 					html,
 				});
 			} catch (err) {
+				await updateFormSubmissionDelivery(ctx.payload, submissionId, {
+					deliveryStatus: "failed",
+				});
 				ctx.payload.logger.error(
 					{ err },
 					"Failed to send contact-pros-cra email",
@@ -97,6 +114,10 @@ export const contactRouter = createTRPCRouter({
 					message: "Failed to send email.",
 				});
 			}
+
+			await updateFormSubmissionDelivery(ctx.payload, submissionId, {
+				deliveryStatus: "sent",
+			});
 
 			return { ok: true };
 		}),
@@ -112,9 +133,17 @@ export const contactRouter = createTRPCRouter({
 				return { ok: true };
 			}
 
+			const submissionId = await recordFormSubmission(
+				ctx.payload,
+				toParticuliersSubmission(input),
+			);
+
 			const config = getGravityFormsConfig();
 
 			if (!config) {
+				await updateFormSubmissionDelivery(ctx.payload, submissionId, {
+					deliveryStatus: "failed",
+				});
 				ctx.payload.logger.error(
 					"GRAVITY_FORMS_* env vars are not set; cannot send contact-particuliers entry",
 				);
@@ -135,6 +164,9 @@ export const contactRouter = createTRPCRouter({
 					"Contact particuliers: Gravity Forms entry created",
 				);
 			} catch (err) {
+				await updateFormSubmissionDelivery(ctx.payload, submissionId, {
+					deliveryStatus: "failed",
+				});
 				ctx.payload.logger.error(
 					{ err },
 					"Failed to create contact-particuliers Gravity Forms entry",
@@ -144,6 +176,11 @@ export const contactRouter = createTRPCRouter({
 					message: "Failed to send message.",
 				});
 			}
+
+			await updateFormSubmissionDelivery(ctx.payload, submissionId, {
+				deliveryStatus: "sent",
+				gravityFormsEntryId: entryId ?? null,
+			});
 
 			if (entryId === undefined) {
 				ctx.payload.logger.error(

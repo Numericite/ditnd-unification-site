@@ -14,8 +14,9 @@ import type {
 import { isAdmin } from "../hooks";
 
 /**
- * Export CSV / JSON des collections de contenu depuis l'admin Payload
- * (bouton « Exporter » dans le menu « ⋯ » de chaque liste).
+ * Export CSV / JSON des collections de contenu et des demandes des
+ * formulaires depuis l'admin Payload (bouton « Exporter » dans le menu « ⋯ »
+ * de chaque liste).
  *
  * Choix retenus :
  * - export seul : l'import est désactivé pour toutes les collections ;
@@ -42,6 +43,7 @@ export const EXPORTABLE_COLLECTIONS = [
 	"personas",
 	"conditions",
 	"themes",
+	"form-submissions",
 ] as const satisfies readonly CollectionSlug[];
 
 const PLUGIN_MENU_ITEM =
