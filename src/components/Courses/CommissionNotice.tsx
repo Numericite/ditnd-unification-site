@@ -23,7 +23,7 @@ export default function CommissionNotice({ commission }: Props) {
 					className={fr.cx("ri-verified-badge-line", "fr-icon--xs")}
 					aria-hidden="true"
 				/>
-				{commission.title}
+				{commission.badgeLabel}
 			</p>
 			<p className={cx(fr.cx("fr-text--sm"), classes.description)}>
 				{commission.description}
@@ -33,10 +33,17 @@ export default function CommissionNotice({ commission }: Props) {
 					className={fr.cx(
 						"fr-link",
 						"fr-link--sm",
-						"fr-icon-arrow-right-line",
+						commission.external
+							? "fr-icon-external-link-line"
+							: "fr-icon-arrow-right-line",
 						"fr-link--icon-right",
 					)}
 					href={commission.href}
+					{...(commission.external && {
+						target: "_blank",
+						rel: "noopener noreferrer",
+						title: `En savoir plus sur ${commission.title}, nouvelle fenêtre`,
+					})}
 				>
 					En savoir plus
 					<span className={fr.cx("fr-sr-only")}>

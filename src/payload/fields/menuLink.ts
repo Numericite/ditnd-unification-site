@@ -1,6 +1,6 @@
 import type { GroupField, RelationshipFieldSingleValidation } from "payload";
 import { relationship } from "payload/shared";
-import { REFERENCE_COLLECTIONS } from "~/utils/links";
+import { REFERENCE_COLLECTIONS, type ReferenceCollection } from "~/utils/links";
 import {
 	validateInternalPath,
 	validateRequiredHttpUrl,
@@ -30,7 +30,15 @@ const validateReference: RelationshipFieldSingleValidation = async (
 // Cible d'un lien du menu principal ou du bas de page. Un lien externe
 // s'ouvre toujours dans un nouvel onglet : ce n'est pas un choix laissé à
 // l'éditeur.
-export const menuLinkField: GroupField = {
+export const createLinkField = ({
+	collections = REFERENCE_COLLECTIONS,
+	referenceOption = "Page, fiche ou formation",
+	referenceLabel = "Contenu",
+}: {
+	collections?: ReferenceCollection[];
+	referenceOption?: string;
+	referenceLabel?: string;
+} = {}): GroupField => ({
 	name: "link",
 	type: "group",
 	label: { fr: "Cible" },
@@ -42,7 +50,7 @@ export const menuLinkField: GroupField = {
 			defaultValue: "reference",
 			label: { fr: "Type de lien" },
 			options: [
-				{ label: "Page, fiche ou formation", value: "reference" },
+				{ label: referenceOption, value: "reference" },
 				{ label: "Lien interne", value: "internal" },
 				{ label: "Lien externe", value: "external" },
 			],
@@ -51,9 +59,9 @@ export const menuLinkField: GroupField = {
 		{
 			name: "reference",
 			type: "relationship",
-			relationTo: REFERENCE_COLLECTIONS,
+			relationTo: collections,
 			required: true,
-			label: { fr: "Contenu" },
+			label: { fr: referenceLabel },
 			filterOptions: { _status: { equals: "published" } },
 			validate: validateReference,
 			admin: {
@@ -84,4 +92,6 @@ export const menuLinkField: GroupField = {
 			},
 		},
 	],
-};
+});
+
+export const menuLinkField = createLinkField();

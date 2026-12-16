@@ -44,6 +44,7 @@
 		"@emotion/server": "11.11.0",
 		"@emotion/styled": "11.14.1",
 		"@legendapp/state": "^2.1.15",
+		"@lexical/table": "0.50.0",
 		"@mui/material": "7.3.6",
 		"@payloadcms/db-postgres": "3.90.2",
 		"@payloadcms/email-nodemailer": "3.90.2",
