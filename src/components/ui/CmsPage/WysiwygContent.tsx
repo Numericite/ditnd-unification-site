@@ -81,7 +81,7 @@ const useStyles = tss.withName({ WysiwygContent }).create(() => ({
 				maxWidth: "12.5rem !important",
 			},
 		},
-		a: {
+		"a:not(.fr-btn)": {
 			color: fr.colors.decisions.background.actionHigh.blueFrance.default,
 		},
 	},

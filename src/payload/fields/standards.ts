@@ -3,12 +3,8 @@ import type { Field, TextareaFieldValidation } from "payload";
 import { textarea } from "payload/shared";
 import { AccordionBlock } from "../plugins/blocks/AccordionBlock";
 import { CalloutBlock } from "../plugins/blocks/CalloutBlock";
-import { CitationBlock } from "../plugins/blocks/CitationBlock";
-import { CustomImageBlock } from "../plugins/blocks/CustomImageBlock";
-import { YouTubeBlock } from "../plugins/blocks/YouTubeBlock";
 import { HighlightBlock } from "../plugins/blocks/HighlightBlock";
-import { MapBlock } from "../plugins/blocks/MapBlock";
-import { CarouselBlock } from "../plugins/blocks/CarouselBlock";
+import { leafBlocks } from "../plugins/blocks/leafBlocks";
 import { defaultWysiwygFeatures } from "./defaultWysiwygFeatures";
 
 export const DESCRIPTION_MAX_LENGTH = 120;
@@ -82,16 +78,7 @@ export const standardFields = {
 			features: ({ defaultFeatures }) =>
 				defaultWysiwygFeatures({
 					defaultFeatures,
-					blocks: [
-						AccordionBlock,
-						CustomImageBlock,
-						YouTubeBlock,
-						CitationBlock,
-						HighlightBlock,
-						CalloutBlock,
-						MapBlock,
-						CarouselBlock,
-					],
+					blocks: [AccordionBlock, ...leafBlocks, HighlightBlock, CalloutBlock],
 				}),
 		}),
 	},
