@@ -35,6 +35,7 @@ import { Maps } from "./collections/Maps";
 import { News } from "./collections/News";
 import { Pages } from "./collections/Pages";
 import { PageSections } from "./collections/PageSections";
+import { FormSubmissions } from "./collections/FormSubmissions";
 import { en } from "@payloadcms/translations/languages/en";
 import { fr } from "@payloadcms/translations/languages/fr";
 
@@ -182,6 +183,7 @@ export default buildConfig({
 		Personas,
 		Conditions,
 		Themes,
+		FormSubmissions,
 		Users,
 	],
 	globals: [
