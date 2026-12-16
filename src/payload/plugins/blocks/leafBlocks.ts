@@ -1,4 +1,5 @@
 import type { Block } from "payload";
+import { ButtonBlock } from "./ButtonBlock";
 import { CarouselBlock } from "./CarouselBlock";
 import { CitationBlock } from "./CitationBlock";
 import { CustomImageBlock } from "./CustomImageBlock";
@@ -12,4 +13,5 @@ export const leafBlocks: Block[] = [
 	CitationBlock,
 	MapBlock,
 	CarouselBlock,
+	ButtonBlock,
 ];
