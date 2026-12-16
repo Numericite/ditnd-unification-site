@@ -149,6 +149,12 @@
   }
 }
 
-.LexicalEditorTheme__tableFrozenColumn tr > :first-child::after {
-  pointer-events: none;
+.LexicalEditorTheme__tableFrozenColumn tr > :first-child {
+  // Payload met la colonne figée au même z-index (2) que la barre d'outils fixe,
+  // qui passe alors dessous au défilement.
+  z-index: 1;
+
+  &::after {
+    pointer-events: none;
+  }
 }
