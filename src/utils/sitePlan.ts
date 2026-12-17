@@ -29,7 +29,7 @@ const FIXED_PAGES: PlanLink[] = [
 	...LOCKED_MENU_ITEMS.flatMap(({ title, href }) =>
 		href ? [{ title, href }] : [],
 	),
-	{ title: "Me former", href: "/se-former" },
+	{ title: "Me former", href: "/presentation-formations-tnd" },
 	{ title: "Catalogue des formations", href: "/formations" },
 	{ title: "Glossaire", href: "/glossaire" },
 ];

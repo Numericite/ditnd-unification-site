@@ -62,7 +62,10 @@ export default function Courses({
 							href: "/",
 						}}
 						segments={[
-							{ label: "Me former", linkProps: { href: "/se-former" } },
+							{
+								label: "Me former",
+								linkProps: { href: "/presentation-formations-tnd" },
+							},
 						]}
 					/>
 					<h1 className={classes.title}>{title}</h1>

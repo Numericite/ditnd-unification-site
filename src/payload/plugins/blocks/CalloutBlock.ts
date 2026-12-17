@@ -3,6 +3,7 @@ import type { Block } from "payload";
 import { dsfrAccentColors } from "~/utils/dsfr-colors";
 import { defaultWysiwygFeatures } from "../../fields/defaultWysiwygFeatures";
 import { validateDsfrIconId } from "../../fields/validateDsfrIconId";
+import { leafBlocks } from "./leafBlocks";
 
 export const CalloutBlock: Block = {
 	slug: "callout",
@@ -41,7 +42,7 @@ export const CalloutBlock: Block = {
 			required: true,
 			editor: lexicalEditor({
 				features: ({ defaultFeatures }) => [
-					...defaultWysiwygFeatures({ defaultFeatures }),
+					...defaultWysiwygFeatures({ defaultFeatures, blocks: leafBlocks }),
 				],
 			}),
 		},

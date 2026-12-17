@@ -1307,24 +1307,6 @@
           "primaryKey": false,
           "notNull": true
         },
-        "meta_title": {
-          "name": "meta_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "meta_description": {
-          "name": "meta_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "meta_image_id": {
-          "name": "meta_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp(3) with time zone",
@@ -1352,21 +1334,6 @@
             }
           ],
           "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "page_sections_meta_meta_image_idx": {
-          "name": "page_sections_meta_meta_image_idx",
-          "columns": [
-            {
-              "expression": "meta_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -1402,21 +1369,7 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "page_sections_meta_image_id_medias_id_fk": {
-          "name": "page_sections_meta_image_id_medias_id_fk",
-          "tableFrom": "page_sections",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "meta_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
@@ -7001,6 +6954,208 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.form_submissions": {
+      "name": "form_submissions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "form": {
+          "name": "form",
+          "type": "enum_form_submissions_form",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "delivery_status": {
+          "name": "delivery_status",
+          "type": "enum_form_submissions_delivery_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pending'"
+        },
+        "gravity_forms_entry_id": {
+          "name": "gravity_forms_entry_id",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_name": {
+          "name": "first_name",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_name": {
+          "name": "last_name",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "phone": {
+          "name": "phone",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "profile": {
+          "name": "profile",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cra_name": {
+          "name": "cra_name",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cra_role": {
+          "name": "cra_role",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "wish": {
+          "name": "wish",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "civility": {
+          "name": "civility",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "objet": {
+          "name": "objet",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "classification": {
+          "name": "classification",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "departement": {
+          "name": "departement",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sexe": {
+          "name": "sexe",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "age_range": {
+          "name": "age_range",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "message": {
+          "name": "message",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "newsletter": {
+          "name": "newsletter",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "consent": {
+          "name": "consent",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "form_submissions_form_idx": {
+          "name": "form_submissions_form_idx",
+          "columns": [
+            {
+              "expression": "form",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "form_submissions_updated_at_idx": {
+          "name": "form_submissions_updated_at_idx",
+          "columns": [
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "form_submissions_created_at_idx": {
+          "name": "form_submissions_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.users_sessions": {
       "name": "users_sessions",
       "schema": "",
@@ -9068,6 +9223,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "form_submissions_id": {
+          "name": "form_submissions_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "users_id": {
           "name": "users_id",
           "type": "integer",
@@ -9394,6 +9555,21 @@
           "method": "btree",
           "with": {}
         },
+        "payload_locked_documents_rels_form_submissions_id_idx": {
+          "name": "payload_locked_documents_rels_form_submissions_id_idx",
+          "columns": [
+            {
+              "expression": "form_submissions_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "payload_locked_documents_rels_users_id_idx": {
           "name": "payload_locked_documents_rels_users_id_idx",
           "columns": [
@@ -9683,6 +9859,19 @@
           "tableTo": "themes",
           "columnsFrom": [
             "themes_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "payload_locked_documents_rels_form_submissions_fk": {
+          "name": "payload_locked_documents_rels_form_submissions_fk",
+          "tableFrom": "payload_locked_documents_rels",
+          "tableTo": "form_submissions",
+          "columnsFrom": [
+            "form_submissions_id"
           ],
           "columnsTo": [
             "id"
@@ -11982,24 +12171,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "meta_title": {
-          "name": "meta_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "meta_description": {
-          "name": "meta_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "meta_image_id": {
-          "name": "meta_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp(3) with time zone",
@@ -12013,38 +12184,8 @@
           "notNull": false
         }
       },
-      "indexes": {
-        "home_meta_meta_image_idx": {
-          "name": "home_meta_meta_image_idx",
-          "columns": [
-            {
-              "expression": "meta_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "home_meta_image_id_medias_id_fk": {
-          "name": "home_meta_image_id_medias_id_fk",
-          "tableFrom": "home",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "meta_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
+      "indexes": {},
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
@@ -12205,60 +12346,6 @@
           "primaryKey": false,
           "notNull": true
         },
-        "accessibility_meta_title": {
-          "name": "accessibility_meta_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "accessibility_meta_description": {
-          "name": "accessibility_meta_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "accessibility_meta_image_id": {
-          "name": "accessibility_meta_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "legal_notice_meta_title": {
-          "name": "legal_notice_meta_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "legal_notice_meta_description": {
-          "name": "legal_notice_meta_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "legal_notice_meta_image_id": {
-          "name": "legal_notice_meta_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "personal_data_meta_title": {
-          "name": "personal_data_meta_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "personal_data_meta_description": {
-          "name": "personal_data_meta_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "personal_data_meta_image_id": {
-          "name": "personal_data_meta_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp(3) with time zone",
@@ -12272,94 +12359,8 @@
           "notNull": false
         }
       },
-      "indexes": {
-        "footer_accessibility_meta_accessibility_meta_image_idx": {
-          "name": "footer_accessibility_meta_accessibility_meta_image_idx",
-          "columns": [
-            {
-              "expression": "accessibility_meta_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "footer_legal_notice_meta_legal_notice_meta_image_idx": {
-          "name": "footer_legal_notice_meta_legal_notice_meta_image_idx",
-          "columns": [
-            {
-              "expression": "legal_notice_meta_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "footer_personal_data_meta_personal_data_meta_image_idx": {
-          "name": "footer_personal_data_meta_personal_data_meta_image_idx",
-          "columns": [
-            {
-              "expression": "personal_data_meta_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "footer_accessibility_meta_image_id_medias_id_fk": {
-          "name": "footer_accessibility_meta_image_id_medias_id_fk",
-          "tableFrom": "footer",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "accessibility_meta_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "footer_legal_notice_meta_image_id_medias_id_fk": {
-          "name": "footer_legal_notice_meta_image_id_medias_id_fk",
-          "tableFrom": "footer",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "legal_notice_meta_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "footer_personal_data_meta_image_id_medias_id_fk": {
-          "name": "footer_personal_data_meta_image_id_medias_id_fk",
-          "tableFrom": "footer",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "personal_data_meta_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
+      "indexes": {},
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
@@ -12915,6 +12916,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "catalogue_meta_description": {
+          "name": "catalogue_meta_description",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
         "catalogue_intro": {
           "name": "catalogue_intro",
           "type": "varchar",
@@ -12947,42 +12954,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "se_former_meta_title": {
-          "name": "se_former_meta_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "se_former_meta_description": {
-          "name": "se_former_meta_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "se_former_meta_image_id": {
-          "name": "se_former_meta_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "catalogue_meta_title": {
-          "name": "catalogue_meta_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "catalogue_meta_description": {
-          "name": "catalogue_meta_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "catalogue_meta_image_id": {
-          "name": "catalogue_meta_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp(3) with time zone",
@@ -13011,36 +12982,6 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
-        },
-        "courses_page_se_former_meta_se_former_meta_image_idx": {
-          "name": "courses_page_se_former_meta_se_former_meta_image_idx",
-          "columns": [
-            {
-              "expression": "se_former_meta_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "courses_page_catalogue_meta_catalogue_meta_image_idx": {
-          "name": "courses_page_catalogue_meta_catalogue_meta_image_idx",
-          "columns": [
-            {
-              "expression": "catalogue_meta_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
         }
       },
       "foreignKeys": {
@@ -13050,32 +12991,6 @@
           "tableTo": "medias",
           "columnsFrom": [
             "header_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "courses_page_se_former_meta_image_id_medias_id_fk": {
-          "name": "courses_page_se_former_meta_image_id_medias_id_fk",
-          "tableFrom": "courses_page",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "se_former_meta_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "courses_page_catalogue_meta_image_id_medias_id_fk": {
-          "name": "courses_page_catalogue_meta_image_id_medias_id_fk",
-          "tableFrom": "courses_page",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "catalogue_meta_image_id"
           ],
           "columnsTo": [
             "id"
@@ -13280,361 +13195,6 @@
             "id"
           ],
           "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.seo_pages": {
-      "name": "seo_pages",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "defaults_title": {
-          "name": "defaults_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "defaults_description": {
-          "name": "defaults_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "defaults_image_id": {
-          "name": "defaults_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "practical_guides_title": {
-          "name": "practical_guides_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "practical_guides_description": {
-          "name": "practical_guides_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "practical_guides_image_id": {
-          "name": "practical_guides_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "glossary_title": {
-          "name": "glossary_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "glossary_description": {
-          "name": "glossary_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "glossary_image_id": {
-          "name": "glossary_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "search_title": {
-          "name": "search_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "search_description": {
-          "name": "search_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "search_image_id": {
-          "name": "search_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "site_map_title": {
-          "name": "site_map_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "site_map_description": {
-          "name": "site_map_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "site_map_image_id": {
-          "name": "site_map_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "persona_journey_title": {
-          "name": "persona_journey_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "persona_journey_description": {
-          "name": "persona_journey_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "persona_journey_image_id": {
-          "name": "persona_journey_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "condition_journey_title": {
-          "name": "condition_journey_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "condition_journey_description": {
-          "name": "condition_journey_description",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "condition_journey_image_id": {
-          "name": "condition_journey_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "seo_pages_defaults_defaults_image_idx": {
-          "name": "seo_pages_defaults_defaults_image_idx",
-          "columns": [
-            {
-              "expression": "defaults_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "seo_pages_practical_guides_practical_guides_image_idx": {
-          "name": "seo_pages_practical_guides_practical_guides_image_idx",
-          "columns": [
-            {
-              "expression": "practical_guides_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "seo_pages_glossary_glossary_image_idx": {
-          "name": "seo_pages_glossary_glossary_image_idx",
-          "columns": [
-            {
-              "expression": "glossary_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "seo_pages_search_search_image_idx": {
-          "name": "seo_pages_search_search_image_idx",
-          "columns": [
-            {
-              "expression": "search_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "seo_pages_site_map_site_map_image_idx": {
-          "name": "seo_pages_site_map_site_map_image_idx",
-          "columns": [
-            {
-              "expression": "site_map_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "seo_pages_persona_journey_persona_journey_image_idx": {
-          "name": "seo_pages_persona_journey_persona_journey_image_idx",
-          "columns": [
-            {
-              "expression": "persona_journey_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "seo_pages_condition_journey_condition_journey_image_idx": {
-          "name": "seo_pages_condition_journey_condition_journey_image_idx",
-          "columns": [
-            {
-              "expression": "condition_journey_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "seo_pages_defaults_image_id_medias_id_fk": {
-          "name": "seo_pages_defaults_image_id_medias_id_fk",
-          "tableFrom": "seo_pages",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "defaults_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "seo_pages_practical_guides_image_id_medias_id_fk": {
-          "name": "seo_pages_practical_guides_image_id_medias_id_fk",
-          "tableFrom": "seo_pages",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "practical_guides_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "seo_pages_glossary_image_id_medias_id_fk": {
-          "name": "seo_pages_glossary_image_id_medias_id_fk",
-          "tableFrom": "seo_pages",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "glossary_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "seo_pages_search_image_id_medias_id_fk": {
-          "name": "seo_pages_search_image_id_medias_id_fk",
-          "tableFrom": "seo_pages",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "search_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "seo_pages_site_map_image_id_medias_id_fk": {
-          "name": "seo_pages_site_map_image_id_medias_id_fk",
-          "tableFrom": "seo_pages",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "site_map_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "seo_pages_persona_journey_image_id_medias_id_fk": {
-          "name": "seo_pages_persona_journey_image_id_medias_id_fk",
-          "tableFrom": "seo_pages",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "persona_journey_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "seo_pages_condition_journey_image_id_medias_id_fk": {
-          "name": "seo_pages_condition_journey_image_id_medias_id_fk",
-          "tableFrom": "seo_pages",
-          "tableTo": "medias",
-          "columnsFrom": [
-            "condition_journey_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
           "onUpdate": "no action"
         }
       },
@@ -13926,6 +13486,23 @@
         "Ecosystem"
       ]
     },
+    "public.enum_form_submissions_form": {
+      "name": "enum_form_submissions_form",
+      "schema": "public",
+      "values": [
+        "contact-pros-cra",
+        "contact-particuliers"
+      ]
+    },
+    "public.enum_form_submissions_delivery_status": {
+      "name": "enum_form_submissions_delivery_status",
+      "schema": "public",
+      "values": [
+        "pending",
+        "sent",
+        "failed"
+      ]
+    },
     "public.enum_users_role": {
       "name": "enum_users_role",
       "schema": "public",
@@ -14112,6 +13689,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "9c841a86-3640-4888-aa95-ce3822c7f151",
+  "id": "b18c2495-8634-42cc-ab20-92cf0a5d47d4",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

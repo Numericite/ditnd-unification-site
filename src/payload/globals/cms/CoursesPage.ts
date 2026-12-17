@@ -175,8 +175,22 @@ export const CMSCoursesPage: GlobalConfig = {
 					label: "Offres de formation",
 					name: "platforms",
 					fields: [
-						standardFields.title,
-						standardFields.longDescription,
+						{
+							...standardFields.title,
+							required: false,
+							admin: {
+								description:
+									"Facultatif : sans titre, les cartes s'affichent directement.",
+							},
+						},
+						{
+							...standardFields.longDescription,
+							required: false,
+							admin: {
+								description:
+									"Facultative : sans description, les cartes suivent directement le titre.",
+							},
+						},
 						{
 							name: "cards",
 							type: "array",
@@ -282,7 +296,7 @@ export const CMSCoursesPage: GlobalConfig = {
 					seoGroup({
 						name: "seFormerMeta",
 						label: "Page « Me former »",
-						description: "/se-former",
+						description: "/presentation-formations-tnd",
 					}),
 					seoGroup({
 						name: "catalogueMeta",

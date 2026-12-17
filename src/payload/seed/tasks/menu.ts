@@ -17,7 +17,7 @@ export const defaultMenuItems: NonNullable<Menu["items"]> = [
 		title: "Me former",
 		kind: "submenu",
 		children: [
-			internal("Présentation", "/se-former"),
+			internal("Présentation", "/presentation-formations-tnd"),
 			internal("Catalogue des formations", "/formations"),
 			external("Le Campus GNCRA", "https://campus.gncra.fr/"),
 			external("PASS Autisme", "https://cra-paca.centredoc.fr/"),

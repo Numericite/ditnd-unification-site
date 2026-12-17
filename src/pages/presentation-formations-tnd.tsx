@@ -61,7 +61,7 @@ export default function SeFormer({ coursesPage, headerLinks }: Props) {
 				title="Me former"
 				description={header.description}
 				image={headerImage?.url}
-				pathname="/se-former"
+				pathname="/presentation-formations-tnd"
 			/>
 			<PageContent>
 				<div className={fr.cx("fr-container", "fr-pb-8w")}>
@@ -111,15 +111,27 @@ export default function SeFormer({ coursesPage, headerLinks }: Props) {
 					</div>
 				</div>
 				<section
-					aria-labelledby={platformsTitleId}
+					{...(platforms.title
+						? { "aria-labelledby": platformsTitleId }
+						: { "aria-label": "Offres de formation" })}
 					className={fr.cx("fr-container", "fr-pb-8w")}
 				>
-					<h2 id={platformsTitleId} className={fr.cx("fr-h3", "fr-mb-2w")}>
-						{platforms.title}
-					</h2>
-					<p className={cx(fr.cx("fr-mb-4w"), classes.preLine)}>
-						{platforms.description}
-					</p>
+					{platforms.title && (
+						<h2
+							id={platformsTitleId}
+							className={fr.cx(
+								"fr-h3",
+								platforms.description ? "fr-mb-2w" : "fr-mb-4w",
+							)}
+						>
+							{platforms.title}
+						</h2>
+					)}
+					{platforms.description && (
+						<p className={cx(fr.cx("fr-mb-4w"), classes.preLine)}>
+							{platforms.description}
+						</p>
+					)}
 					<div className={classes.platforms}>
 						{(platforms.cards ?? []).map((card, index) => (
 							<PlatformCard
@@ -194,7 +206,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async () => {
 			populate: REFERENCE_POPULATE,
 		});
 
-	if (!header?.title || !platforms?.title || !selection?.title)
+	if (!header?.title || !platforms || !selection?.title)
 		return { props: { coursesPage: null, headerLinks: [] } };
 
 	const headerLinks = resolveLinks(

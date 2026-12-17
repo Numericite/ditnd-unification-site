@@ -118,7 +118,10 @@ export default function CourseDisplay({ course, catalogueTitle }: Props) {
 						currentPageLabel={course.title}
 						homeLinkProps={{ href: "/" }}
 						segments={[
-							{ label: "Me former", linkProps: { href: "/se-former" } },
+							{
+								label: "Me former",
+								linkProps: { href: "/presentation-formations-tnd" },
+							},
 							{
 								label: catalogueTitle,
 								linkProps: { href: "/formations" },

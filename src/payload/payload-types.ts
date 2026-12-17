@@ -84,6 +84,7 @@ export interface Config {
 		personas: Persona;
 		conditions: Condition;
 		themes: Theme;
+		"form-submissions": FormSubmission;
 		users: User;
 		redirects: Redirect;
 		"search-results": SearchResult;
@@ -144,6 +145,9 @@ export interface Config {
 		personas: PersonasSelect<false> | PersonasSelect<true>;
 		conditions: ConditionsSelect<false> | ConditionsSelect<true>;
 		themes: ThemesSelect<false> | ThemesSelect<true>;
+		"form-submissions":
+			| FormSubmissionsSelect<false>
+			| FormSubmissionsSelect<true>;
 		users: UsersSelect<false> | UsersSelect<true>;
 		redirects: RedirectsSelect<false> | RedirectsSelect<true>;
 		"search-results": SearchResultsSelect<false> | SearchResultsSelect<true>;
@@ -1050,6 +1054,40 @@ export interface Map {
 	createdAt: string;
 }
 /**
+ * Trace des demandes envoyées depuis les formulaires du site. Utilisez « Exporter » dans le menu « ⋯ » pour les télécharger.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-submissions".
+ */
+export interface FormSubmission {
+	id: number;
+	createdAt: string;
+	form: "contact-pros-cra" | "contact-particuliers";
+	/**
+	 * « Échec » : la demande n'a pas pu être transmise (e-mail ou Gravity Forms) et l'utilisateur a vu une erreur.
+	 */
+	deliveryStatus: "pending" | "sent" | "failed";
+	gravityFormsEntryId?: number | null;
+	firstName?: string | null;
+	lastName?: string | null;
+	email?: string | null;
+	phone?: string | null;
+	profile?: string | null;
+	craName?: string | null;
+	craRole?: string | null;
+	wish?: string | null;
+	civility?: string | null;
+	objet?: string | null;
+	classification?: string | null;
+	departement?: string | null;
+	sexe?: string | null;
+	ageRange?: string | null;
+	message?: string | null;
+	newsletter?: boolean | null;
+	consent?: boolean | null;
+	updatedAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -1396,6 +1434,10 @@ export interface PayloadLockedDocument {
 		| ({
 				relationTo: "themes";
 				value: number | Theme;
+		  } | null)
+		| ({
+				relationTo: "form-submissions";
+				value: number | FormSubmission;
 		  } | null)
 		| ({
 				relationTo: "users";
@@ -1891,6 +1933,34 @@ export interface ThemesSelect<T extends boolean = true> {
 	relatedCourses?: T;
 	updatedAt?: T;
 	createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-submissions_select".
+ */
+export interface FormSubmissionsSelect<T extends boolean = true> {
+	createdAt?: T;
+	form?: T;
+	deliveryStatus?: T;
+	gravityFormsEntryId?: T;
+	firstName?: T;
+	lastName?: T;
+	email?: T;
+	phone?: T;
+	profile?: T;
+	craName?: T;
+	craRole?: T;
+	wish?: T;
+	civility?: T;
+	objet?: T;
+	classification?: T;
+	departement?: T;
+	sexe?: T;
+	ageRange?: T;
+	message?: T;
+	newsletter?: T;
+	consent?: T;
+	updatedAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2630,8 +2700,14 @@ export interface CoursesPage {
 		};
 	};
 	platforms: {
-		title: string;
-		description: string;
+		/**
+		 * Facultatif : sans titre, les cartes s'affichent directement.
+		 */
+		title?: string | null;
+		/**
+		 * Facultative : sans description, les cartes suivent directement le titre.
+		 */
+		description?: string | null;
 		/**
 		 * La première carte est mise en avant : image et texte à parts égales, avec un bouton. Les suivantes s'affichent en dessous, avec l'image en entier à gauche du texte et un lien.
 		 */
@@ -2719,7 +2795,7 @@ export interface CoursesPage {
 		};
 	};
 	/**
-	 * /se-former
+	 * /presentation-formations-tnd
 	 */
 	seFormerMeta?: {
 		title?: string | null;
@@ -2744,7 +2820,7 @@ export interface CoursesPage {
 	createdAt?: string | null;
 }
 /**
- * Référencement des pages qui n'ont pas de contenu modifiable dans le back-office. Les champs laissés vides reprennent les valeurs par défaut.
+ * Référencement des pages qui n'ont pas de contenu modifiable dans le back-office. Les champs laissés vides reprennent le texte prévu pour la page ; l'image laissée vide reprend celle de la page, sinon celle de l'onglet « Par défaut ».
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "seo-pages".
@@ -3400,6 +3476,7 @@ export interface TaskCreateCollectionExport {
 			| "personas"
 			| "conditions"
 			| "themes"
+			| "form-submissions"
 			| "users"
 			| "redirects"
 			| "search-results"

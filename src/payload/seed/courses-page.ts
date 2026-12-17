@@ -26,7 +26,7 @@ const run = async () => {
 		depth: 0,
 	});
 
-	if (existing.platforms?.title && !force) {
+	if (existing.header?.title && !force) {
 		console.log(
 			"Page Me former : contenu déjà présent, rien à faire (--force pour l'écraser).",
 		);
