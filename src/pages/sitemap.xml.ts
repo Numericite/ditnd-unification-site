@@ -12,7 +12,7 @@ import { pagePath, sectionPath } from "~/utils/pages";
 const STATIC_PATHS = [
 	"/",
 	"/fiches-pratiques",
-	"/se-former",
+	"/presentation-formations-tnd",
 	"/formations",
 	"/glossaire",
 	"/accessibilite",
