@@ -16,7 +16,7 @@ export const CMSSeoPages: GlobalConfig = {
 		group: { fr: "Pages" },
 		hidden: hideForNonAdmin,
 		description:
-			"Référencement des pages qui n'ont pas de contenu modifiable dans le back-office. Les champs laissés vides reprennent les valeurs par défaut.",
+			"Référencement des pages qui n'ont pas de contenu modifiable dans le back-office. Les champs laissés vides reprennent le texte prévu pour la page ; l'image laissée vide reprend celle de la page, sinon celle de l'onglet « Par défaut ».",
 	},
 	access: {
 		read: isAdmin,
@@ -29,7 +29,7 @@ export const CMSSeoPages: GlobalConfig = {
 				pageTab(
 					"defaults",
 					"Par défaut",
-					"Utilisés par toutes les pages du site dont le titre, la description ou l'image SEO ne sont pas renseignés.",
+					"Image : utilisée par toute page sans image SEO. Description : utilisée par les pages sans description (pages et rubriques du back-office, formations). Titre : utilisé seulement par les pages techniques (page introuvable, confirmation d'inscription à la newsletter).",
 				),
 				pageTab("practicalGuides", "Fiches pratiques", "/fiches-pratiques"),
 				pageTab("glossary", "Glossaire", "/glossaire"),
