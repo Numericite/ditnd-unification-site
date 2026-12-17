@@ -29,7 +29,7 @@ export const RESERVED_SLUGS = new Set([
 	"parcours",
 	"plan-du-site",
 	"recherche",
-	"se-former",
+	"presentation-formations-tnd",
 	// Pages d'erreur Next
 	"404",
 	"500",

@@ -6,6 +6,7 @@ export const PAGE_REDIRECTS = [
 	{ source: "/a-propos/cras", destination: "/a-propos/cra" },
 	{ source: "/a-propos/glossaire", destination: "/glossaire" },
 	{ source: "/gestion-des-cookies", destination: "/donnees-personnelles" },
+	{ source: "/se-former", destination: "/presentation-formations-tnd" },
 ];
 
 const LIVRET_AUTISME_COMPLEXE =
