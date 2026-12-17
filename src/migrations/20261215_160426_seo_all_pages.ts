@@ -1,7 +1,5 @@
 import { type MigrateUpArgs, type MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 
-// `catalogue.metaDescription` devient `catalogueMeta.description` : même colonne
-// `catalogue_meta_description`, la valeur saisie est donc conservée.
 export async function up({ db }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
    CREATE TABLE IF NOT EXISTS "seo_pages" (
