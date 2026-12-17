@@ -1,5 +1,5 @@
 import { fr } from "@codegouvfr/react-dsfr";
-import Head from "next/head";
+import SeoMeta, { type SeoMetaGroup } from "~/components/ui/SeoMeta";
 import { useState } from "react";
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import SingleSkipLink from "~/components/ui/SingleSkipLink";
@@ -27,7 +27,7 @@ type CoursesPaginatedResult = PaginatedResult<AugmentedCourse>;
 
 type Props = {
 	title: string;
-	metaDescription: string | null;
+	meta: SeoMetaGroup | null;
 	intro: string | null;
 	moreLink: NavLink | null;
 	initialFilters: CoursesFiltersQuery;
@@ -38,7 +38,7 @@ type Props = {
 
 export default function Courses({
 	title,
-	metaDescription,
+	meta,
 	intro,
 	moreLink,
 	initialFilters,
@@ -52,12 +52,7 @@ export default function Courses({
 
 	return (
 		<>
-			<Head>
-				<title>{`${title} - Maison de l'autisme`}</title>
-				{metaDescription && (
-					<meta name="description" content={metaDescription} />
-				)}
-			</Head>
+			<SeoMeta meta={meta} title={title} pathname="/formations" />
 			<div className={classes.header}>
 				<div className={fr.cx("fr-container")}>
 					<Breadcrumb
@@ -184,7 +179,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 	const caller = createCaller(await createTRPCContext());
 	const payload = await getPayload({ config: payloadConfig });
 
-	const [initialData, { catalogue }] = await Promise.all([
+	const [initialData, { catalogue, catalogueMeta }] = await Promise.all([
 		caller.course.getByFilters({
 			...initialFilters,
 			text: initialQuery,
@@ -193,7 +188,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 		}),
 		payload.findGlobal({
 			slug: "courses-page",
-			select: { catalogue: true },
+			select: { catalogue: true, catalogueMeta: true },
 			depth: 2,
 			populate: REFERENCE_POPULATE,
 		}),
@@ -202,7 +197,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 	return {
 		props: {
 			title: catalogue?.title?.trim() || DEFAULT_CATALOGUE_TITLE,
-			metaDescription: catalogue?.metaDescription?.trim() || null,
+			meta: catalogueMeta ?? null,
 			intro: catalogue?.intro?.trim() || null,
 			moreLink: catalogue?.moreLink?.label
 				? (resolveLinks([

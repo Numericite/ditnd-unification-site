@@ -10,6 +10,8 @@ import { createCaller } from "~/server/api/root";
 import type { AugmentedJourney } from "~/server/api/routers/journeys";
 import { createTRPCContext } from "~/server/api/trpc";
 import ErrorPage from "~/components/ui/ErrorPage/ErrorPage";
+import SeoMeta, { fillSeoTemplate } from "~/components/ui/SeoMeta";
+import { seoPagesStore } from "~/state/store";
 
 function isProfessionalPersona(_slug: string) {
 	// TODO: Réactiver le sous-niveau spécifique aux professionnels
@@ -78,13 +80,16 @@ export default function JourneyPage(props: Props) {
 
 	return (
 		<>
-			<Head>
-				<title>{`${pageTitle} - Maison de l'autisme`}</title>
-				<meta
-					name="description"
-					content={`Page de parcours en tant que ${journey.persona.name.toLowerCase()}, où vous trouverez des ressources sur le ${conditionLabel}`}
-				/>
-			</Head>
+			<SeoMeta
+				meta={fillSeoTemplate(seoPagesStore.get()?.conditionJourney, {
+					profil: journey.persona.name,
+					trouble: conditionLabel,
+				})}
+				title={pageTitle}
+				description={`Page de parcours en tant que ${journey.persona.name.toLowerCase()}, où vous trouverez des ressources sur le ${conditionLabel}`}
+				image={journey.image?.url}
+				pathname={`/parcours/${persona}/${condition}`}
+			/>
 			<div className={fr.cx("fr-container")}>
 				<Breadcrumb
 					currentPageLabel={conditionLabel}

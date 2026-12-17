@@ -1,5 +1,6 @@
 import type { GlobalConfig } from "payload";
 import { hideForNonAdmin, isAdmin } from "~/payload/hooks";
+import { seoGroup, seoTab } from "~/payload/fields/seo";
 import { standardFields } from "~/payload/fields/standards";
 import { homeSectionsField } from "./homeSections";
 
@@ -40,6 +41,13 @@ export const CMSHome: GlobalConfig = {
 					label: "Sections",
 					fields: [homeSectionsField],
 				},
+				seoTab([
+					seoGroup({
+						name: "meta",
+						label: "Page d'accueil",
+						description: "/",
+					}),
+				]),
 			],
 		},
 	],

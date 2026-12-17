@@ -1,5 +1,6 @@
 import { fr } from "@codegouvfr/react-dsfr";
-import Head from "next/head";
+import SeoMeta from "~/components/ui/SeoMeta";
+import { seoPagesStore } from "~/state/store";
 import {
 	GuidesFiltersDisplay,
 	type FiltersQuery,
@@ -38,16 +39,12 @@ export default function PracticalGuides({
 
 	return (
 		<>
-			<Head>
-				<title>
-					Fiches pratiques sur l'autisme et ses troubles associés - Maison de
-					l'autisme
-				</title>
-				<meta
-					name="description"
-					content="Retrouvez toutes les fiches pratiques sur l'autisme et ses troubles associés : diagnostic, accompagnement, scolarité, emploi, vie quotidienne."
-				/>
-			</Head>
+			<SeoMeta
+				meta={seoPagesStore.get()?.practicalGuides}
+				title="Fiches pratiques sur l'autisme et ses troubles associés"
+				description="Retrouvez toutes les fiches pratiques sur l'autisme et ses troubles associés : diagnostic, accompagnement, scolarité, emploi, vie quotidienne."
+				pathname="/fiches-pratiques"
+			/>
 			<div className={fr.cx("fr-container", "fr-pb-8w")}>
 				<Breadcrumb
 					currentPageLabel="Fiches Pratiques"

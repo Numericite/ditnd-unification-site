@@ -1,5 +1,6 @@
 import { fr } from "@codegouvfr/react-dsfr";
-import Head from "next/head";
+import SeoMeta from "~/components/ui/SeoMeta";
+import { seoPagesStore } from "~/state/store";
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import SearchBar from "@codegouvfr/react-dsfr/SearchBar";
 import Tabs from "@codegouvfr/react-dsfr/Tabs";
@@ -65,19 +66,17 @@ export default function Recherche({ initialQuery, initialData }: Props) {
 		);
 	};
 
+	const searchMeta = seoPagesStore.get()?.search;
+	const searchTitle = searchMeta?.title?.trim() || "Recherche";
+
 	return (
 		<>
-			<Head>
-				<title>
-					{query
-						? `Recherche : ${query} - Maison de l'autisme`
-						: "Recherche - Maison de l'autisme"}
-				</title>
-				<meta
-					name="description"
-					content="Recherchez parmi les fiches pratiques, formations et pages d'information sur l'autisme et ses troubles associés."
-				/>
-			</Head>
+			<SeoMeta
+				meta={{ ...searchMeta, title: null }}
+				title={query ? `${searchTitle} : ${query}` : searchTitle}
+				description="Recherchez parmi les fiches pratiques, formations et pages d'information sur l'autisme et ses troubles associés."
+				pathname="/recherche"
+			/>
 			<div className={fr.cx("fr-container", "fr-pb-8w")}>
 				<Breadcrumb
 					currentPageLabel="Recherche"

@@ -10,7 +10,14 @@ import ErrorPage from "~/components/ui/ErrorPage/ErrorPage";
 import PageContent from "~/components/ui/PageContent";
 import { legacyRedirect } from "~/server/redirects";
 import { ContactBanner } from "~/components/ui/PersonaPage/ContactBanner";
-import { homeCMSStore, personStore, proStore, tdhStore } from "~/state/store";
+import SeoMeta, { fillSeoTemplate } from "~/components/ui/SeoMeta";
+import {
+	homeCMSStore,
+	personStore,
+	proStore,
+	seoPagesStore,
+	tdhStore,
+} from "~/state/store";
 import { findHomeSection } from "~/utils/homeSections";
 import { personsAndProTiles } from "~/utils/pictograms";
 
@@ -95,13 +102,14 @@ export default function JourneyPage({ isNotFound }: Props) {
 
 	return (
 		<>
-			<Head>
-				<title>{persona?.name ?? "Mon parcours"} - Maison de l'autisme</title>
-				<meta
-					name="description"
-					content={`Formulaire pour déterminer quelles ressources vous correspondent le mieux`}
-				/>
-			</Head>
+			<SeoMeta
+				meta={fillSeoTemplate(seoPagesStore.get()?.personaJourney, {
+					profil: persona?.name ?? "Mon parcours",
+				})}
+				title={persona?.name ?? "Mon parcours"}
+				description="Formulaire pour déterminer quelles ressources vous correspondent le mieux"
+				pathname={`/parcours/${persona_slug}`}
+			/>
 
 			<PageContent>
 				<div className={cx(classes.coloredContainer)}>

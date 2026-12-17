@@ -2,7 +2,8 @@ import { fr } from "@codegouvfr/react-dsfr";
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import SearchBar from "@codegouvfr/react-dsfr/SearchBar";
 import type { GetServerSideProps } from "next";
-import Head from "next/head";
+import SeoMeta from "~/components/ui/SeoMeta";
+import { seoPagesStore } from "~/state/store";
 import { useRouter } from "next/router";
 import { useMemo, useState } from "react";
 import { getPayload } from "payload";
@@ -101,19 +102,12 @@ export default function GlossairePage({ terms }: Props) {
 
 	return (
 		<>
-			<Head>
-				<title>Glossaire - Maison de l'autisme</title>
-				<meta
-					name="description"
-					content="Glossaire des acronymes et termes utilisés dans le champ de l'autisme et de ses troubles associés."
-				/>
-				<meta property="og:title" content="Glossaire - Maison de l'autisme" />
-				<meta
-					property="og:description"
-					content="Glossaire des acronymes et termes utilisés dans le champ de l'autisme et de ses troubles associés."
-				/>
-				<meta property="og:type" content="article" />
-			</Head>
+			<SeoMeta
+				meta={seoPagesStore.get()?.glossary}
+				title="Glossaire"
+				description="Glossaire des acronymes et termes utilisés dans le champ de l'autisme et de ses troubles associés."
+				pathname="/glossaire"
+			/>
 			<div className={fr.cx("fr-container", "fr-pb-8w")}>
 				<Breadcrumb
 					currentPageLabel="Glossaire"

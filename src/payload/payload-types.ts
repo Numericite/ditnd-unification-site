@@ -175,6 +175,7 @@ export interface Config {
 		home: Home;
 		footer: Footer;
 		"courses-page": CoursesPage;
+		"seo-pages": SeoPage;
 		"simplified-content-generator": SimplifiedContentGenerator;
 	};
 	globalsSelect: {
@@ -182,6 +183,7 @@ export interface Config {
 		home: HomeSelect<false> | HomeSelect<true>;
 		footer: FooterSelect<false> | FooterSelect<true>;
 		"courses-page": CoursesPageSelect<false> | CoursesPageSelect<true>;
+		"seo-pages": SeoPagesSelect<false> | SeoPagesSelect<true>;
 		"simplified-content-generator":
 			| SimplifiedContentGeneratorSelect<false>
 			| SimplifiedContentGeneratorSelect<true>;
@@ -406,6 +408,14 @@ export interface PageSection {
 	 * Utilisé dans l'URL de la rubrique et de toutes ses pages. Le modifier change l'URL de chacune de ces pages : pensez à ajouter une redirection pour chacune.
 	 */
 	slug: string;
+	meta?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
 	updatedAt: string;
 	createdAt: string;
 }
@@ -1615,6 +1625,13 @@ export interface PageSectionsSelect<T extends boolean = true> {
 	title?: T;
 	description?: T;
 	slug?: T;
+	meta?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+		  };
 	updatedAt?: T;
 	createdAt?: T;
 }
@@ -2253,6 +2270,17 @@ export interface Home {
 				| HomeNewsletterSection
 		  )[]
 		| null;
+	/**
+	 * /
+	 */
+	meta?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
 	updatedAt?: string | null;
 	createdAt?: string | null;
 }
@@ -2564,6 +2592,39 @@ export interface Footer {
 			[k: string]: unknown;
 		};
 	};
+	/**
+	 * /accessibilite
+	 */
+	accessibilityMeta?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
+	/**
+	 * /mentions-legales
+	 */
+	legalNoticeMeta?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
+	/**
+	 * /donnees-personnelles
+	 */
+	personalDataMeta?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
 	updatedAt?: string | null;
 	createdAt?: string | null;
 }
@@ -2699,10 +2760,6 @@ export interface CoursesPage {
 		 */
 		title: string;
 		/**
-		 * Résumé affiché sous le titre dans les résultats des moteurs de recherche (environ 150 caractères).
-		 */
-		metaDescription: string;
-		/**
 		 * Deux ou trois lignes pour présenter le catalogue. Restez court : les formations doivent rester visibles sans faire défiler la page.
 		 */
 		intro?: string | null;
@@ -2736,6 +2793,95 @@ export interface CoursesPage {
 				externalUrl?: string | null;
 			};
 		};
+	};
+	/**
+	 * /presentation-formations-tnd
+	 */
+	seFormerMeta?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
+	/**
+	 * /formations
+	 */
+	catalogueMeta?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
+	updatedAt?: string | null;
+	createdAt?: string | null;
+}
+/**
+ * Référencement des pages qui n'ont pas de contenu modifiable dans le back-office. Les champs laissés vides reprennent le texte prévu pour la page ; l'image laissée vide reprend celle de la page, sinon celle de l'onglet « Par défaut ».
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo-pages".
+ */
+export interface SeoPage {
+	id: number;
+	defaults?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
+	practicalGuides?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
+	glossary?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
+	search?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
+	siteMap?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
+	personaJourney?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
+	};
+	conditionJourney?: {
+		title?: string | null;
+		description?: string | null;
+		/**
+		 * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+		 */
+		image?: (number | null) | Media;
 	};
 	updatedAt?: string | null;
 	createdAt?: string | null;
@@ -2852,6 +2998,13 @@ export interface HomeSelect<T extends boolean = true> {
 				personaTiles?: T | HomePersonaTilesSectionSelect<T>;
 				mostViewedGuides?: T | HomeMostViewedGuidesSectionSelect<T>;
 				newsletter?: T | HomeNewsletterSectionSelect<T>;
+		  };
+	meta?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
 		  };
 	updatedAt?: T;
 	createdAt?: T;
@@ -3077,6 +3230,27 @@ export interface FooterSelect<T extends boolean = true> {
 				title?: T;
 				content?: T;
 		  };
+	accessibilityMeta?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+		  };
+	legalNoticeMeta?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+		  };
+	personalDataMeta?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+		  };
 	updatedAt?: T;
 	createdAt?: T;
 	globalType?: T;
@@ -3163,7 +3337,6 @@ export interface CoursesPageSelect<T extends boolean = true> {
 		| T
 		| {
 				title?: T;
-				metaDescription?: T;
 				intro?: T;
 				moreLink?:
 					| T
@@ -3178,6 +3351,78 @@ export interface CoursesPageSelect<T extends boolean = true> {
 										externalUrl?: T;
 								  };
 					  };
+		  };
+	seFormerMeta?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+		  };
+	catalogueMeta?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+		  };
+	updatedAt?: T;
+	createdAt?: T;
+	globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo-pages_select".
+ */
+export interface SeoPagesSelect<T extends boolean = true> {
+	defaults?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+		  };
+	practicalGuides?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+		  };
+	glossary?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+		  };
+	search?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+		  };
+	siteMap?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+		  };
+	personaJourney?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
+		  };
+	conditionJourney?:
+		| T
+		| {
+				title?: T;
+				description?: T;
+				image?: T;
 		  };
 	updatedAt?: T;
 	createdAt?: T;

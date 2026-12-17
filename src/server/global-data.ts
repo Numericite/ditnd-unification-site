@@ -2,7 +2,7 @@ import { getPayload } from "payload";
 import payloadConfig from "~/payload/payload.config";
 import type { PersonaTile } from "~/components/HomePage/PersonaTiles";
 import type { TDH } from "~/state/store";
-import type { Home } from "~/payload/payload-types";
+import type { Home, SeoPage } from "~/payload/payload-types";
 import { REFERENCE_POPULATE } from "~/utils/links";
 import {
 	LOCKED_MENU_ITEMS,
@@ -24,6 +24,7 @@ export type GlobalData = {
 	footerTitle: string;
 	footerLinks: NavLink[];
 	homeCMS: Home;
+	seoPages: SeoPage;
 	menu: NavItem[];
 	lockedMenu: LockedMenuItem[];
 	contactPath: string;
@@ -43,6 +44,7 @@ async function fetchGlobalData(): Promise<GlobalData> {
 		themeCount,
 		footer,
 		homeCMS,
+		seoPages,
 		menu,
 		contactPath,
 	] = await Promise.all([
@@ -63,6 +65,11 @@ async function fetchGlobalData(): Promise<GlobalData> {
 			populate: REFERENCE_POPULATE,
 		}),
 		payload.findGlobal({ slug: "home" }),
+		payload.findGlobal({
+			slug: "seo-pages",
+			depth: 1,
+			populate: { medias: { url: true } },
+		}),
 		payload
 			.findGlobal({ slug: "menu", depth: 2, populate: REFERENCE_POPULATE })
 			.then((menu) => ({
@@ -116,6 +123,7 @@ async function fetchGlobalData(): Promise<GlobalData> {
 		footerTitle: footer.title,
 		footerLinks: resolveLinks(footer.bottomLinks),
 		homeCMS: homeCMS as Home,
+		seoPages,
 		menu: menu.items,
 		lockedMenu: menu.locked,
 		contactPath,
