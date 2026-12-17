@@ -10,7 +10,6 @@ const DEFAULT_DESCRIPTION =
 const DEFAULT_IMAGE = "/main-logo.png";
 const NOINDEX = process.env.NEXT_PUBLIC_NOINDEX === "true";
 
-/** Groupe de champs de l'onglet SEO d'un document. */
 export type SeoMetaGroup = {
 	title?: string | null;
 	description?: string | null;
@@ -27,7 +26,6 @@ type SeoMetaProps = {
 	pathname?: string;
 };
 
-/** Remplace les variables `{nom}` du titre et de la description saisis dans le BO. */
 export const fillSeoTemplate = (
 	meta: SeoMetaGroup | null | undefined,
 	values: Record<string, string>,

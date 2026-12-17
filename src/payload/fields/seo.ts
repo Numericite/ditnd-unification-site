@@ -7,13 +7,7 @@ import {
 } from "@payloadcms/plugin-seo/fields";
 import type { Field, GroupField, Tab } from "payload";
 
-/**
- * Champs de l'onglet SEO du plugin, pour les documents qui servent plusieurs
- * pages (un jeu de champs par page) : le plugin n'ajoute qu'un groupe `meta`
- * par document. Sans fonction de génération, les boutons « Générer » sont
- * masqués. Les composants Aperçu et Prévisualisation lisent les champs par
- * chemin complet, d'où `path`.
- */
+// Le plugin n'ajoute qu'un groupe `meta` par document ; Aperçu et Prévisualisation lisent les champs par chemin complet.
 export const seoFields = (path: string): Field[] => [
 	OverviewField({
 		titlePath: `${path}.title`,
