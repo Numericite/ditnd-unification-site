@@ -1,9 +1,5 @@
 import { type MigrateUpArgs, type MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 
-// La présentation des formations passe de /se-former à
-// /presentation-formations-tnd (redirection dans src/utils/page-redirects.js) :
-// les liens saisis pointent directement vers la nouvelle adresse, ancres
-// comprises (/se-former#selection).
 const COLUMNS: Array<[table: string, column: string]> = [
   ['menu_items', 'link_internal_url'],
   ['menu_items_children', 'link_internal_url'],
@@ -15,6 +11,7 @@ const COLUMNS: Array<[table: string, column: string]> = [
   ['redirects', 'to_url'],
 ]
 
+// Garde l'ancre ou la query qui suit le chemin (/se-former#selection).
 const move = (from: string, to: string) =>
   sql.raw(
     COLUMNS.map(
