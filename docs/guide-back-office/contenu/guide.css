@@ -1,0 +1,609 @@
+/* Mise en page du guide (A4, impression Chrome). */
+@font-face {
+	font-family: Marianne;
+	src: url("FONTS/Marianne-Regular.woff2") format("woff2");
+	font-weight: 400;
+}
+@font-face {
+	font-family: Marianne;
+	src: url("FONTS/Marianne-Regular_Italic.woff2") format("woff2");
+	font-weight: 400;
+	font-style: italic;
+}
+@font-face {
+	font-family: Marianne;
+	src: url("FONTS/Marianne-Medium.woff2") format("woff2");
+	font-weight: 500;
+}
+@font-face {
+	font-family: Marianne;
+	src: url("FONTS/Marianne-Bold.woff2") format("woff2");
+	font-weight: 700;
+}
+@font-face {
+	font-family: Marianne;
+	src: url("FONTS/Marianne-Bold_Italic.woff2") format("woff2");
+	font-weight: 700;
+	font-style: italic;
+}
+
+@page {
+	size: A4;
+	margin: 16mm 15mm 19mm;
+
+	@bottom-right {
+		content: counter(page);
+		font-family: Marianne, Arial, sans-serif;
+		font-size: 11pt;
+		color: #161616;
+		vertical-align: top;
+		padding-top: 5mm;
+	}
+}
+@page couverture {
+	margin: 0;
+
+	@bottom-right {
+		content: none;
+	}
+}
+@page sommaire {
+	@bottom-right {
+		content: none;
+	}
+}
+
+:root {
+	--bleu: #000091;
+	--bleu-clair: #cfdcfb;
+	--bleu-trait: #8fa3e6;
+	--texte: #161616;
+	--gris: #4a4a4a;
+}
+
+* {
+	box-sizing: border-box;
+}
+html {
+	font-size: 10.5pt;
+}
+body {
+	margin: 0;
+	font-family: Marianne, Arial, sans-serif;
+	color: var(--texte);
+	line-height: 1.5;
+	print-color-adjust: exact;
+	-webkit-print-color-adjust: exact;
+}
+
+/* --- Couverture ------------------------------------------------------------ */
+.couverture {
+	page: couverture;
+	height: 297mm;
+	padding: 14mm;
+	overflow: hidden;
+	break-after: page;
+}
+.couverture__cadre {
+	height: 100%;
+	border: 5.5mm solid var(--bleu);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 20mm;
+}
+.couverture__titre {
+	font-size: 38pt;
+	font-weight: 700;
+	line-height: 1.25;
+	margin: 0;
+}
+.couverture__site {
+	font-size: 15pt;
+	font-weight: 500;
+	margin: 12mm 0 0;
+	color: var(--bleu);
+}
+.couverture__date {
+	font-size: 11pt;
+	margin: 3mm 0 0;
+	color: var(--gris);
+}
+
+/* --- Sommaire -------------------------------------------------------------- */
+.sommaire {
+	page: sommaire;
+	break-after: page;
+}
+.sommaire__entete {
+	font-size: 24pt;
+	font-weight: 700;
+	text-align: center;
+	letter-spacing: 0.02em;
+	margin: 0 0 6mm;
+}
+.sommaire__liste {
+	columns: 2;
+	column-gap: 10mm;
+	font-size: 9.3pt;
+	line-height: 1.3;
+}
+.sommaire__ligne {
+	display: flex;
+	align-items: baseline;
+	gap: 1.5mm;
+	color: inherit;
+	text-decoration: none;
+	padding: 0.68mm 0;
+	break-inside: avoid;
+}
+.sommaire__points {
+	flex: 1;
+	min-width: 4mm;
+	border-bottom: 0.25mm dotted #8a8a8a;
+	transform: translateY(-0.8mm);
+}
+.sommaire__page {
+	flex: none;
+	font-variant-numeric: tabular-nums;
+}
+.sommaire__ligne--1 {
+	font-weight: 700;
+	font-size: 10.5pt;
+	margin-top: 3.5mm;
+	break-after: avoid;
+}
+.sommaire__ligne--1:first-child {
+	margin-top: 0;
+}
+.sommaire__ligne--2 {
+	font-weight: 700;
+	margin-top: 1.4mm;
+	break-after: avoid;
+}
+.sommaire__ligne--3 {
+	padding-left: 5mm;
+}
+.sommaire__ligne--3 .sommaire__titre {
+	text-decoration: underline;
+	text-underline-offset: 0.6mm;
+}
+.sommaire__ligne--4 {
+	padding-left: 10mm;
+}
+.sommaire__ligne--5 {
+	padding-left: 14mm;
+	color: var(--gris);
+}
+
+/* --- Texte ----------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4,
+h5 {
+	break-after: avoid;
+	line-height: 1.3;
+	/* Sans ce retrait, l'encre d'un titre placé en haut de page déborde sur la
+	   page précédente : Chrome le dessine alors deux fois et son intitulé
+	   apparaît en double dans les signets du PDF. */
+	padding-top: 0.8mm;
+}
+h1 {
+	font-size: 15.5pt;
+	font-weight: 700;
+	margin: 0 0 5mm 5mm;
+	break-before: page;
+}
+h2 {
+	font-size: 13.5pt;
+	font-weight: 700;
+	margin: 6.2mm 0 2.5mm 5mm;
+}
+h1 + h2 {
+	margin-top: 0;
+}
+h2.nouvelle-page,
+h3.nouvelle-page,
+h4.nouvelle-page {
+	break-before: page;
+	margin-top: 0;
+}
+h3 {
+	font-size: 12pt;
+	font-weight: 400;
+	text-decoration: underline;
+	text-underline-offset: 0.8mm;
+	margin: 5.2mm 0 2.5mm 10mm;
+}
+h2 + h3 {
+	margin-top: 0.2mm;
+}
+h4 {
+	font-size: 11.2pt;
+	font-weight: 700;
+	margin: 4.7mm 0 2mm;
+}
+h5 {
+	font-size: 10.5pt;
+	font-weight: 700;
+	color: var(--bleu);
+	margin: 4.2mm 0 1.5mm;
+}
+p {
+	margin: 0 0 2.6mm;
+	break-inside: avoid;
+}
+li {
+	break-inside: avoid;
+}
+/* Une phrase d'introduction reste sur la même page que ce qu'elle annonce. */
+p:has(+ figure.capture),
+p:has(+ .cote-a-cote),
+p:has(+ .duo),
+p:has(+ table),
+p:has(+ ul),
+p:has(+ ol),
+p:has(+ pre),
+figure.capture:has(+ ul.reperes),
+figure.capture:has(+ .colonnes),
+figure.capture:has(+ table) {
+	break-after: avoid;
+}
+ul,
+ol {
+	margin: 0 0 2.6mm;
+	padding-left: 6.5mm;
+}
+li {
+	margin-bottom: 1mm;
+}
+li > ul {
+	margin-top: 1mm;
+}
+a {
+	color: var(--bleu);
+}
+a.ref {
+	color: inherit;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.url {
+	color: var(--bleu);
+	font-weight: 500;
+	overflow-wrap: break-word;
+}
+.centre {
+	text-align: center;
+}
+.nb {
+	white-space: nowrap;
+}
+/* Liste de repères : chaque ligne commence par une pastille numérotée. */
+ul.reperes {
+	list-style: none;
+	padding-left: 0;
+	/* La légende reste entière, sur la même page que sa capture. */
+	break-inside: avoid;
+}
+ul.reperes > li {
+	position: relative;
+	padding-left: 7mm;
+	margin-bottom: 1.4mm;
+	break-inside: avoid;
+}
+ul.reperes > li > .n:first-child {
+	position: absolute;
+	left: 0.6mm;
+	top: 0.35mm;
+	margin: 0;
+}
+/* Pas-à-pas : chaque étape porte son numéro dans un cercle. Le cercle est
+   vide pour ne pas être confondu avec les pastilles pleines des captures. */
+ol.etapes {
+	list-style: none;
+	padding-left: 0;
+	margin: 1mm 0 4mm;
+	counter-reset: etape;
+	break-inside: avoid;
+}
+ol.etapes > li {
+	position: relative;
+	padding-left: 8.5mm;
+	margin-bottom: 1.8mm;
+	counter-increment: etape;
+}
+ol.etapes > li::before {
+	content: counter(etape);
+	position: absolute;
+	left: 0.6mm;
+	top: -0.2mm;
+	box-sizing: border-box;
+	width: 5.4mm;
+	height: 5.4mm;
+	border: 0.4mm solid var(--bleu);
+	border-radius: 50%;
+	color: var(--bleu);
+	font-weight: 700;
+	font-size: 8.8pt;
+	line-height: 4.6mm;
+	text-align: center;
+}
+/* Deux listes côte à côte. */
+.colonnes {
+	display: flex;
+	gap: 8mm;
+	margin: 0 0 2.6mm;
+	break-inside: avoid;
+}
+.colonnes > * {
+	flex: 1;
+	margin: 0;
+}
+/* Récapitulatif final. */
+ul.reflexes {
+	list-style: none;
+	padding-left: 0;
+}
+ul.reflexes > li {
+	border-left: 1.2mm solid var(--bleu);
+	background: #f4f6fe;
+	padding: 2.2mm 3.5mm;
+	margin-bottom: 2.4mm;
+	break-inside: avoid;
+}
+code {
+	font-family: Menlo, Consolas, monospace;
+	font-size: 0.88em;
+	background: #f0f0f0;
+	padding: 0.2mm 1mm;
+	border-radius: 0.6mm;
+	white-space: nowrap;
+}
+pre.code {
+	font-family: Menlo, Consolas, monospace;
+	font-size: 8.4pt;
+	line-height: 1.45;
+	background: #f6f6f6;
+	border: 0.3mm solid #d0d0d0;
+	padding: 3mm 4mm;
+	margin: 3.5mm auto 4.5mm;
+	width: 94%;
+	white-space: pre-wrap;
+	break-inside: avoid;
+}
+.saut {
+	break-before: page;
+}
+.ensemble {
+	break-inside: avoid;
+}
+
+/* --- Captures et annotations ---------------------------------------------- */
+figure.capture {
+	margin: 3.5mm auto 4.5mm;
+	break-inside: avoid;
+}
+.capture__cadre {
+	border: 0.3mm solid #b4b4b4;
+	line-height: 0;
+	background: #fff;
+}
+.capture__image {
+	position: relative;
+}
+.capture--nue .capture__cadre {
+	border: 0;
+}
+.capture__cadre img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+figcaption {
+	font-style: italic;
+	font-size: 9.3pt;
+	line-height: 1.35;
+	text-align: center;
+	color: #3a3a3a;
+	margin-top: 1.6mm;
+	/* Sans cette règle, Chrome voit entre l'image et sa légende un endroit où
+	   couper « proprement » et oublie les coupures possibles plus haut dans la
+	   page : la capture reste alors en bas de page, séparée de la liste de
+	   repères ou du tableau qui la suit. */
+	break-before: avoid;
+}
+.annot {
+	position: absolute;
+}
+.annot.cadre {
+	border: 0.75mm solid var(--bleu);
+	border-radius: 0.7mm;
+}
+.annot.fleche {
+	height: 4mm;
+	overflow: visible;
+	transform-origin: 0 50%;
+	transform: translateY(-50%) rotate(var(--angle));
+}
+.annot.fleche path {
+	stroke: var(--bleu);
+	stroke-width: 0.85;
+	stroke-linecap: round;
+	fill: none;
+}
+.annot.fleche path.pointe {
+	fill: var(--bleu);
+	stroke-width: 0.3;
+	stroke-linejoin: round;
+}
+.annot.pastille {
+	width: 5.4mm;
+	height: 5.4mm;
+	border-radius: 50%;
+	background: var(--bleu);
+	color: #fff;
+	font-weight: 700;
+	font-size: 9pt;
+	line-height: 5.4mm;
+	text-align: center;
+	transform: translate(-50%, -50%);
+	box-shadow: 0 0 0 0.45mm #fff;
+}
+/* Pastille dans le texte, pour renvoyer à celle d'une capture. */
+.n {
+	display: inline-block;
+	width: 4.6mm;
+	height: 4.6mm;
+	border-radius: 50%;
+	background: var(--bleu);
+	color: #fff;
+	font-weight: 700;
+	font-size: 8.5pt;
+	line-height: 4.6mm;
+	text-align: center;
+	vertical-align: 0.2mm;
+	margin-right: 0.8mm;
+}
+
+/* Image et texte côte à côte. */
+.cote-a-cote {
+	display: flex;
+	gap: 6mm;
+	align-items: center;
+	margin: 3.5mm 0 4.5mm;
+	break-inside: avoid;
+}
+.cote-a-cote.haut {
+	align-items: flex-start;
+}
+.cote-a-cote > figure.capture {
+	flex: none;
+	margin: 0;
+}
+.cote-a-cote > div {
+	flex: 1;
+}
+.cote-a-cote > div > figure.capture {
+	margin: 2.5mm auto;
+}
+.cote-a-cote > div > figure.capture:first-child {
+	margin-top: 0;
+}
+/* Deux captures sur une même ligne. */
+.duo {
+	display: flex;
+	gap: 5mm;
+	align-items: flex-start;
+	justify-content: center;
+	margin: 3.5mm 0 4.5mm;
+	break-inside: avoid;
+}
+.duo > figure.capture {
+	margin: 0;
+	flex: none;
+}
+
+/* --- Encadré « ampoule » ---------------------------------------------------- */
+.astuce {
+	display: flex;
+	align-items: center;
+	gap: 2.5mm;
+	margin: 4mm 0 4.5mm;
+	break-inside: avoid;
+}
+.astuce__icone {
+	flex: none;
+	width: 8.5mm;
+	height: 8.5mm;
+}
+.astuce__texte {
+	flex: 1;
+	background: var(--bleu-clair);
+	font-weight: 700;
+	padding: 1.8mm 2.8mm;
+}
+.astuce__texte > :last-child,
+.cote-a-cote > div > :last-child {
+	margin-bottom: 0;
+}
+.astuce__texte ul {
+	font-weight: 500;
+}
+
+/* --- Tableaux -------------------------------------------------------------- */
+table {
+	border-collapse: collapse;
+	width: 94%;
+	margin: 3.5mm auto 5mm;
+	font-size: 9.6pt;
+	line-height: 1.4;
+}
+/* Un tableau qui sert de légende à une capture (pastilles) n'est jamais coupé. */
+table:has(td .n) {
+	break-inside: avoid;
+}
+th {
+	background: var(--bleu-clair);
+	font-weight: 700;
+	text-align: center;
+	padding: 2.4mm 3mm;
+	border: 0.4mm solid var(--bleu-trait);
+}
+td {
+	padding: 2mm 3mm;
+	border: 0.4mm solid var(--bleu-trait);
+	vertical-align: middle;
+}
+td:first-child {
+	width: 31%;
+	text-align: center;
+	font-weight: 500;
+}
+tr {
+	break-inside: avoid;
+}
+/* Jamais une ligne seule en bas ou en haut d'une page. */
+tbody tr:first-child,
+tbody tr:nth-last-child(2) {
+	break-after: avoid;
+}
+thead {
+	display: table-header-group;
+}
+table.json td:first-child {
+	width: 36%;
+	text-align: left;
+}
+table.roles td:first-child {
+	width: 34%;
+	text-align: left;
+}
+table.roles td:not(:first-child),
+table.roles th:not(:first-child) {
+	text-align: center;
+	width: 22%;
+}
+/* Tableau « Que faire si… ? » : la situation à gauche, la marche à suivre à droite. */
+table.aide {
+	width: 100%;
+	font-size: 9.3pt;
+}
+table.aide td {
+	padding: 1.7mm 3mm;
+}
+table.aide td:first-child {
+	width: 37%;
+	text-align: left;
+	font-weight: 700;
+}
+.oui {
+	color: var(--bleu);
+	font-weight: 700;
+}
+.non {
+	color: #929292;
+}

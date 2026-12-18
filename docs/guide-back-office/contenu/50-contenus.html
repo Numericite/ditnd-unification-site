@@ -1,0 +1,224 @@
+<h2 id="pages" class="nouvelle-page">4/ Les pages et les rubriques</h2>
+
+<p>Les pages regroupent les contenus d'information du site qui ne sont ni des fiches pratiques ni des formations : présentation de la Maison de l'autisme, du GNCRA et des CRA, formulaires de contact… Sur la plateforme, elles sont notamment accessibles depuis le menu « À propos ».</p>
+
+<capture nom="page-front-menu" largeur="74" zone="0,0,1280,410" legende="Vue du menu « À propos » sur la plateforme"/>
+
+<p>Sur le tableau de bord du back-office, elles sont regroupées dans les cartes « Pages » et « Rubriques » ainsi que dans le menu latéral.</p>
+
+<capture nom="tableau-de-bord-editeur" largeur="86" zone="0,170,1456,290" legende="Les cartes « Pages » et « Rubriques » et le menu latéral du tableau de bord">
+	<cadre sur="carte-pages+carte-page-sections" marge="0.6"/>
+	<cadre sur="lien-pages+lien-page-sections" marge="0.15,0.2,0.6,1"/>
+</capture>
+
+<h3 id="pages-pages">a) Les pages</h3>
+
+<p>La liste des pages fonctionne comme celle des fiches pratiques. Elle indique la rubrique et le statut de chaque page.</p>
+
+<capture nom="pages-liste" largeur="92" zone="0,0,1280,330" legende="Vue de la liste des pages"/>
+
+<p>Une page se crée et se met en ligne comme une fiche pratique : vous retrouvez l'éditeur de contenu, l'onglet « SEO », l'aperçu, les brouillons enregistrés automatiquement et les boutons de publication (voir <ref vers="fiches-creer"/> à <ref vers="fiches-verrou"/>).</p>
+
+<p>Les champs de la colonne de droite sont propres aux pages :</p>
+
+<capture nom="page-edition" largeur="84" zone="0,48,1280,1026" legende="Vue de l'écran d'édition d'une page">
+	<pastille sur="dates" cote="gauche" n="1"/>
+	<pastille sur="893,540,326,78" cote="gauche" n="2"/>
+	<pastille sur="893,640,326,65" cote="gauche" n="3"/>
+	<pastille sur="893,810,326,65" cote="gauche" n="4"/>
+	<pastille sur="893,920,326,65" cote="gauche" n="5"/>
+</capture>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><span class="n">1</span> Afficher les dates de publication et de mise à jour</td><td>Décochez cette case pour ne pas afficher les dates sur la page</td></tr>
+		<tr><td><span class="n">2</span> Bannière</td><td>Grande image affichée en bandeau, en haut de la page (voir <ref vers="fiches-images"/>)</td></tr>
+		<tr><td><span class="n">3</span> Rubrique</td><td>Facultative. Range la page dans une rubrique (voir <ref vers="pages-rubriques"/>) : la rubrique apparaît alors dans l'adresse de la page et dans son fil d'Ariane, le chemin de navigation affiché en haut de la page</td></tr>
+		<tr><td><span class="n">4</span> Module intégré</td><td>Facultatif. Ajoute sous le contenu de la page le formulaire de contact des particuliers ou celui des professionnels des CRA</td></tr>
+		<tr><td><span class="n">5</span> Identifiant texte *</td><td>Fin de l'adresse (URL) de la page. Malgré l'astérisque, laissez-le vide : il est généré à partir du titre</td></tr>
+	</tbody>
+</table>
+
+<capture nom="page-front" largeur="70" zone="0,168,1280,695" legende="Affichage d'une page sur la plateforme"/>
+
+<p class="ensemble">En résumé, pour créer une page :</p>
+<ol class="etapes">
+	<li>Depuis la liste des pages, cliquez sur « Créer un(e) nouveau ou nouvelle ».</li>
+	<li>Saisissez le titre, puis rédigez le contenu dans l'éditeur.</li>
+	<li>Dans la colonne de droite, choisissez si besoin une bannière et une rubrique.</li>
+	<li>Vérifiez le rendu grâce à l'aperçu, puis cliquez sur « Publier les modifications ».</li>
+	<li>Si la page doit figurer dans le menu du site, signalez-le à un administrateur.</li>
+</ol>
+
+<astuce>
+	<p>Une page publiée n'apparaît pas automatiquement dans le menu du site, même si elle est rangée dans une rubrique. Pour l'y ajouter, un administrateur doit modifier le menu principal (voir <ref vers="menu-principal"/>).</p>
+	<p>Modifier la rubrique ou l'identifiant texte d'une page en ligne change son adresse : pensez à ajouter une redirection (voir <ref vers="redirections"/>).</p>
+</astuce>
+
+<h3 id="pages-rubriques">b) Les rubriques</h3>
+
+<p>Les rubriques regroupent des pages sous une même adresse et dans le fil d'Ariane. Par exemple, la rubrique « À propos » regroupe les pages « Maison de l'autisme », « GNCRA » et « CRA » : la page « CRA » est accessible à l'adresse <span class="url">/a-propos/cra</span>.</p>
+<p>La page de la rubrique elle-même (<span class="url">/a-propos</span>) liste automatiquement les pages publiées qu'elle contient.</p>
+<p>Ces rubriques de pages sont indépendantes du menu du site, qui se règle séparément (voir <ref vers="menu-principal"/>). Elles n'ont pas non plus de lien avec les rubriques du back-office (« Contenus », « Taxonomies »…).</p>
+
+<capture nom="rubriques-liste" largeur="92" zone="0,0,1280,378" legende="Vue de la liste des rubriques"/>
+
+<p>Pour créer une rubrique, cliquez sur « Créer un(e) nouveau ou nouvelle » puis remplissez les champs suivants. Le bouton « Sauvegarder » met directement la rubrique en ligne.</p>
+
+<capture nom="rubrique-edition" largeur="86" zone="0,48,1280,432" legende="Vue des champs d'une rubrique"/>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Libellé *</td><td>Affiché en titre de la page de la rubrique, dans le fil d'Ariane et dans le plan du site</td></tr>
+		<tr><td>Description</td><td>Facultative. Utilisée comme description de la page de la rubrique pour les moteurs de recherche</td></tr>
+		<tr><td>Identifiant texte *</td><td>Utilisé dans l'adresse de la rubrique et de toutes ses pages. Il est généré à partir du libellé</td></tr>
+	</tbody>
+</table>
+
+<astuce>Modifier l'identifiant texte d'une rubrique change l'adresse de chacune de ses pages : pensez à ajouter une redirection pour chacune d'elles.</astuce>
+
+<h2 id="actualites" class="nouvelle-page">5/ Les actualités</h2>
+
+<p>Les actualités sont mises en avant dans le carrousel « À la une » de la page d'accueil de la plateforme.</p>
+
+<capture nom="accueil-front" largeur="80" zone="0,800,1280,470" legende="Vue du carrousel « À la une » sur la page d'accueil"/>
+
+<p>Dans le back-office, la carte « Actualités » donne accès à la liste des actualités.</p>
+
+<capture nom="actualites-liste" largeur="92" zone="0,0,1280,490" legende="Vue de la liste des actualités">
+	<cadre sur="74,240,22,152" marge="0.4"/>
+	<fleche vers="74,240,22,152" depuis="gauche" longueur="6" ecart="1"/>
+</capture>
+
+<p>Les actualités s'affichent sur le site dans l'ordre de cette liste. Pour modifier cet ordre, faites glisser les poignées situées au début de chaque ligne.</p>
+
+<p class="ensemble">Pour créer une actualité, cliquez sur « Créer un(e) nouveau ou nouvelle » puis remplissez les champs suivants :</p>
+
+<capture nom="actualite-edition" largeur="84" zone="0,48,1280,802" legende="Vue de l'écran d'édition d'une actualité"/>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Titre *</td><td>Titre de l'actualité</td></tr>
+		<tr><td>Description</td><td>Texte de présentation de l'actualité (270 caractères maximum)</td></tr>
+		<tr><td>Catégorie</td><td>Texte libre affiché dans un badge au-dessus du titre (par exemple « Événement » ou « Formation »)</td></tr>
+		<tr><td>Lien</td><td>« URL » : adresse de la page à ouvrir. « Texte du lien » : libellé du bouton (par défaut « En savoir plus »). Le lien s'ouvre dans un nouvel onglet</td></tr>
+		<tr><td>Image *</td><td>Image affichée à gauche de l'actualité. Elle se choisit comme l'image d'une fiche pratique (voir <ref vers="fiches-images"/>)</td></tr>
+		<tr><td>Personas</td><td>Publics concernés, affichés sous forme d'étiquettes</td></tr>
+		<tr><td>Identifiant texte *</td><td>Généré à partir du titre : laissez-le vide</td></tr>
+	</tbody>
+</table>
+
+<p>Une actualité n'est pas enregistrée automatiquement : cliquez sur « Enregistrer le brouillon » pour conserver votre travail. Elle n'apparaît sur le site qu'après avoir cliqué sur « Publier les modifications ». Pour la retirer du carrousel, utilisez « Annuler la publication » dans le menu « ⋮ ».</p>
+
+<astuce>S'il n'y a aucune actualité publiée, la section « À la une » n'est pas affichée sur la page d'accueil.</astuce>
+
+<h2 id="parcours" class="nouvelle-page">6/ Les parcours</h2>
+
+<p>Un parcours est le chemin de lecture proposé à un persona, c'est-à-dire à un profil de visiteur (personne concernée, parent ou proche, professionnel…). Il rassemble, chapitre par chapitre, les fiches pratiques et les formations utiles à ce profil.</p>
+<p>Sur la plateforme, le visiteur choisit son profil dans le menu « Je suis » ou sur la page d'accueil, puis le trouble qui l'intéresse : il accède alors au parcours correspondant.</p>
+
+<div class="duo">
+	<capture nom="parcours-front" largeur="47" zone="0,168,1280,640" legende="Vue du choix du trouble après la sélection d'un profil"/>
+	<capture nom="parcours-front-trouble" largeur="47" zone="0,168,1280,658" legende="Vue d'un parcours sur la plateforme"/>
+</div>
+
+<p>Le contenu de ces parcours se définit depuis la carte « Parcours » du back-office.</p>
+
+<capture nom="tableau-de-bord-editeur" largeur="86" zone="0,170,1456,290" legende="La carte « Parcours » et le menu latéral du tableau de bord">
+	<cadre sur="carte-journeys" marge="0.6"/>
+	<cadre sur="lien-journeys" marge="0.15,0.2,0.6,1"/>
+</capture>
+
+<capture nom="parcours-liste" largeur="92" zone="0,0,1280,368" legende="Vue des différents parcours depuis le back-office"/>
+
+<p>Vous pouvez éditer chaque parcours : choisir son nom, les titres des chapitres ainsi que le contenu de chaque chapitre. Pour créer un nouveau parcours, cliquez sur « Créer un(e) nouveau ou nouvelle ».</p>
+
+<astuce>Chaque persona doit avoir un parcours, et un seul. Sans parcours, le profil mène à une page introuvable une fois le trouble choisi. Si deux parcours sont rattachés au même persona, un seul est pris en compte.</astuce>
+
+<capture nom="parcours-edition" largeur="84" zone="0,48,1280,872" legende="Vue d'un parcours">
+	<pastille sur="nom" cote="gauche" n="1"/>
+	<pastille sur="persona+image" cote="gauche" n="2"/>
+	<pastille sur="fiches+formations" cote="gauche" n="3"/>
+	<pastille sur="troubles" cote="gauche" n="4"/>
+	<pastille sur="chapitres" cote="gauche" n="5"/>
+</capture>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><span class="n">1</span> Nom de votre parcours *</td><td>Nom du parcours dans le back-office</td></tr>
+		<tr><td><span class="n">2</span> Persona * et image du parcours</td><td>Le persona auquel correspond le parcours, et l'image affichée en haut du parcours</td></tr>
+		<tr><td><span class="n">3</span> Descriptions des onglets « Je m'informe » et « Je me forme »</td><td>Textes d'introduction affichés en haut de la liste des fiches pratiques et de la liste des formations</td></tr>
+		<tr><td><span class="n">4</span> Textes par trouble</td><td>Titre et description du parcours, personnalisés pour un trouble donné</td></tr>
+		<tr><td><span class="n">5</span> Chapitres *</td><td>Les chapitres du parcours, avec leurs fiches pratiques et leurs formations</td></tr>
+	</tbody>
+</table>
+
+<astuce>Un parcours n'a pas de brouillon : le bouton « Sauvegarder » met directement en ligne vos modifications.</astuce>
+
+<h4 id="parcours-chapitres">Les chapitres</h4>
+
+<div class="cote-a-cote haut">
+	<capture nom="parcours-chapitres" largeur="56" legende="Vue d'un chapitre"/>
+	<div>
+		<p>Chaque chapitre contient des fiches pratiques qui seront affichées selon le trouble sélectionné par le visiteur et selon le champ « Troubles du neurodéveloppement » défini lors de leur création (voir <ref vers="fiches-creer"/>).</p>
+		<p>Si une fiche pratique n'est affectée à aucun trouble, elle est dite « globale » et sera visible indépendamment du trouble sélectionné.</p>
+	</div>
+</div>
+
+<p>Vous devez ajouter manuellement les fiches pratiques aux différents chapitres afin de les attribuer à un parcours via le champ « Fiches pratiques ». Vous pouvez également attribuer des formations aux chapitres : elles s'affichent dans l'onglet « Je me forme » du parcours.</p>
+<p>Le bouton « Ajouter Chapitre » crée un nouveau chapitre. Les poignées situées à gauche des chapitres permettent de les réordonner, et le menu « ⋯ » de les dupliquer ou de les supprimer.</p>
+
+<astuce>
+	<p>Pour que les chapitres s'affichent pour le visiteur, ils doivent comporter des fiches pratiques publiées correspondant au trouble sélectionné.</p>
+	<p>Si la fiche pratique n'est pas rangée dans un chapitre, elle ne s'affichera pas dans le parcours. Elle restera accessible pour le visiteur sur la page « Fiches pratiques » de la plateforme.</p>
+</astuce>
+
+<h4 id="parcours-textes">Les textes par trouble</h4>
+
+<div class="cote-a-cote haut">
+	<capture nom="parcours-textes-troubles" largeur="52" legende="Vue d'un texte par trouble"/>
+	<div>
+		<p>Par défaut, le titre et la description affichés en tête du parcours sont générés automatiquement à partir du persona et du trouble sélectionné.</p>
+		<p>Pour les personnaliser, cliquez sur « Ajouter Texte par trouble », choisissez le trouble concerné puis saisissez le titre et la description souhaités.</p>
+		<capture nom="parcours-front-trouble" largeur="100" zone="30,300,820,180" legende="Le titre et la description personnalisés, affichés en tête du parcours"/>
+	</div>
+</div>
+
+<h2 id="generateur" class="nouvelle-page">7/ Le générateur de contenu simplifié</h2>
+
+<p>Le générateur de contenu simplifié transforme un texte en version simplifiée, plus facile à lire et à comprendre. Il est accessible à tous les utilisateurs du back-office grâce au bouton présent en haut de chaque écran.</p>
+
+<capture nom="generateur-bouton" largeur="60" legende="Le bouton d'accès au générateur, en haut de chaque écran">
+	<cadre sur="bouton" marge="0.8"/>
+</capture>
+
+<astuce>Le générateur est un outil indépendant : rien n'est publié sur le site. Il sert à préparer un document simplifié (courrier, support, fiche à imprimer…) que vous téléchargez sur votre ordinateur. La version simplifiée des fiches pratiques est, elle, générée automatiquement (voir <ref vers="fiches-simplifiee"/>).</astuce>
+
+<p class="ensemble"><b>Étape 1 : rédigez votre contenu.</b> <span class="n">1</span> Donnez un titre au document (il sert aussi de nom aux fichiers téléchargés), puis <span class="n">2</span> saisissez ou collez le texte à simplifier dans l'éditeur. <span class="n">3</span> Cliquez ensuite sur « Générer le contenu simplifié ».</p>
+
+<capture nom="generateur-1" largeur="84" zone="0,48,1280,842" legende="Étape 1 du générateur de contenu simplifié">
+	<pastille sur="titre" cote="droite" n="1"/>
+	<pastille sur="contenu" cote="droite" n="2" dx="8"/>
+	<pastille sur="generer" cote="gauche" n="3"/>
+</capture>
+
+<p class="ensemble"><b>Étape 2 : relisez et téléchargez.</b> Le contenu simplifié s'affiche au bout de quelques instants. Relisez-le et ajustez-le si besoin directement dans l'éditeur, puis téléchargez-le au format de votre choix : PDF, DOCX (Word) ou Markdown (un format de texte brut, surtout utile aux équipes techniques). Le bouton « Modifier le contenu d'origine » permet de revenir à l'étape 1.</p>
+
+<capture nom="generateur-2" largeur="84" zone="0,48,1280,852" legende="Étape 2 du générateur de contenu simplifié">
+	<cadre sur="pdf+md" marge="0.8"/>
+	<cadre sur="modifier" marge="0.8"/>
+</capture>
+
+<astuce>Le contenu simplifié est généré par une intelligence artificielle : relisez-le toujours avant de le diffuser.</astuce>

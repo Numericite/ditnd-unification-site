@@ -1,0 +1,32 @@
+[
+	{
+		"title": "Accompagner un élève autiste à l'école",
+		"description": "Deux jours pour comprendre les besoins de l'élève et adapter sa pratique en classe.",
+		"link": "https://formations.example.org/accompagner-un-eleve-autiste",
+		"format": "Présentiel",
+		"duration": "Entre 1 et 3j",
+		"certifying": "non",
+		"conditions": ["tsa"],
+		"persona": ["pro-e"],
+		"themes": ["sco", "pg"],
+		"ditndId": 1201,
+		"contentHtml": "<h2>Objectifs</h2><p>Identifier les besoins de l'élève et aménager la classe.</p>"
+	},
+	{
+		"title": "Repérer les troubles DYS chez l'enfant",
+		"description": "Une formation à distance pour reconnaître les premiers signes et savoir vers qui se tourner.",
+		"link": "https://formations.example.org/reperer-les-troubles-dys",
+		"format": "Distanciel",
+		"duration": "Inférieur à 1j",
+		"conditions": ["dys"],
+		"persona": ["pp"],
+		"themes": ["diag"],
+		"ditndId": 1202
+	},
+	{
+		"title": "TDAH : comprendre et agir au quotidien",
+		"description": "Des repères concrets pour accompagner un enfant ou un adulte avec un TDAH.",
+		"format": "Mixte",
+		"ditndId": 1203
+	}
+]
