@@ -1,0 +1,181 @@
+<h2 id="fiches" class="nouvelle-page">2/ Les fiches pratiques</h2>
+
+<p>Les fiches pratiques correspondent à l'ensemble des contenus textuels, rédigés sous le contrôle d'experts, et traitant des différents troubles du neurodéveloppement.</p>
+<p>Elles sont regroupées sur la page « Fiches pratiques » de la plateforme, accessible depuis le menu principal.</p>
+
+<capture nom="fiches-front-liste" largeur="74" zone="0,0,1280,578" legende="Vue de la page « Fiches pratiques » sur la plateforme">
+	<cadre sur="menu" marge="0"/>
+</capture>
+
+<p>Sur le tableau de bord du back-office, elles sont regroupées dans la carte « Fiches pratiques » ainsi que dans le menu latéral.</p>
+
+<capture nom="tableau-de-bord-editeur" largeur="86" zone="0,170,1456,290" legende="La carte « Fiches pratiques » et le menu latéral du tableau de bord">
+	<cadre sur="carte-practical-guides" marge="0.6"/>
+	<cadre sur="lien-practical-guides" marge="0.15,0.2,0.6,1"/>
+</capture>
+
+<h3 id="fiches-etapes">En bref : publier une fiche pratique en 6 étapes</h3>
+
+<p>Voici le chemin complet, de la préparation à la mise en ligne. Chaque étape est détaillée aux pages indiquées.</p>
+
+<ol class="etapes">
+	<li><b>Préparez vos médias.</b> Ajoutez dans la médiathèque les images et les documents PDF dont vous aurez besoin (voir <ref vers="mediatheque-ajouter"/>).</li>
+	<li><b>Créez la fiche.</b> Depuis la liste des fiches pratiques, cliquez sur « Créer un(e) nouveau ou nouvelle », puis remplissez les champs : titre, description, images, troubles, persona, thèmes (voir <ref vers="fiches-creer"/>).</li>
+	<li><b>Rédigez le contenu</b> dans l'éditeur de contenu (voir <ref vers="editeur"/>).</li>
+	<li><b>Vérifiez le rendu</b> grâce à l'aperçu (voir <ref vers="fiches-apercu"/>).</li>
+	<li><b>Publiez</b> en cliquant sur « Publier les modifications » (voir <ref vers="fiches-publier"/>).</li>
+	<li><b>Après la publication</b>, relisez la version simplifiée de la fiche et, si elle doit apparaître dans un parcours, ajoutez-la à un chapitre (voir <ref vers="fiches-apres"/>).</li>
+</ol>
+
+<h3 id="fiches-fonctionnement">a) Fonctionnement général des fiches pratiques</h3>
+
+<p>La carte « Fiches pratiques » du tableau de bord donne accès à la liste de toutes les fiches pratiques, qu'elles soient publiées ou non.</p>
+
+<capture nom="fiches-liste" largeur="92" zone="0,0,1280,350" legende="Vue de la liste des fiches pratiques">
+	<pastille sur="creer" cote="droite" n="1"/>
+	<pastille sur="recherche" cote="droite" n="2" ecart="-6"/>
+	<pastille sur="colonnes" cote="haut" n="3" ecart="4.5"/>
+	<pastille sur="filtres" cote="haut" n="4" ecart="4.5"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> Pour créer une nouvelle fiche pratique, il faut cliquer sur le bouton « Créer un(e) nouveau ou nouvelle ».</li>
+	<li><span class="n">2</span> Il est possible de rechercher une fiche pratique existante grâce à son titre dans la barre de recherche.</li>
+	<li><span class="n">3</span> Le bouton « Colonnes » permet de choisir les informations affichées dans la liste.</li>
+	<li><span class="n">4</span> Le bouton « Filtres » permet de faire des recherches plus précises (par statut, par thème, par persona…).</li>
+</ul>
+
+<p>Pour modifier une fiche existante, cliquez sur son titre.</p>
+
+<astuce>Nous vous conseillons d'afficher la colonne « Statut » grâce au bouton « Colonnes » : elle indique si chaque fiche est en ligne (« Publié ») ou non (« Non publié »).</astuce>
+
+<capture nom="fiches-liste-colonnes" largeur="92" zone="0,100,1280,330" legende="Choix des colonnes affichées dans la liste">
+	<cadre sur="colonnes" marge="0.8"/>
+	<cadre sur="statut" marge="0.8"/>
+	<fleche vers="statut" depuis="droite" longueur="12"/>
+</capture>
+
+<h3 id="fiches-creer">b) Créer une nouvelle fiche pratique</h3>
+
+<p>En débutant la création d'une fiche pratique, vous trouverez différents champs à remplir ainsi que l'éditeur de contenu.</p>
+
+<capture nom="fiche-nouvelle" largeur="84" zone="0,48,1280,1032" legende="Vue de l'écran de création d'une fiche pratique">
+	<pastille sur="titre" cote="gauche" n="1"/>
+	<pastille sur="description" cote="gauche" n="2"/>
+	<pastille sur="60,714,732,124" cote="gauche" n="3"/>
+	<pastille sur="853,180,426,300" cote="gauche" n="4" dx="2" dy="-14"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> <span class="n">2</span> Le titre et la description de la fiche.</li>
+	<li><span class="n">3</span> L'éditeur de contenu, pour rédiger le corps de la fiche (voir <ref vers="editeur"/>).</li>
+	<li><span class="n">4</span> La colonne de droite : les dates, les images et le classement de la fiche (troubles, persona, thèmes).</li>
+</ul>
+
+<astuce>
+	<p>Dès l'ouverture de cet écran, la fiche est enregistrée automatiquement en brouillon, puis à chaque modification : vous n'avez rien à faire pour conserver votre travail. Elle ne sera visible sur le site qu'après sa publication (voir <ref vers="fiches-publier"/>).</p>
+	<p>Si vous avez ouvert cet écran par erreur, un brouillon vide a tout de même été créé : il apparaît dans la liste sous le nom « &lt;Pas de Titre&gt; ». Vous pouvez le supprimer (voir <ref vers="fiches-depublier"/>).</p>
+</astuce>
+
+<p>Il faudra remplir tous les champs marqués d'un astérisque rouge (*) afin de pouvoir mettre en ligne la fiche pratique, à l'exception de l'identifiant texte, généré automatiquement à partir du titre. Le tableau ci-dessous détaille le rôle de chaque champ :</p>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Titre *</td><td>Titre complet de la fiche, affiché en haut de sa page</td></tr>
+		<tr><td>Titre court</td><td>Titre affiché sur la vignette de la fiche (liste des fiches pratiques, recherche, recommandations…). Laissez-le vide pour reprendre le titre</td></tr>
+		<tr><td>Description *</td><td>Texte affiché sur la vignette avant l'ouverture de la fiche (120 caractères maximum)</td></tr>
+		<tr><td>Contenu *</td><td>Corps de la fiche, rédigé avec l'éditeur de contenu</td></tr>
+		<tr><td>Date de publication</td><td>Date affichée sur la fiche à côté de « Publié le ». Par défaut, la date de création de la fiche. Cette date est seulement affichée : elle ne programme pas la mise en ligne de la fiche</td></tr>
+		<tr><td>Date de mise à jour</td><td>Facultative. Si elle est renseignée, une mention « Mis à jour le » s'affiche sur la fiche</td></tr>
+		<tr><td>Image à la une</td><td>Image affichée sur la vignette de la fiche, au format paysage</td></tr>
+		<tr><td>Bannière</td><td>Grande image affichée en bandeau, en haut de la fiche</td></tr>
+		<tr><td>Identifiant texte *</td><td>Fin de l'adresse (URL) de la fiche. Laissez-le vide : il est généré à partir du titre</td></tr>
+		<tr><td>Troubles du neurodéveloppement</td><td>Permettent le filtrage des fiches pratiques dans les parcours et dans les filtres de recherche. Si aucun trouble n'est sélectionné, la fiche est proposée dans les parcours quel que soit le trouble choisi par le visiteur</td></tr>
+		<tr><td>Persona *</td><td>Attribue la fiche à un ou plusieurs personas (profils de visiteurs) pour la relier aux profils concernés</td></tr>
+		<tr><td>Thèmes *</td><td>Attribue un ou plusieurs thèmes, donc un sujet, à la fiche pratique</td></tr>
+		<tr><td>Fiches pratiques en bas de page</td><td>Association de la fiche pratique à d'autres fiches ayant une thématique connexe pour suggérer des contenus aux lecteurs</td></tr>
+		<tr><td>Formations en bas de page</td><td>Association de la fiche pratique à des formations ayant une thématique connexe pour suggérer des contenus aux lecteurs</td></tr>
+	</tbody>
+</table>
+
+<div class="cote-a-cote haut">
+	<capture nom="fiche-champs-lateraux" largeur="36" zone="0,360,354,590" legende="Les champs de classement d'une fiche">
+		<cadre sur="12,400,96,27" marge="0.2"/>
+		<cadre sur="12,679,102,27" marge="0.2"/>
+		<cadre sur="12,796,134,27" marge="0.2"/>
+	</capture>
+	<div>
+		<p>Les troubles, les personas et les thèmes se choisissent dans des listes déroulantes. Plusieurs choix sont possibles.</p>
+		<p>Trois cases à cocher permettent d'aller plus vite :</p>
+		<ul>
+			<li>« <b>Tous TND</b> » sélectionne tous les troubles. Le site affiche alors un seul badge « Tous TND » sur la fiche ;</li>
+			<li>« <b>Tout public</b> » sélectionne tous les personas ;</li>
+			<li>« <b>Tous les thèmes</b> » sélectionne tous les thèmes.</li>
+		</ul>
+		<p>Les troubles, les personas et les thèmes proposés sont gérés par les administrateurs (voir <ref vers="taxonomies"/>).</p>
+	</div>
+</div>
+
+<astuce>Ne modifiez pas l'identifiant texte d'une fiche déjà en ligne : cela change son adresse sur le site. Si la modification est nécessaire, pensez à ajouter une redirection (voir <ref vers="redirections"/>).</astuce>
+
+<h4 id="fiches-images">Choisir l'image à la une et la bannière</h4>
+
+<p>Pour chacun de ces deux champs, trois possibilités :</p>
+<ul>
+	<li>« <b>Choisir parmi les existant(e)s</b> » ouvre la médiathèque pour sélectionner une image déjà ajoutée ;</li>
+	<li>« <b>Créer un(e) nouveau ou nouvelle</b> » permet d'ajouter une nouvelle image à la médiathèque sans quitter la fiche ;</li>
+	<li>vous pouvez aussi glisser-déposer un fichier depuis votre ordinateur, directement dans le champ.</li>
+</ul>
+<p>L'image à la une s'affiche au format paysage (16:9) sur la vignette de la fiche : privilégiez une image plus large que haute.</p>
+<p>La bannière s'affiche en bandeau sur toute la largeur de la page, sur 240 pixels de hauteur : l'image est recadrée autour de son centre. Choisissez une image d'au moins 1 240 pixels de large, dont le sujet principal se trouve au centre.</p>
+
+<p>Voici comment se traduit le remplissage de ces champs sur le site :</p>
+
+<capture nom="fiches-front-liste" largeur="62" zone="468,500,576,394" marge="0" blanc="0,0,0,6.5" legende="Affichage de la vignette d'une fiche pratique">
+	<pastille sur="468,520,364,204" cote="gauche" n="1" ecart="3.2"/>
+	<pastille sur="468,757,364,30" cote="gauche" n="2" ecart="3.2"/>
+	<pastille sur="468,810,364,22" cote="gauche" n="3" ecart="3.2"/>
+	<pastille sur="468,850,364,40" cote="gauche" n="4" ecart="3.2"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> L'image à la une. <span class="n">2</span> Les troubles et les thèmes. <span class="n">3</span> Le titre court. <span class="n">4</span> La description.</li>
+</ul>
+
+<capture nom="fiche-front-haut" largeur="72" zone="0,168,1280,904" blanc="0,0,0,6.5" legende="Affichage du haut d'une fiche pratique">
+	<pastille sur="0,317,1280,240" cote="gauche" n="1" ecart="3.2"/>
+	<pastille sur="0,590,1280,140" cote="gauche" n="2" ecart="3.2"/>
+	<pastille sur="0,755,1280,40" cote="gauche" n="3" ecart="3.2"/>
+	<pastille sur="0,845,1280,30" cote="gauche" n="4" ecart="3.2"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> La bannière. <span class="n">2</span> Le titre et la date de publication.</li>
+	<li><span class="n">3</span> Le choix entre la version standard et la version simplifiée de la fiche (voir <ref vers="fiches-simplifiee"/>).</li>
+	<li><span class="n">4</span> Le sommaire : il est construit automatiquement à partir des titres de niveau 2 (« En-tête 2 ») du contenu.</li>
+</ul>
+
+<div class="cote-a-cote">
+	<capture nom="fiche-front-bas" largeur="44" blanc="1.5,1.5,1.5,1.5" legende="Affichage du bas de page d'une fiche pratique">
+		<cadre sur="0,14,640,48" marge="0.6"/>
+		<cadre sur="0,665,575,48" marge="0.6"/>
+	</capture>
+	<div>
+		<p>En bas de page, le site affiche les fiches pratiques et les formations que vous avez associées à la fiche.</p>
+		<p>Seuls les contenus publiés s'affichent.</p>
+		<p>Dans le back-office, le champ « Autres fiches pratiques qui référencent celle-ci en bas de page » liste à l'inverse les fiches qui renvoient vers la fiche que vous consultez.</p>
+	</div>
+</div>
+
+<h4 id="fiches-seo">L'onglet « SEO »</h4>
+
+<p>Le SEO désigne le référencement, c'est-à-dire la façon dont la fiche apparaît dans les moteurs de recherche comme Google. À côté de l'onglet « Contenu », l'onglet « SEO » permet de préciser le titre, la description et l'image utilisés par les moteurs de recherche et lors d'un partage sur les réseaux sociaux.</p>
+<p>Ces champs sont facultatifs : s'ils sont vides, le site utilise le titre, la description et la bannière de la fiche. Les mentions « Manquant » et le compteur « 0/3 vérifications réussies » sont donc de simples conseils : ils n'empêchent pas de publier.</p>
+<p>Le bouton « Auto-générer » remplit le champ à votre place, à partir du titre ou de la description de la fiche.</p>
+
+<capture nom="fiche-seo" largeur="74" zone="40,186,772,476" legende="Vue de l'onglet « SEO » d'une fiche pratique">
+	<cadre sur="onglet" marge="0.8"/>
+</capture>

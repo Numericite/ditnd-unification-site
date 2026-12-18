@@ -1,0 +1,201 @@
+<h2 id="formations" class="nouvelle-page">3/ Les formations</h2>
+
+<p>Les formations sont présentées dans le « Catalogue des formations » de la plateforme, accessible depuis le menu « Me former ». Chaque formation dispose de sa propre page.</p>
+
+<capture nom="formations-front" largeur="72" zone="0,0,1280,500" legende="Vue du catalogue des formations sur la plateforme">
+	<cadre sur="menu" marge="0"/>
+</capture>
+
+<p>Sur le tableau de bord du back-office, elles sont regroupées dans la carte « Formations » ainsi que dans le menu latéral.</p>
+
+<capture nom="tableau-de-bord-editeur" largeur="86" zone="0,170,1456,290" legende="La carte « Formations » et le menu latéral du tableau de bord">
+	<cadre sur="carte-courses" marge="0.6"/>
+	<cadre sur="lien-courses" marge="0.15,0.2,0.6,1"/>
+</capture>
+
+<h3 id="formations-fonctionnement">a) Fonctionnement général des formations</h3>
+
+<p>La liste des formations fonctionne de la même manière que celle des fiches pratiques (voir <ref vers="fiches-fonctionnement"/>) : bouton de création, barre de recherche, colonnes et filtres. Elle affiche le format et le statut de chaque formation.</p>
+
+<capture nom="formations-liste" largeur="92" zone="0,0,1280,330" legende="Vue de la liste des formations">
+	<pastille sur="creer" cote="droite" n="1"/>
+	<pastille sur="importer" cote="gauche" n="2"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> Pour créer une nouvelle formation, il faut cliquer sur le bouton « Créer un(e) nouveau ou nouvelle ».</li>
+	<li><span class="n">2</span> Le bouton « Importer » permet d'ajouter plusieurs formations en une seule fois à partir d'un fichier (voir <ref vers="formations-import"/>).</li>
+</ul>
+
+<h3 id="formations-creer">b) Créer ou modifier une formation</h3>
+
+<p>Une formation se crée et se met en ligne comme une fiche pratique : vous retrouvez les mêmes champs (titre, titre court, description, contenu, dates, images, identifiant texte, troubles, persona, thèmes…), le même éditeur de contenu, l'onglet « SEO » et les mêmes boutons d'aperçu et de publication (voir <ref vers="fiches-creer"/> à <ref vers="fiches-verrou"/>).</p>
+
+<astuce>Une différence importante avec les fiches pratiques : une formation n'est <b>pas enregistrée automatiquement</b>. Cliquez sur « Enregistrer le brouillon » pour conserver votre travail avant de quitter l'écran.</astuce>
+
+<p>Quelques champs sont propres aux formations :</p>
+
+<capture nom="formation-edition" largeur="66" zone="40,665,780,300" marge="0" blanc="0,0,0,6.5" legende="Les champs propres aux formations">
+	<pastille sur="40,685,780,22" cote="gauche" n="1" ecart="3.2"/>
+	<pastille sur="40,780,780,40" cote="gauche" n="2" ecart="3.2"/>
+	<pastille sur="40,890,780,38" cote="gauche" n="3" ecart="3.2"/>
+	<pastille sur="305,866,42,18" cote="droite" n="4" ecart="3.4" dy="-0.5"/>
+	<pastille sur="550,866,58,18" cote="droite" n="5" ecart="3.4" dy="-0.5"/>
+</capture>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><span class="n">1</span> Afficher la description sur les cartes</td><td>Décochez cette case pour n'afficher que le titre et les étiquettes sur la vignette de la formation</td></tr>
+		<tr><td><span class="n">2</span> Lien de la formation</td><td>Adresse du site de l'organisme : elle alimente le bouton « Accéder à la formation ». Laissez ce champ vide quand la formation est proposée par plusieurs organismes : leurs liens vont alors dans le contenu</td></tr>
+		<tr><td><span class="n">3</span> Format *</td><td>Présentiel, Distanciel ou Mixte. Plusieurs choix possibles</td></tr>
+		<tr><td><span class="n">4</span> Durée</td><td>Inférieur à 1j, Entre 1 et 3j ou Supérieur à 3j</td></tr>
+		<tr><td><span class="n">5</span> Certifiant</td><td>Oui ou Non. Cette information n'est pas affichée sur le site pour l'instant</td></tr>
+		<tr><td>Troubles du neurodéveloppement *</td><td>Obligatoires pour une formation. La case « Tous TND » sélectionne tous les troubles</td></tr>
+		<tr><td>Modalités de sélection</td><td>Manière dont la formation a été sélectionnée, par exemple la commission qui l'a évaluée : son badge s'affiche sur la vignette et sur la page de la formation (voir <ref vers="commissions"/>)</td></tr>
+		<tr><td>Identifiant DITND</td><td>Renseigné automatiquement par l'import des formations. Il n'est pas modifiable</td></tr>
+	</tbody>
+</table>
+
+<p class="ensemble">Voici comment se traduit le remplissage de ces champs sur le site :</p>
+
+<capture nom="formation-front" largeur="78" zone="0,168,1280,806" blanc="0,0,0,6.5" legende="Affichage de la page d'une formation">
+	<pastille sur="0,405,1280,48" cote="gauche" n="1" ecart="3.2"/>
+	<pastille sur="0,549,1280,140" cote="gauche" n="2" ecart="3.2"/>
+	<pastille sur="0,732,1280,235" cote="gauche" n="3" ecart="3.2"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> Le bouton « Accéder à la formation », qui ouvre le lien de la formation.</li>
+	<li><span class="n">2</span> Le badge et la description de la modalité de sélection de la formation, suivis du lien « En savoir plus » lorsqu'il est activé.</li>
+	<li><span class="n">3</span> Les informations pratiques : format, durée et troubles concernés.</li>
+</ul>
+
+<astuce>Contrairement aux fiches pratiques, les formations n'ont pas de version simplifiée.</astuce>
+
+<p class="ensemble">En résumé, pour créer une formation :</p>
+<ol class="etapes">
+	<li>Depuis la liste des formations, cliquez sur « Créer un(e) nouveau ou nouvelle ».</li>
+	<li>Remplissez les champs, dont ceux propres aux formations détaillés ci-dessus, puis rédigez le contenu.</li>
+	<li>Cliquez sur « Enregistrer le brouillon ».</li>
+	<li>Vérifiez le rendu grâce à l'aperçu, puis cliquez sur « Publier les modifications ».</li>
+</ol>
+
+<h3 id="formations-import">c) Importer des formations</h3>
+
+<p>Pour ajouter plusieurs formations en une seule fois, vous pouvez les importer depuis un ou plusieurs fichiers au format JSON. Cet import s'adresse aux personnes qui disposent déjà d'un tel fichier (le JSON est un format d'échange de données, généralement produit par un outil informatique). Sans fichier, créez simplement vos formations une par une.</p>
+<p>Depuis la liste des formations, cliquez sur le bouton « Importer » puis sélectionnez le ou les fichiers sur votre ordinateur.</p>
+
+<capture nom="formations-liste" largeur="92" zone="0,160,1280,80" legende="Le bandeau d'import des formations">
+	<cadre sur="importer" marge="0.8"/>
+	<fleche vers="importer" depuis="gauche" longueur="12"/>
+</capture>
+
+<p>Les formations sont créées <b>en brouillon</b> : elles ne sont pas visibles sur le site tant qu'elles n'ont pas été publiées. Une fois l'import terminé, un récapitulatif s'affiche.</p>
+
+<capture nom="formations-import" largeur="90" zone="60,20,1220,430" legende="Vue du récapitulatif de l'import">
+	<cadre sur="876,222,92,28" marge="0.4"/>
+	<cadre sur="878,342,214,32" marge="0.4"/>
+</capture>
+
+<p>Pour chaque formation importée, le récapitulatif indique :</p>
+<ul>
+	<li>les <b>champs remplis</b> à partir du fichier ;</li>
+	<li>les <b>champs à compléter</b> avant la publication : les champs obligatoires manquants sont signalés par des étiquettes de couleur. La mention « Prête à publier » indique que tous les champs obligatoires sont remplis ;</li>
+	<li>le cas échéant, les formations <b>non importées</b> et la raison du refus. Une formation dont le titre (ou l'identifiant DITND) existe déjà sur le site n'est pas importée une seconde fois.</li>
+</ul>
+<p>Cliquez sur le titre d'une formation pour l'ouvrir, la compléter puis la publier.</p>
+
+<capture nom="formations-liste-import" largeur="92" zone="0,0,1280,560" legende="Les formations importées apparaissent dans la liste avec le statut « Non publié »">
+	<cadre sur="738,288,84,124" marge="0.4"/>
+</capture>
+
+<h4 id="formations-json">Contenu du fichier d'import</h4>
+
+<p>Le fichier JSON contient une liste de formations. Chaque formation est décrite par les informations suivantes :</p>
+
+<table class="json">
+	<thead>
+		<tr><th>Clé</th><th>Contenu attendu</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>title</code></td><td>Titre de la formation (obligatoire)</td></tr>
+		<tr><td><code>description</code></td><td>Description courte (120 caractères maximum)</td></tr>
+		<tr><td><code>link</code></td><td>Lien de la formation</td></tr>
+		<tr><td><code>format</code></td><td>Présentiel, Distanciel ou Mixte (plusieurs valeurs possibles, séparées par une virgule)</td></tr>
+		<tr><td><code>duration</code></td><td>Inférieur à 1j, Entre 1 et 3j ou Supérieur à 3j</td></tr>
+		<tr><td><code>certifying</code></td><td>oui ou non</td></tr>
+		<tr><td><code>contentHtml</code></td><td>Contenu de la page de la formation, au format HTML</td></tr>
+		<tr><td><code>publishedAt</code></td><td>Date de publication, au format année-mois-jour (par exemple 2026-03-15)</td></tr>
+		<tr><td><code>conditions</code>, <code>persona</code>, <code>themes</code></td><td>Identifiants texte des troubles, des personas et des thèmes de la formation</td></tr>
+		<tr><td><code>ditndId</code></td><td>Identifiant DITND de la formation (nombre entier)</td></tr>
+	</tbody>
+</table>
+
+<pre class="code">[
+  {
+    "title": "Accompagner un élève autiste à l'école",
+    "description": "Deux jours pour adapter sa pratique en classe.",
+    "link": "https://www.exemple.fr/formation",
+    "format": "Présentiel, Distanciel",
+    "duration": "Entre 1 et 3j",
+    "publishedAt": "2026-03-15",
+    "conditions": ["tsa"],
+    "ditndId": 1201
+  }
+]</pre>
+
+<astuce>Les valeurs non reconnues (format inconnu, identifiant de thème inexistant…) sont simplement ignorées : le champ correspondant apparaît alors dans les « champs à compléter » du récapitulatif.</astuce>
+
+<p>Les identifiants texte des troubles, des personas et des thèmes (« tsa » dans l'exemple) se lisent dans la rubrique « Taxonomies » du back-office, réservée aux administrateurs : demandez-les à un administrateur si vous n'y avez pas accès.</p>
+
+<h3 id="commissions">d) Les modalités de sélection</h3>
+
+<p>Les modalités de sélection indiquent comment une formation a été retenue avant son référencement : par exemple, la commission qui l'a évaluée. Lorsqu'une modalité de sélection est renseignée sur une formation, son badge s'affiche sur la vignette et sur la page de la formation, et les visiteurs peuvent filtrer le catalogue par modalité de sélection.</p>
+<p>Elles sont accessibles depuis la carte « Modalités de sélection » de la rubrique « Taxonomies ». Cette liste s'appelait auparavant « Commissions ».</p>
+
+<capture nom="commissions-liste" largeur="84" zone="0,60,1280,352" legende="Vue de la liste des modalités de sélection">
+	<cadre sur="74,240,22,160" marge="0.4"/>
+	<fleche vers="74,240,22,160" depuis="gauche" longueur="6" ecart="1"/>
+</capture>
+
+<p>L'ordre des modalités de sélection peut être modifié en faisant glisser les poignées situées au début de chaque ligne. En cliquant sur le nom de l'une d'elles, vous pouvez modifier ses informations :</p>
+
+<capture nom="commission-edition" largeur="66" zone="0,48,1280,940" legende="Vue des champs d'une modalité de sélection"/>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Nom *</td><td>Affiché dans le filtre du catalogue et dans l'infobulle du badge</td></tr>
+		<tr><td>Nom du cartouche sur les pages de formation</td><td>Texte du badge sur les vignettes et sur la page des formations. Laissez ce champ vide pour afficher le nom</td></tr>
+		<tr><td>Description *</td><td>Affichée dans l'infobulle du badge et sur la page de la formation (120 caractères maximum)</td></tr>
+		<tr><td>Couleur du badge *</td><td>Couleur du badge sur la plateforme</td></tr>
+		<tr><td>Afficher le lien « En savoir plus »</td><td>Cochez cette case pour ajouter un lien « En savoir plus » sous la description. Les champs du lien apparaissent alors</td></tr>
+		<tr><td>Lien « En savoir plus »</td><td>Trois types de lien : « Page » (une page publiée de la plateforme), « Lien interne » (le chemin d'une page) ou « Lien externe » (l'adresse complète d'un autre site, qui s'ouvre dans un nouvel onglet)</td></tr>
+		<tr><td>Identifiant texte *</td><td>Utilisé dans l'adresse du catalogue filtré par modalité de sélection. Il est généré à partir du nom</td></tr>
+		<tr><td>Formations évaluées</td><td>Formations rattachées à la modalité de sélection (lecture seule)</td></tr>
+	</tbody>
+</table>
+
+<astuce>Les éditeurs peuvent modifier les modalités de sélection existantes. La création et la suppression d'une modalité de sélection sont réservées aux administrateurs.</astuce>
+
+<h3 id="pole-formations">e) Le rôle « Pôle formations »</h3>
+
+<p>Le rôle « Pôle formations » permet de préparer les formations sans pouvoir les mettre en ligne. Avec ce rôle, vous pouvez :</p>
+<ul>
+	<li>créer des formations et les importer depuis un fichier JSON ;</li>
+	<li>modifier une formation et enregistrer vos modifications avec le bouton « Enregistrer le brouillon ». Si la formation est déjà en ligne, la version publiée reste inchangée tant qu'un éditeur ou un administrateur n'a pas publié vos modifications ;</li>
+	<li>supprimer une formation tant qu'elle n'est pas publiée ;</li>
+	<li>ajouter des médias dans la médiathèque et modifier leur texte alternatif, sans pouvoir les supprimer ;</li>
+	<li>consulter, sans pouvoir les modifier, les pages, les fiches pratiques, les actualités et les cartes.</li>
+</ul>
+
+<capture nom="pole-publiee" largeur="86" zone="0,48,1280,392" legende="Une formation publiée, vue avec le rôle « Pôle formations » : le bouton de publication n'est pas proposé">
+	<cadre sur="statut" marge="0.8"/>
+</capture>
+
+<astuce>Publier une formation ou annuler sa publication est réservé aux éditeurs et aux administrateurs. Une fois votre formation prête, prévenez l'un d'eux pour qu'il la relise et la mette en ligne.</astuce>

@@ -1,0 +1,83 @@
+<h1 id="partie-1">Partie 1 : Les contenus dynamiques</h1>
+
+<h2 id="mediatheque">1/ La médiathèque</h2>
+
+<p>La médiathèque permet d'accéder aux contenus visuels du site (images d'illustration, bannières, PDF…).</p>
+
+<h3 id="mediatheque-fonctionnement">a) Fonctionnement général de la médiathèque</h3>
+
+<p>En cliquant sur « Medias », vous accéderez à la liste brute de tous les fichiers. Elle détaille notamment le texte alternatif de chaque média et le dossier dans lequel il se trouve.</p>
+
+<capture nom="medias-liste" largeur="92" zone="0,0,1280,446" legende="Vue de la liste brute des médias">
+	<cadre sur="dossier" marge="0.8"/>
+	<fleche vers="dossier" depuis="gauche" longueur="12"/>
+	<cadre sur="pardossier" marge="1.2"/>
+	<fleche vers="pardossier" depuis="bas" longueur="10"/>
+</capture>
+
+<astuce>La liste « Medias » affiche tous les fichiers en vrac, sans leur classement : elle n'est pas destinée à être utilisée au quotidien.</astuce>
+
+<p>Utilisez plutôt le module « Parcourir par Dossier » pour ranger et retrouver les médias : c'est une arborescence de dossiers volontairement simple, à faire évoluer selon les besoins. Il est accessible en haut du menu latéral, ou depuis la liste des médias grâce au bouton « Par Dossier ».</p>
+
+<capture nom="medias-dossiers" largeur="92" zone="0,0,1280,410" legende="Vue du module « Parcourir par Dossier »">
+	<cadre sur="creer" marge="1.2"/>
+	<fleche vers="creer" depuis="droite"/>
+</capture>
+
+<p>On peut créer des dossiers via le bouton « Créer dossier » afin de ranger les fichiers selon leur catégorie. Un double-clic sur un dossier permet de l'ouvrir et de naviguer parmi les médias. Il est également possible de chercher un fichier via son nom dans la barre de recherche.</p>
+
+<p class="ensemble">Il est possible de déplacer des éléments d'un dossier à l'autre : cliquez sur le média pour le sélectionner, puis sur « Déplacer » en haut à droite.</p>
+
+<capture nom="medias-selection" largeur="92" zone="0,0,1280,330" legende="Un média sélectionné dans le dossier « Illustrations »">
+	<cadre sur="deplacer" marge="1"/>
+	<fleche vers="deplacer" depuis="bas" longueur="10"/>
+</capture>
+
+<p class="ensemble">Dans la fenêtre qui s'ouvre, cliquez sur le dossier de destination puis sur « Sélectionner ». Il ne reste plus qu'à confirmer le déplacement.</p>
+
+<capture nom="medias-deplacer" largeur="80" legende="Choix du dossier de destination">
+	<cadre sur="120,244,260,57" marge="0.6"/>
+	<cadre sur="valider" marge="0.8"/>
+	<fleche vers="valider" depuis="bas-gauche" longueur="8" ecart="1.8"/>
+</capture>
+
+<astuce>Le bouton « Supprimer » efface définitivement les médias sélectionnés. Avant de supprimer un média, vérifiez qu'il n'est plus utilisé dans une fiche pratique ou une page : il disparaîtrait aussi du site.</astuce>
+
+<h3 id="mediatheque-ajouter">b) Ajouter un média dans la médiathèque</h3>
+
+<p>Vous pouvez ajouter des médias depuis la médiathèque ou lors de la création des fiches pratiques (voir <ref vers="editeur-telecharger"/>).</p>
+<p>Depuis la médiathèque, ouvrez le dossier souhaité, dans notre exemple « Illustrations ». Cliquez sur « Créer un(e) nouveau ou nouvelle » puis sélectionnez « Media ».</p>
+
+<capture nom="medias-dossier-creer" largeur="86" zone="0,0,1280,250" legende="Ajout d'un média depuis le dossier « Illustrations »">
+	<cadre sur="creer" marge="1"/>
+	<cadre sur="media" marge="0.6"/>
+	<fleche vers="media" depuis="droite" longueur="12"/>
+</capture>
+
+<p>Pour téléverser une image de votre ordinateur, cliquez sur le bouton <span class="n">1</span> « Sélectionnez un fichier » afin de parcourir les dossiers de votre ordinateur. Vous pouvez aussi glisser-déposer le fichier dans la zone. Une fois le fichier ajouté et le texte alternatif rédigé (<span class="n">2</span> champ « Alt »), cliquez sur le bouton <span class="n">3</span> « Sauvegarder ».</p>
+
+<capture nom="medias-creation" largeur="92" zone="60,30,1220,400" legende="Vue de la fenêtre d'ajout d'un média">
+	<pastille sur="fichier" cote="haut" n="1" ecart="4"/>
+	<pastille sur="120,322,1100,68" cote="gauche" n="2"/>
+	<pastille sur="sauver" cote="gauche" n="3"/>
+	<cadre sur="fichier" marge="0.8"/>
+	<cadre sur="120,322,1100,68" marge="0.6"/>
+	<cadre sur="sauver" marge="0.8"/>
+</capture>
+
+<astuce>
+	<p>Le texte alternatif permet de rendre accessibles les images. Il est requis pour chaque média.</p>
+	<p>Pour une image, décrivez simplement ce qu'elle montre. Pour un PDF, indiquez le titre du document : il sert de libellé au lien de téléchargement affiché sur le site.</p>
+</astuce>
+
+<p>Vous pourrez désormais retrouver votre fichier dans la médiathèque et y accéder lors de la rédaction d'une fiche pratique. En cliquant sur un média, vous pouvez modifier son texte alternatif, le recadrer (« Modifier l'image »), le remplacer par un autre fichier ou le changer de dossier.</p>
+
+<capture nom="media-edition" largeur="92" zone="0,0,1280,440" legende="Vue de la page d'un média">
+	<cadre sur="modifier" marge="0.8"/>
+	<cadre sur="60,353,1160,66" marge="0.6"/>
+	<cadre sur="dossier" marge="0.8"/>
+</capture>
+
+<p>Pour ajouter plusieurs fichiers en une seule fois, utilisez le bouton « Téléchargement en masse » de la liste des médias : vous sélectionnez tous vos fichiers, puis vous renseignez le texte alternatif de chacun avant de sauvegarder. Malgré son nom, ce bouton sert bien à envoyer des fichiers vers la médiathèque. Vérifiez ensuite, dans « Parcourir par Dossier », que vos fichiers sont rangés dans le bon dossier, et déplacez-les si besoin.</p>
+
+<astuce>Il n'est pas obligatoire de téléverser le média avant la création d'une fiche pratique. Nous reviendrons sur l'ajout de média lors de la création d'une fiche pratique <ref vers="editeur-telecharger"/> et <ref vers="bloc-image"/>.</astuce>

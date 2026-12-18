@@ -1,0 +1,117 @@
+<h1 id="introduction">Introduction</h1>
+
+<p>Le back-office est l'espace réservé aux équipes pour créer et mettre à jour les contenus du site de la Maison de l'autisme. Dans ce guide, « la plateforme » désigne ce site, tel que le voient les visiteurs.</p>
+
+<h2 id="acces">1/ Accéder au back-office</h2>
+
+<p>Pour accéder au back-office, vous devez saisir l'URL suivante :</p>
+<p class="centre"><span class="url">{{url-admin}}</span></p>
+<p>Vous devez ensuite saisir votre e-mail ainsi que votre mot de passe, puis cliquer sur « Se connecter » pour accéder aux différentes fonctionnalités.</p>
+
+<div class="duo">
+	<capture nom="connexion" largeur="44" legende="Accueil pour se connecter au back-office">
+		<cadre sur="oubli" marge="1.2"/>
+		<fleche vers="oubli" depuis="droite" longueur="16"/>
+	</capture>
+	<capture nom="mot-de-passe-oublie" largeur="44" legende="Demande d'un nouveau mot de passe"/>
+</div>
+
+<p>Si vous avez oublié votre mot de passe, cliquez sur « Mot de passe oublié ? » puis saisissez votre e-mail : vous recevrez un message contenant un lien pour choisir un nouveau mot de passe.</p>
+
+<astuce>Les comptes sont créés par les administrateurs du back-office. Si vous n'avez pas encore de compte, ou si vous ne recevez pas le message de réinitialisation, rapprochez-vous de l'un d'eux.</astuce>
+
+<h2 id="presentation" class="nouvelle-page">2/ Présentation globale du back-office</h2>
+
+<p>Une fois connecté, vous arrivez sur le tableau de bord. Il donne accès à toutes les rubriques du back-office.</p>
+
+<capture nom="tableau-de-bord-editeur" largeur="100" legende="Vue du tableau de bord du back-office en tant qu'éditeur">
+	<pastille sur="menu-contenus" cote="droite" n="1" ecart="-4"/>
+	<pastille sur="groupe-contenus" cote="haut" n="2" dx="-40" dy="5.5"/>
+	<pastille sur="dossiers" cote="droite" n="3"/>
+	<pastille sur="generateur" cote="gauche" n="4"/>
+	<pastille sur="deconnexion" cote="droite" n="5"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> Le <b>menu latéral</b> : il reste affiché sur tous les écrans et permet de passer d'une rubrique à l'autre.</li>
+	<li><span class="n">2</span> Les <b>cartes du tableau de bord</b> : une carte par rubrique. Le « + » d'une carte permet de créer directement un nouveau contenu.</li>
+	<li><span class="n">3</span> « <b>Parcourir par Dossier</b> » : la médiathèque, rangée par dossiers (voir <ref vers="mediatheque"/>).</li>
+	<li><span class="n">4</span> Le <b>générateur de contenu simplifié</b> (voir <ref vers="generateur"/>).</li>
+	<li><span class="n">5</span> Le bouton de <b>déconnexion</b>.</li>
+</ul>
+
+<astuce>Les éléments affichés dépendront du rôle qui vous aura été attribué au sein du back-office : éditeur, administrateur ou pôle formations.</astuce>
+
+<p><b>En tant qu'éditeur</b>, le back-office permet de gérer les contenus suivants :</p>
+<ul>
+	<li><b>Fiches pratiques</b> : les contenus d'information sur les troubles du neurodéveloppement</li>
+	<li><b>Formations</b> : le catalogue des formations, alimenté notamment par les formations évaluées par les commissions</li>
+	<li><b>Pages et rubriques</b> : les pages d'information du site (« À propos », formulaires de contact…)</li>
+	<li><b>Actualités</b> : les actualités mises « À la une » de la page d'accueil</li>
+	<li><b>Parcours</b> : éditer les principaux parcours de navigation correspondant aux personas</li>
+	<li><b>Cartographie</b> (cartes interactives) : les différentes cartes ainsi que leur contenu (voir la partie 2 de ce guide, <ref vers="cartographie"/>)</li>
+</ul>
+<p>Il permet également de gérer les médias (PDF, images…) présents sur le site, notamment dans les fiches pratiques, de modifier les modalités de sélection des formations et de gérer les redirections.</p>
+
+<astuce>Un « persona » est un profil type de visiteur : personne concernée, parent ou proche, professionnel… Sur la plateforme, chaque visiteur choisit son profil dans le menu « Je suis » pour accéder au parcours qui lui correspond.</astuce>
+
+<p><b>En tant qu'administrateur</b>, vous pourrez également éditer les éléments suivants :</p>
+<ul>
+	<li><b>Glossaire</b> : pour ajouter ou modifier des termes présents dans le glossaire</li>
+	<li><b>Taxonomies</b> : pour ajouter ou modifier des personas, des troubles ou des thèmes, et créer des modalités de sélection</li>
+	<li><b>Formulaires</b> : pour consulter les demandes envoyées depuis les formulaires de contact de la plateforme</li>
+	<li><b>Autre</b> : pour gérer les utilisateurs du back-office et leurs rôles</li>
+	<li><b>Pages</b> : pour éditer le menu principal, la page d'accueil, le footer (bas de page) et la page de présentation des formations</li>
+</ul>
+
+<capture nom="tableau-de-bord-admin" largeur="70" legende="Vue du tableau de bord du back-office en tant qu'administrateur">
+	<cadre sur="groupe-glossaire" marge="0.6,0.6,0.8,1.4"/>
+	<cadre sur="groupe-formulaires" marge="0.6,0.6,0.8,1.4"/>
+	<cadre sur="groupe-pages" marge="0.6,0.6,0.8,1.4"/>
+	<cadre sur="carte-personas+carte-themes" marge="0.6"/>
+	<cadre sur="carte-users" marge="0.6"/>
+	<cadre sur="carte-search-results" marge="0.6"/>
+</capture>
+
+<p><b>Le rôle « Pôle formations »</b> est destiné aux personnes chargées d'alimenter le catalogue des formations. Il permet d'ajouter et de préparer des formations, qui restent en brouillon : leur mise en ligne est réservée aux éditeurs et aux administrateurs (voir <ref vers="pole-formations"/>). Les pages, les fiches pratiques, les actualités et les cartes peuvent être consultées, sans pouvoir être modifiées. Les autres rubriques ne sont pas affichées.</p>
+
+<capture nom="tableau-de-bord-formations" largeur="78" zone="0,0,1456,520" legende="Vue du tableau de bord du back-office avec le rôle « Pôle formations »"/>
+
+<p id="roles" class="ensemble">Le tableau ci-dessous résume ce que chaque rôle peut faire (« Oui » : accès complet ; « – » : rubrique non accessible) :</p>
+<table class="roles">
+	<thead>
+		<tr><th>Rubrique</th><th>Pôle formations</th><th>Éditeur</th><th>Administrateur</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Médiathèque</td><td>Ajouter, modifier</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+		<tr><td>Formations</td><td>Brouillons uniquement</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+		<tr><td>Fiches pratiques, pages, actualités</td><td>Consultation</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+		<tr><td>Rubriques, parcours</td><td class="non">–</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+		<tr><td>Cartographie</td><td>Consultation des cartes</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+		<tr><td>Modalités de sélection</td><td class="non">–</td><td>Modifier</td><td class="oui">Oui</td></tr>
+		<tr><td>Redirections</td><td class="non">–</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+		<tr><td>Glossaire, personas, troubles, thèmes</td><td class="non">–</td><td class="non">–</td><td class="oui">Oui</td></tr>
+		<tr><td>Menu principal, accueil, footer, présentation des formations</td><td class="non">–</td><td class="non">–</td><td class="oui">Oui</td></tr>
+		<tr><td>Demandes des formulaires</td><td class="non">–</td><td class="non">–</td><td>Consultation, suppression</td></tr>
+		<tr><td>Utilisateurs, export des listes</td><td class="non">–</td><td class="non">–</td><td class="oui">Oui</td></tr>
+		<tr><td>Générateur de contenu simplifié</td><td class="oui">Oui</td><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+	</tbody>
+</table>
+
+<h2 id="compte" class="nouvelle-page">3/ Votre mot de passe et votre compte</h2>
+
+<p>Pour vous déconnecter, cliquez sur l'icône située en bas du menu latéral.</p>
+<p>Votre page « Compte » est accessible en cliquant sur l'icône située en haut à droite de l'écran. Vous pouvez y modifier votre mot de passe grâce au bouton « Changer le mot de passe », ainsi que la langue et le thème (clair ou sombre) du back-office.</p>
+
+<capture nom="compte" largeur="85" legende="Vue de la page « Compte »">
+	<cadre sur="avatar" marge="1.2"/>
+	<pastille sur="motdepasse" cote="gauche" n="1"/>
+	<pastille sur="langue" cote="gauche" n="2"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> Le bouton « Changer le mot de passe ».</li>
+	<li><span class="n">2</span> Le choix de la langue du back-office.</li>
+</ul>
+
+<astuce>Le back-office s'affiche en anglais ? C'est le cas lorsque votre navigateur n'est pas réglé en français. Ouvrez votre page « Compte » (« Account »), puis choisissez « Français » dans le champ « Language ».</astuce>

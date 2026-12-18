@@ -1,0 +1,169 @@
+<h3 id="fiches-publier">d) Mettre en ligne une fiche pratique</h3>
+
+<p>En haut de l'écran, vous trouverez le statut de la fiche ainsi que plusieurs boutons.</p>
+
+<capture nom="publier-barre" largeur="100" blanc="7,0,7,0" legende="Vue de la barre d'actions d'une fiche pratique">
+	<pastille sur="statut" cote="bas" n="1" ecart="5"/>
+	<pastille sur="apercu" cote="bas" n="2" ecart="5"/>
+	<pastille sur="brouillon" cote="bas" n="3" ecart="5"/>
+	<pastille sur="publier" cote="bas" n="4" ecart="5"/>
+	<pastille sur="menu" cote="bas" n="5" ecart="5"/>
+	<pastille sur="1065,13,85,34" cote="haut" n="6" ecart="5"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> Le <b>statut</b> de la fiche (voir le tableau ci-dessous).</li>
+	<li><span class="n">2</span> Le bouton en forme d'œil permet de <b>prévisualiser</b> le contenu comme il sera une fois en ligne.</li>
+	<li><span class="n">3</span> « <b>Enregistrer le brouillon</b> » enregistre la fiche sans la mettre en ligne : elle reste disponible dans la liste des fiches pratiques. Ce bouton est le plus souvent grisé, car la fiche s'enregistre déjà toute seule.</li>
+	<li><span class="n">4</span> « <b>Publier les modifications</b> » met en ligne la fiche pratique. Ce bouton sert aussi à la toute première publication.</li>
+	<li><span class="n">5</span> Le menu « ⋮ » regroupe les autres actions : dupliquer, supprimer, annuler la publication.</li>
+	<li><span class="n">6</span> L'onglet « Versions » donne accès à l'historique de la fiche. L'onglet « API », à côté, est destiné à l'équipe technique.</li>
+</ul>
+
+<astuce>
+	<p>La fiche est enregistrée automatiquement en brouillon pendant que vous écrivez : la mention « Dernière sauvegarde… » vous l'indique. Vos modifications ne sont visibles sur le site qu'après avoir cliqué sur « Publier les modifications ».</p>
+	<p>Cet enregistrement automatique concerne les fiches pratiques et les pages. Pour une formation ou une actualité, cliquez vous-même sur « Enregistrer le brouillon » avant de quitter l'écran.</p>
+</astuce>
+
+<p class="ensemble">Le statut vous indique où en est la fiche :</p>
+
+<table>
+	<thead>
+		<tr><th>Statut</th><th>Signification</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Non publié</td><td>La fiche est un brouillon : elle n'est pas visible sur le site</td></tr>
+		<tr><td>Publié</td><td>La fiche est en ligne, telle que vous la voyez dans le back-office</td></tr>
+		<tr><td>Publié · modifications non publiées</td><td>La fiche est en ligne, mais ses dernières modifications ne le sont pas encore. Les visiteurs voient toujours la version précédente</td></tr>
+	</tbody>
+</table>
+
+<capture nom="publier-modifie" largeur="100" legende="Une fiche en ligne dont les dernières modifications ne sont pas encore publiées">
+	<cadre sur="statut" marge="0.8"/>
+	<cadre sur="publier" marge="0.8"/>
+</capture>
+
+<p>Lorsque la fiche porte le statut « Publié · modifications non publiées », deux possibilités :</p>
+<ul>
+	<li>cliquer sur « <b>Publier les modifications</b> » pour mettre en ligne la nouvelle version ;</li>
+	<li>cliquer sur « <b>Republier</b> », à côté du statut, pour abandonner les modifications et revenir à la version actuellement en ligne.</li>
+</ul>
+
+<astuce>Malgré son nom, « Republier » ne met rien en ligne : ce bouton efface vos modifications non publiées. Une fenêtre « Confirmer la restauration » s'ouvre : cliquez sur « Annuler » pour conserver votre travail, ou sur « Confirmer » pour l'abandonner.</astuce>
+
+<h4 id="fiches-apercu">Prévisualiser la fiche</h4>
+
+<p>Le bouton en forme d'œil affiche, à droite de l'écran, l'aperçu de la fiche telle qu'elle apparaîtra sur le site. L'aperçu se met à jour au fil de vos modifications, y compris pour un brouillon. Le menu situé au-dessus de l'aperçu permet de simuler l'affichage sur mobile, sur tablette ou sur ordinateur.</p>
+
+<capture nom="apercu" largeur="86" zone="0,48,1280,632" legende="Vue de l'aperçu d'une fiche pratique">
+	<cadre sur="oeil" marge="0.8"/>
+	<cadre sur="tailles" marge="0"/>
+</capture>
+
+<h4 id="fiches-apres">Après la publication</h4>
+
+<p class="ensemble">Une fois publiée, la fiche est visible sur la page « Fiches pratiques » de la plateforme et dans les résultats de la recherche. Pensez à vérifier deux points :</p>
+<ul>
+	<li><b>la version simplifiée</b> : elle est générée automatiquement après la publication. Relisez-la sur le site (voir <ref vers="fiches-simplifiee"/>) ;</li>
+	<li><b>les parcours</b> : une fiche n'apparaît dans un parcours que si elle a été ajoutée à l'un de ses chapitres (voir <ref vers="parcours-chapitres"/>).</li>
+</ul>
+
+<h4 id="fiches-depublier">Retirer, dupliquer ou supprimer une fiche</h4>
+
+<div class="cote-a-cote">
+	<capture nom="publier-menu" largeur="45" legende="Vue du menu « ⋮ »">
+		<cadre sur="bouton" marge="0.6"/>
+	</capture>
+	<div>
+		<ul>
+			<li>« <b>Annuler la publication</b> » retire la fiche du site sans la supprimer (on dit aussi « dépublier ») : elle repasse au statut « Non publié » et pourra être publiée à nouveau plus tard.</li>
+			<li>« <b>Dupliquer</b> » crée une copie de la fiche, en brouillon. C'est pratique pour partir d'une fiche existante.</li>
+			<li>« <b>Supprimer</b> » efface définitivement la fiche, après confirmation.</li>
+		</ul>
+	</div>
+</div>
+
+<astuce>Pour retirer une fiche du site, préférez « Annuler la publication » à « Supprimer » : la fiche et son historique sont conservés.</astuce>
+
+<p>Depuis la liste des fiches pratiques, vous pouvez aussi cocher plusieurs fiches pour les publier, annuler leur publication ou les supprimer en une seule fois.</p>
+
+<capture nom="fiches-selection" largeur="92" zone="0,0,1280,326" legende="Actions proposées lorsque plusieurs fiches sont cochées">
+	<cadre sur="actions" marge="0.6"/>
+</capture>
+
+<h4 id="fiches-versions">Retrouver une ancienne version</h4>
+
+<p>Chaque enregistrement, automatique ou non, crée une version de la fiche. L'onglet « Versions » en donne la liste, avec la date et le statut de chacune. En cliquant sur une version, vous pouvez la comparer à la version actuelle puis, si besoin, la rétablir grâce au bouton « Restaurer cette version ».</p>
+
+<capture nom="versions" largeur="86" zone="0,48,1280,294" legende="Vue de l'onglet « Versions » d'une fiche pratique">
+	<cadre sur="onglet" marge="0.8"/>
+</capture>
+
+<div class="ensemble">
+<p>Après confirmation, la restauration s'applique aussitôt sur le site. Regardez donc le statut de la version avant de la restaurer :</p>
+<ul>
+	<li>une version « <b>Précédemment publié</b> » est remise en ligne telle quelle. Pour la retravailler avant de la publier, cliquez sur la petite flèche à droite du bouton et choisissez « Restaurer comme brouillon » : le site garde la version actuelle en attendant ;</li>
+	<li>une version « <b>Non publié</b> » (un brouillon) fait repasser la fiche au statut « Non publié » : elle n'est plus visible sur le site tant que vous ne l'avez pas publiée à nouveau.</li>
+</ul>
+</div>
+
+<h4 id="fiches-verrou">Lorsqu'une autre personne modifie la fiche</h4>
+
+<p>Une fiche en cours de modification par un utilisateur est verrouillée pour les autres. Un cadenas s'affiche alors devant son titre dans la liste, et un message apparaît à l'ouverture de la fiche.</p>
+
+<capture nom="verrou-liste" largeur="80" zone="0,40,1280,136" legende="Une fiche verrouillée dans la liste des fiches pratiques">
+	<cadre sur="cadenas" marge="0.8"/>
+	<fleche vers="cadenas" depuis="gauche" longueur="10"/>
+</capture>
+
+<div class="cote-a-cote">
+	<capture nom="verrou" largeur="56" zone="270,235,740,235" legende="Message affiché à l'ouverture d'une fiche verrouillée"/>
+	<div>
+		<ul>
+			<li>« <b>Retourner</b> » : revenir à la liste ;</li>
+			<li>« <b>Afficher en lecture seule</b> » : consulter la fiche sans la modifier ;</li>
+			<li>« <b>Prendre en charge</b> » : modifier la fiche à la place de l'autre utilisateur.</li>
+		</ul>
+	</div>
+</div>
+
+<p>Le message désigne la personne par son numéro d'utilisateur (« Utilisateur: 1 », par exemple) et non par son nom. Le verrou disparaît lorsqu'elle quitte la fiche, ou après quelques minutes sans modification de sa part.</p>
+
+<astuce>Avant de « Prendre en charge » une fiche, renseignez-vous auprès de vos collègues et prévenez la personne qui la modifie : elle pourrait perdre ses modifications non enregistrées.</astuce>
+
+<div class="ensemble">
+<h3 id="fiches-simplifiee">e) La version simplifiée d'une fiche pratique</h3>
+
+<p>Chaque fiche pratique est proposée sur le site en deux versions : la « Version standard », que vous rédigez, et la « Version simplifiée », plus facile à lire et à comprendre.</p>
+<p>La version simplifiée est générée automatiquement par une intelligence artificielle à partir du contenu de la fiche. Vous n'avez rien à rédiger.</p>
+
+<capture nom="fiche-front-simplifiee" largeur="80" zone="0,0,1280,528" legende="Vue de la version simplifiée d'une fiche pratique sur la plateforme">
+	<cadre sur="versions" marge="0.8"/>
+</capture>
+</div>
+
+<p class="ensemble">La génération se lance toute seule :</p>
+<ul>
+	<li>lorsque la fiche est publiée pour la première fois (ou publiée à nouveau après une annulation de publication) ;</li>
+	<li>lorsque vous publiez une modification du contenu de la fiche. Une modification du titre, des images ou du classement ne relance pas la génération.</li>
+</ul>
+<p>Elle prend quelques instants. Pendant ce temps, et tant que la version simplifiée n'est pas prête, le site n'affiche que la version standard.</p>
+
+<div class="cote-a-cote">
+	<capture nom="fiche-simplifiee-champs" largeur="36" legende="Les champs liés à la version simplifiée">
+		<cadre sur="masquer" marge="0.6"/>
+		<cadre sur="statut" marge="0.6"/>
+	</capture>
+	<div>
+		<p>En bas de la colonne de droite de la fiche, trois champs concernent la version simplifiée :</p>
+		<ul>
+			<li>« <b>Masquer la version simplifiée sur le site</b> » : cochez cette case si la version simplifiée ne convient pas. Seule la version standard sera alors proposée ;</li>
+			<li>« <b>Statut génération simplifiée</b> » : « En cours », « Prêt » ou « Échec » ;</li>
+			<li>« <b>Dernière génération simplifiée</b> » : la date de la dernière génération.</li>
+		</ul>
+	</div>
+</div>
+
+<p>En cas d'« Échec », le site ne propose que la version standard de la fiche. Pour relancer la génération, modifiez le contenu de la fiche, même légèrement, puis publiez à nouveau. Si l'échec se répète, prévenez un administrateur.</p>
+
+<astuce>La version simplifiée est générée par une intelligence artificielle : elle peut faire des erreurs, et il n'est pas possible de la corriger à la main. Après chaque publication, pensez à la relire sur le site et masquez-la en cas de doute.</astuce>

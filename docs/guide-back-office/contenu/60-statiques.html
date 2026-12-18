@@ -1,0 +1,688 @@
+<h1 id="partie-2">Partie 2 : Les contenus statiques</h1>
+
+<p>Dans cette partie, on entendra par « statiques » tous les contenus qui ne sont pas amenés à évoluer fréquemment, contrairement aux fiches pratiques par exemple : les informations générales de la plateforme (glossaire, cartes, menu, page d'accueil…) et les listes qui servent à classer les contenus (personas, troubles, thèmes).</p>
+<p>Ces contenus sont modifiables par les utilisateurs du back-office ayant le rôle d'administrateur. Seules la cartographie et les redirections sont également accessibles aux éditeurs.</p>
+<p>Cette partie présente aussi les demandes envoyées depuis les formulaires de contact de la plateforme, que seuls les administrateurs peuvent consulter.</p>
+
+<h2 id="glossaire">1/ Glossaire</h2>
+
+<p>Le glossaire recense des termes ou des acronymes que les visiteurs de la plateforme peuvent rencontrer lors de leur lecture.</p>
+<p>Il est accessible via le menu « À propos » sur la plateforme. Côté back-office, on peut modifier son contenu depuis la rubrique « Glossaire ».</p>
+
+<capture nom="glossaire-front" largeur="72" zone="0,168,1280,820" legende="Vue du glossaire sur la plateforme"/>
+
+<capture nom="tableau-de-bord-admin" largeur="86" zone="0,497,1456,256" legende="La rubrique « Glossaire » du tableau de bord">
+	<cadre sur="groupe-glossaire" marge="0.6,0.6,1,1.4"/>
+	<cadre sur="lien-glossary+lien-glossary-categories" marge="0.35,0.2,0.8,1"/>
+</capture>
+
+<p>Le glossaire fonctionne de la même manière que les listes présentées dans la partie 1. Il se présente sous la forme d'une liste, dotée d'une barre de recherche et d'un système de filtres. Pour créer un nouveau terme dans le glossaire, il faut cliquer sur « Créer un(e) nouveau ou nouvelle ».</p>
+
+<capture nom="glossaire-liste" largeur="92" zone="0,0,1280,410" legende="Vue de la liste du glossaire">
+	<cadre sur="creer" marge="0.8"/>
+	<fleche vers="creer" depuis="droite" longueur="12"/>
+</capture>
+
+<p class="ensemble">Pour ajouter un terme, il faudra remplir les différents champs. Vous pouvez aussi l'associer à une catégorie dans le menu déroulant.</p>
+
+<capture nom="glossaire-edition" largeur="86" zone="0,48,1280,472" legende="Vue des champs d'un terme du glossaire"/>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Nom *</td><td>Le terme ou l'acronyme (par exemple « AEEH »)</td></tr>
+		<tr><td>Description *</td><td>Sa définition</td></tr>
+		<tr><td>Lien vers une source externe</td><td>Facultatif. Adresse d'une page de référence (elle doit commencer par https://) : sur la plateforme, le terme devient alors un lien qui s'ouvre dans un nouvel onglet</td></tr>
+		<tr><td>Catégorie</td><td>Facultative. Permet de classer les termes dans le back-office</td></tr>
+	</tbody>
+</table>
+
+<p>Le bouton « Sauvegarder » met directement le terme en ligne : il n'y a pas de brouillon pour le glossaire.</p>
+
+<astuce>Lorsqu'un visiteur saisit un terme du glossaire dans la recherche du site, sa définition s'affiche au-dessus des résultats.</astuce>
+
+<capture nom="recherche-front" largeur="74" zone="0,230,1280,480" legende="La définition d'un terme du glossaire dans la recherche du site">
+	<cadre sur="40,517,1203,84" marge="0.4"/>
+</capture>
+
+<p class="ensemble">Pour ajouter ou modifier une catégorie, il faudra cliquer sur la carte « Catégories du glossaire » depuis le tableau de bord du back-office ou via le menu latéral. Vous pourrez créer une nouvelle catégorie via le bouton « Créer un(e) nouveau ou nouvelle » : il vous suffira de saisir un intitulé.</p>
+
+<capture nom="glossaire-categorie-edition" largeur="86" zone="0,48,1280,352" legende="Vue des champs d'une catégorie du glossaire"/>
+
+<h2 id="cartographie" class="nouvelle-page">2/ Cartographie</h2>
+
+<p>La cartographie permet de gérer les cartes interactives de la plateforme et les lieux qui y sont répertoriés (CRA, MDPH…).</p>
+
+<capture nom="front-carte" largeur="66" legende="Vue de la carte sur la plateforme"/>
+
+<p>Toutes ces informations sont éditables via la rubrique « Cartographie » du back-office, accessible aux éditeurs comme aux administrateurs.</p>
+
+<capture nom="tableau-de-bord-admin" largeur="86" zone="0,590,1456,320" legende="La rubrique « Cartographie » du tableau de bord">
+	<cadre sur="groupe-cartographie" marge="0.6,0.6,1,1.4"/>
+	<cadre sur="lien-map-categories+lien-map-markers+lien-maps" marge="0.35,0.2,0.8,1"/>
+</capture>
+
+<p class="ensemble">La cartographie s'organise en trois niveaux :</p>
+<ul>
+	<li>les <b>catégories de carte</b> : les familles de lieux (par exemple les CRA ou les MDPH) ;</li>
+	<li>les <b>points de carte</b> : les lieux eux-mêmes, rattachés à une catégorie ;</li>
+	<li>les <b>cartes</b> : chaque carte affiche une ou plusieurs catégories de points. Une carte s'insère ensuite dans un contenu grâce au bloc « Carte » de l'éditeur (voir <ref vers="bloc-carte"/>).</li>
+</ul>
+
+<h3 id="carto-categories">a) Les catégories de carte</h3>
+
+<p>Les catégories permettent d'afficher et de filtrer les lieux présents sur la carte par catégorie.</p>
+<p>L'écran « Catégories de carte » permet de gérer ces catégories, d'en ajouter ou d'en modifier et de leur attribuer des couleurs afin de pouvoir les distinguer sur la carte. Comme pour les éléments précédents, il suffit soit d'en créer une nouvelle grâce au bouton « Créer un(e) nouveau ou nouvelle », soit de les modifier tout en prenant soin de bien compléter les différents champs.</p>
+
+<capture nom="carto-categorie-edition" largeur="78" zone="0,48,1280,1072" legende="Vue des champs d'une catégorie de carte">
+	<pastille sur="60,250,1160,90" cote="gauche" n="1"/>
+	<pastille sur="60,470,1160,85" cote="gauche" n="2"/>
+	<pastille sur="60,580,1160,88" cote="gauche" n="3"/>
+	<pastille sur="60,790,1160,150" cote="gauche" n="4"/>
+	<pastille sur="60,1000,1160,90" cote="gauche" n="5"/>
+</capture>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><span class="n">1</span> Nom * et identifiant texte *</td><td>Le nom est affiché dans la légende des cartes. L'identifiant texte est utilisé en interne. Saisissez-le vous-même, en minuscules, sans espace ni accent (par exemple « cra »), et ne le modifiez pas une fois la catégorie créée</td></tr>
+		<tr><td><span class="n">2</span> Couleur des marqueurs</td><td>Couleur des points de cette catégorie sur la carte</td></tr>
+		<tr><td><span class="n">3</span> Icône</td><td>Icône affichée dans les marqueurs. Laissez ce champ vide pour ne pas afficher d'icône</td></tr>
+		<tr><td>Description</td><td>Facultative. Présentation de la catégorie</td></tr>
+		<tr><td><span class="n">4</span> Champs personnalisés</td><td>Informations supplémentaires à renseigner pour chaque point de la catégorie (par exemple « Pôle Adulte » pour les CRA). Un champ peut être une case à cocher, un texte, une liste de choix ou un lien</td></tr>
+		<tr><td><span class="n">5</span> Modèle d'import</td><td>Le bouton « Télécharger le modèle Excel » fournit un fichier prêt à remplir pour importer plusieurs points en une seule fois (voir <ref vers="carto-import"/>)</td></tr>
+	</tbody>
+</table>
+
+<h3 id="carto-points">b) Les points de carte</h3>
+
+<p>Ils correspondent à tous les lieux répertoriés sur la carte. Chaque point comporte l'adresse du lieu, qui permet de le placer sur la carte, et les coordonnées utiles pour le contacter.</p>
+<p>Pour ajouter un point, ouvrez l'écran « Points de carte » puis cliquez sur « Créer un(e) nouveau ou nouvelle ». Pour modifier un point, cliquez sur son nom dans la liste. Il n'y a pas de brouillon : dès que vous cliquez sur « Sauvegarder », le point est en ligne sur toutes les cartes qui affichent sa catégorie.</p>
+
+<capture nom="carto-point-edition" largeur="82" zone="0,48,1280,872" legende="Vue des champs d'un point de carte">
+	<pastille sur="60,440,1160,60" cote="gauche" n="1"/>
+	<pastille sur="60,525,1160,90" cote="gauche" n="2"/>
+	<pastille sur="60,650,1160,50" cote="gauche" n="3"/>
+	<pastille sur="60,740,1160,60" cote="gauche" n="4"/>
+	<pastille sur="60,830,1160,60" cote="gauche" n="5"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> L'<b>adresse</b> et la <b>ville</b> du lieu sont obligatoires, tout comme son nom et sa catégorie.</li>
+	<li><span class="n">2</span> La <b>latitude</b> et la <b>longitude</b> sont remplies automatiquement à partir de l'adresse lors de l'enregistrement. Vous pouvez les modifier pour ajuster manuellement la position du point.</li>
+	<li><span class="n">3</span> Les <b>coordonnées de contact</b> : téléphone, e-mail et site web.</li>
+	<li><span class="n">4</span> La <b>description</b>, affichée dans l'infobulle du point sur la carte.</li>
+	<li><span class="n">5</span> Les <b>informations complémentaires</b> : ce sont les champs personnalisés définis dans la catégorie du point.</li>
+</ul>
+
+<astuce>Après l'enregistrement, vérifiez que la latitude et la longitude sont bien remplies. Si elles restent vides, l'adresse n'a pas été reconnue : le point n'apparaît alors ni sur la carte, ni dans la liste, ni dans le tableau. Corrigez l'adresse ou saisissez les coordonnées à la main. De même, après avoir modifié une adresse, vérifiez la position du point sur la carte.</astuce>
+
+<p class="ensemble">Ces informations seront aussi présentes dans l'affichage par liste ou tableau de la carte sur la plateforme.</p>
+
+<div class="duo">
+	<capture nom="carto-front-liste" largeur="48" legende="Affichage par liste sur la plateforme">
+		<cadre sur="modes" marge="0.6"/>
+	</capture>
+	<capture nom="carto-front-tableau" largeur="48" legende="Affichage par tableau sur la plateforme"/>
+</div>
+
+<h3 id="carto-import">c) Importer plusieurs points depuis un fichier Excel</h3>
+
+<p>Pour ajouter plusieurs points en une seule fois, préparez d'abord votre fichier : téléchargez le modèle Excel depuis l'écran de la catégorie concernée (bouton « Télécharger le modèle Excel », voir <ref vers="carto-categories"/>), puis remplissez une ligne par point.</p>
+<p>Cliquez ensuite sur le bouton « Importer depuis Excel » situé au-dessus de la liste des points de carte.</p>
+
+<capture nom="carto-points-liste" largeur="92" zone="0,0,1280,430" legende="Vue de la liste des points de carte">
+	<cadre sur="import" marge="0.8"/>
+	<fleche vers="import" depuis="gauche" longueur="12"/>
+</capture>
+
+<p class="ensemble"><b>Étape 1 : choisissez la catégorie et le fichier.</b> <span class="n">1</span> Sélectionnez la catégorie dans laquelle les points seront créés, puis <span class="n">2</span> le fichier Excel (.xlsx) que vous avez rempli. <span class="n">3</span> Cliquez ensuite sur « Analyser le fichier ».</p>
+
+<capture nom="carto-import-1" largeur="62" zone="30,190,800,275" legende="Étape 1 de l'import des points de carte">
+	<pastille sur="categorie" cote="droite" n="1"/>
+	<pastille sur="fichier" cote="droite" n="2"/>
+	<pastille sur="analyser" cote="droite" n="3"/>
+</capture>
+
+<p class="ensemble"><b>Étape 2 : vérifiez les données.</b> Le contenu du fichier s'affiche dans un tableau. Les lignes incomplètes sont surlignées : le nom, l'adresse et la ville de chaque point sont obligatoires. Vous pouvez corriger les données directement dans le tableau. Le bouton « Voir uniquement les erreurs » permet de n'afficher que les lignes à corriger.</p>
+
+<capture nom="carto-import-2" largeur="92" zone="0,200,1280,410" legende="Étape 2 : les lignes en erreur sont à corriger avant l'import">
+	<cadre sur="erreurs" marge="0.6"/>
+	<cadre sur="61,505,1160,95" marge="0"/>
+</capture>
+
+<p class="ensemble"><b>Étape 3 : importez.</b> Une fois toutes les erreurs corrigées, le bouton « Corriger les erreurs » est remplacé par le bouton « Importer N points » (N étant le nombre de points du fichier) : cliquez dessus pour créer les points. Leurs adresses sont alors géolocalisées automatiquement, puis un message vous indique le nombre de points créés.</p>
+
+<capture nom="carto-import-3" largeur="92" zone="0,165,1280,245" legende="Étape 3 : le bouton d'import est disponible">
+	<cadre sur="importer" marge="0.8"/>
+	<fleche vers="importer" depuis="haut" longueur="5.5" ecart="1.2"/>
+</capture>
+
+<astuce>
+	<p>L'import ne repère pas les doublons : importer deux fois le même fichier crée chaque point en double.</p>
+	<p>Après l'import, vérifiez sur la carte que tous les points apparaissent : un point dont l'adresse n'a pas été reconnue est créé sans latitude ni longitude (voir <ref vers="carto-points"/>).</p>
+</astuce>
+
+<h3 id="carto-cartes">d) Les cartes</h3>
+
+<p>Une carte regroupe une ou plusieurs catégories de points. Vous pouvez créer autant de cartes que nécessaire : par exemple une carte des CRA, ou une carte rassemblant toutes les structures d'accompagnement.</p>
+
+<astuce>Créer une carte ne suffit pas à l'afficher sur la plateforme : il faut ensuite l'insérer dans une fiche pratique ou une page grâce au bloc « Carte » de l'éditeur de contenu (voir <ref vers="bloc-carte"/>).</astuce>
+
+<p>Pour créer une carte, cliquez sur « Créer un(e) nouveau ou nouvelle » depuis l'écran « Cartes », puis remplissez les champs suivants :</p>
+
+<capture nom="carto-carte-edition" largeur="66" zone="0,235,1280,1125" blanc="0,0,0,2.5" legende="Vue des champs d'une carte">
+	<pastille sur="60,250,1160,88" cote="gauche" n="1" ecart="3.2"/>
+	<pastille sur="60,445,1160,90" cote="gauche" n="2" ecart="3.2"/>
+	<pastille sur="60,637,1160,88" cote="gauche" n="3" ecart="3.2"/>
+	<pastille sur="60,745,1160,90" cote="gauche" n="4" ecart="3.2"/>
+	<pastille sur="60,850,1160,55" cote="gauche" n="5" ecart="3.2"/>
+	<pastille sur="60,945,1160,40" cote="gauche" n="6" ecart="3.2"/>
+	<pastille sur="60,1297,1160,45" cote="gauche" n="7" ecart="3.2"/>
+</capture>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><span class="n">1</span> Nom interne *</td><td>Nom utilisé dans le back-office pour retrouver la carte. Il n'est pas affiché sur le site</td></tr>
+		<tr><td>Identifiant texte *</td><td>Utilisé en interne. Saisissez-le vous-même, en minuscules, sans espace ni accent (par exemple « carte-des-structures »)</td></tr>
+		<tr><td><span class="n">2</span> Titre affiché et description</td><td>Facultatifs. Titre et texte affichés au-dessus de la carte</td></tr>
+		<tr><td><span class="n">3</span> Fond de carte *</td><td>Le « Plan IGN » est le fond le plus lisible pour repérer une adresse</td></tr>
+		<tr><td><span class="n">4</span> Catégories affichées *</td><td>Les catégories dont les points apparaissent sur la carte</td></tr>
+		<tr><td><span class="n">5</span> Regrouper les marqueurs proches</td><td>Rassemble les points voisins en un seul marqueur chiffré, qui se détaille lorsque l'on zoome</td></tr>
+		<tr><td><span class="n">6</span> Filtres autorisés</td><td>Les filtres proposés aux visiteurs : par catégorie, par région, par département ou selon un champ personnalisé. Si aucun filtre n'est coché, le bouton « Filtres » n'est pas affiché</td></tr>
+		<tr><td><span class="n">7</span> Cadrage par défaut</td><td>Position et niveau de zoom de la carte à son ouverture. Tant que la case « Ajuster automatiquement aux marqueurs » est cochée, la carte se cadre d'elle-même sur les points affichés</td></tr>
+	</tbody>
+</table>
+
+<h2 id="taxonomies" class="nouvelle-page">3/ Taxonomies</h2>
+
+<p>La rubrique « Taxonomies » regroupe les personas, les troubles du neurodéveloppement et les thèmes. Ces listes servent à classer les fiches pratiques et les formations, et à construire les parcours évoqués <ref vers="parcours"/>. Les modalités de sélection des formations, qui figurent dans la même rubrique, sont présentées <ref vers="commissions"/>.</p>
+
+<capture nom="tableau-de-bord-admin" largeur="86" zone="0,362,1456,249" legende="La rubrique « Taxonomies » du tableau de bord">
+	<cadre sur="carte-personas+carte-themes" marge="0.6"/>
+	<cadre sur="lien-personas+lien-themes" marge="0.15,0.2,0.6,1"/>
+</capture>
+
+<h3 id="personas">a) Les personas</h3>
+
+<p>Un persona est un profil type de visiteur : personne concernée, parent ou proche, professionnel… Les personas sont à la base des parcours : chaque parcours a été construit pour un persona. Ils sont éditables via la carte « Personas » du tableau de bord ainsi que dans le menu latéral.</p>
+
+<capture nom="personas-liste" largeur="92" zone="0,0,1280,425" legende="Vue de la liste des personas">
+	<cadre sur="74,240,22,170" marge="0.4"/>
+	<fleche vers="74,240,22,170" depuis="gauche" longueur="6" ecart="1"/>
+</capture>
+
+<p>L'ordre de la liste, modifiable en faisant glisser les poignées situées au début de chaque ligne, est celui dans lequel les personas sont affichés sur la plateforme.</p>
+
+<p>Vous pourrez créer un nouveau persona via le bouton « Créer un(e) nouveau ou nouvelle » et remplir les différents champs. Vous pouvez également éditer les personas existants.</p>
+
+<astuce>Après avoir créé un persona, créez aussi son parcours (voir <ref vers="parcours"/>) : sans parcours, le profil mène à une page introuvable sur la plateforme.</astuce>
+
+<capture nom="persona-edition" largeur="80" zone="0,48,1280,812" legende="Vue des différents champs d'un persona et des fiches pratiques associées">
+	<pastille sur="60,230,752,38" cote="gauche" n="1"/>
+	<pastille sur="60,312,752,78" cote="gauche" n="2"/>
+	<pastille sur="60,462,752,38" cote="gauche" n="3"/>
+	<pastille sur="60,569,752,38" cote="gauche" n="4"/>
+	<pastille sur="60,758,752,38" cote="gauche" n="5"/>
+	<pastille sur="868,205,352,30" cote="gauche" n="6"/>
+</capture>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><span class="n">1</span> Nom *</td><td>Nom du persona (par exemple « Parent ou proche »)</td></tr>
+		<tr><td><span class="n">2</span> Description *</td><td>Description courte affichée sur les tuiles et dans le menu « Je suis » (120 caractères maximum)</td></tr>
+		<tr><td><span class="n">3</span> Je suis</td><td>Facultatif. Texte affiché après « Je suis » sur les tuiles (par exemple « une personne concernée »). S'il est vide, le nom du persona est utilisé</td></tr>
+		<tr><td><span class="n">4</span> Phrase d'intro du parcours</td><td>Facultative. Début du titre affiché en tête du parcours, complété automatiquement par le trouble sélectionné (par exemple « Je suis un parent intéressé par le »). Ce titre peut être remplacé, trouble par trouble, dans le parcours (voir <ref vers="parcours-textes"/>)</td></tr>
+		<tr><td>Identifiant texte *</td><td>Utilisé dans l'adresse des parcours. Saisissez-le vous-même, en minuscules, sans espace ni accent (par exemple « pp »), et ne le modifiez pas une fois le persona en ligne</td></tr>
+		<tr><td><span class="n">5</span> Pictogramme du Persona</td><td>Illustration affichée sur les tuiles et dans le menu « Je suis »</td></tr>
+		<tr><td><span class="n">6</span> Fiches pratiques associées</td><td>Liste des fiches pratiques rattachées au persona, suivie de celles des formations et des parcours. Ces listes ne se modifient pas ici</td></tr>
+	</tbody>
+</table>
+
+<p>Le texte saisi dans les différents champs va définir ce qui sera affiché sur la plateforme, notamment aux endroits présentés dans les captures ci-dessous.</p>
+
+<div class="duo">
+	<capture nom="menu-front" largeur="42" zone="0,168,640,316" legende="Le menu « Je suis » de la plateforme"/>
+	<capture nom="accueil-front" largeur="54" zone="0,1310,1280,500" legende="Les tuiles « Qui êtes-vous ? » de la page d'accueil"/>
+</div>
+
+<h3 id="troubles">b) Les troubles du neurodéveloppement</h3>
+
+<p>Les troubles sont une étape supplémentaire dans le parcours de navigation des visiteurs de la plateforme. Après avoir choisi leur profil (personne concernée, proche…), ils sélectionnent le trouble qui les intéresse parmi les troubles proposés.</p>
+
+<capture nom="parcours-front" largeur="74" zone="0,270,1280,540" legende="Vue du choix du trouble sur la plateforme, après la sélection d'un profil"/>
+
+<p>Les troubles sont éditables via la carte « Troubles du neurodéveloppement » du tableau de bord ainsi que dans le menu latéral.</p>
+
+<capture nom="troubles-liste" largeur="92" zone="0,0,1280,492" legende="Vue de la liste des troubles"/>
+
+<p>Comme pour les personas, il est possible de les éditer selon les mêmes procédés. Il est possible d'en créer via le bouton « Créer un(e) nouveau ou nouvelle » ou d'en modifier, et de changer leur ordre d'affichage en faisant glisser les poignées de la liste.</p>
+
+<capture nom="trouble-edition" largeur="84" zone="0,48,1280,902" legende="Vue des différents champs d'un trouble et des contenus associés">
+	<pastille sur="60,290,752,150" cote="gauche" n="1"/>
+	<pastille sur="60,451,752,142" cote="gauche" n="2"/>
+	<pastille sur="60,615,752,65" cote="gauche" n="3"/>
+	<pastille sur="60,785,245,140" cote="droite" n="4"/>
+</capture>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Nom *</td><td>Nom complet du trouble</td></tr>
+		<tr><td><span class="n">1</span> Description *</td><td>Description courte affichée sur les tuiles de choix du trouble (120 caractères maximum)</td></tr>
+		<tr><td><span class="n">2</span> Description complète *</td><td>Texte affiché en tête des parcours consacrés à ce trouble, sauf si un texte personnalisé a été saisi dans le parcours (voir <ref vers="parcours-textes"/>)</td></tr>
+		<tr><td><span class="n">3</span> Acronyme *</td><td>Forme courte du trouble (TSA, TDAH…). Elle sert dans le plan du site et permet à la recherche de retrouver les contenus liés au trouble</td></tr>
+		<tr><td>Identifiant texte *</td><td>Utilisé dans l'adresse des parcours et, en majuscules, dans l'étiquette du trouble sur les vignettes. Saisissez-le vous-même, en minuscules, sans espace ni accent (par exemple « tsa »), et ne le modifiez pas une fois le trouble en ligne</td></tr>
+		<tr><td><span class="n">4</span> Couleur du texte * et couleur de fond *</td><td>Couleurs de l'étiquette du trouble sur les vignettes</td></tr>
+	</tbody>
+</table>
+
+<p>Le texte saisi dans les différents champs va définir ce qui sera affiché sur la plateforme.</p>
+<p>Par ailleurs, vous pouvez également voir la liste des fiches pratiques et des formations associées à chaque trouble. Sur la plateforme, ces contenus sont filtrables par trouble sur la page « Fiches pratiques ». Dans un parcours, une fiche n'apparaît que si elle a aussi été ajoutée à un chapitre (voir <ref vers="parcours-chapitres"/>).</p>
+
+<h3 id="themes">c) Les thèmes</h3>
+
+<p>Les thèmes correspondent aux grands sujets traités par les fiches pratiques et les formations. Ils forment un système d'étiquettes qui permet aux visiteurs de filtrer les contenus selon les sujets souhaités. Chaque fiche pratique est étiquetée selon un ou plusieurs thèmes comme expliqué <ref vers="fiches-creer"/> de ce guide.</p>
+<p>Sur la plateforme, les thèmes correspondent aux mentions ci-dessous sur les vignettes des fiches pratiques et sont également utilisables via les filtres latéraux.</p>
+
+<capture nom="fiches-front-filtres" largeur="64" zone="0,410,1280,930" legende="Vue de l'affichage des différents thèmes sur la page « Fiches pratiques » de la plateforme">
+	<cadre sur="64,881,335,440" marge="0.4"/>
+	<cadre sur="599,754,61,35" marge="0.2"/>
+	<cadre sur="947,754,124,35" marge="0.2"/>
+</capture>
+
+<p>Comme pour les personas et les troubles, il est possible de les éditer selon les mêmes procédés via la carte « Thèmes » du tableau de bord. Il est possible d'en créer via le bouton « Créer un(e) nouveau ou nouvelle » ou d'en modifier.</p>
+
+<capture nom="themes-liste" largeur="84" zone="0,0,1280,504" legende="Vue de la liste des thèmes"/>
+
+<p>Il est possible de créer autant de thèmes que nécessaire. Ils permettront une recherche plus fine pour les visiteurs. Par ailleurs, vous pouvez également voir la liste des fiches pratiques et des formations associées à chaque thème et qui seront donc étiquetées selon le ou les thèmes choisis, et filtrables via la recherche par thématique de la plateforme.</p>
+
+<capture nom="theme-edition" largeur="80" zone="0,48,1280,802" legende="Vue des différents champs d'un thème et des contenus associés">
+	<cadre sur="888,206,334,78" marge="0.6"/>
+	<fleche vers="888,206,334,78" depuis="gauche" longueur="7" ecart="1.2"/>
+</capture>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Nom *</td><td>Nom du thème, affiché dans les étiquettes et dans les filtres</td></tr>
+		<tr><td>Description *</td><td>Description courte du thème (120 caractères maximum)</td></tr>
+		<tr><td>Identifiant texte *</td><td>Utilisé en interne. Saisissez-le vous-même, en minuscules, sans espace ni accent (par exemple « sb »), et ne le modifiez pas une fois le thème créé</td></tr>
+	</tbody>
+</table>
+
+<astuce>La case « Masquer sur le site » retire un thème des filtres de la plateforme, par exemple tant qu'il contient trop peu de fiches. Le thème reste disponible dans le back-office.</astuce>
+
+<h2 id="pages-site" class="nouvelle-page">4/ Pages</h2>
+
+<p>Les différents écrans de cette rubrique permettent d'éditer les éléments fixes présents à différents emplacements de la plateforme : le menu principal, la page d'accueil, le bas de page (footer) et la page de présentation des formations.</p>
+
+<capture nom="tableau-de-bord-admin" largeur="86" zone="0,860,1456,504" legende="La rubrique « Pages » du tableau de bord">
+	<cadre sur="groupe-pages" marge="0.6,0.6,1,1.4"/>
+	<cadre sur="lien-global-menu+lien-global-home+lien-global-footer+lien-global-courses-page" marge="0.35,0.2,0.8,1"/>
+</capture>
+
+<p>Toute modification sauvegardée dans le back-office entraînera une modification d'affichage sur la plateforme : ces écrans n'ont pas de brouillon. Les modifications apparaissent sur le site en moins d'une minute.</p>
+
+<astuce>Ne confondez pas cette rubrique avec les « Pages » de la partie 1 (voir <ref vers="pages"/>), qui servent à rédiger les pages d'information du site.</astuce>
+
+<h3 id="menu-principal">a) Le menu principal</h3>
+
+<p>L'écran « Menu principal » permet de composer la barre de navigation de la plateforme.</p>
+
+<capture nom="accueil-front" largeur="80" zone="0,44,1280,190" legende="La barre de navigation de la plateforme">
+	<cadre sur="24,186,646,44" marge="0.4"/>
+</capture>
+
+<capture nom="menu-element" largeur="80" zone="0,48,1280,1042" legende="Vue de l'écran « Menu principal »">
+	<pastille sur="60,321,1160,95" cote="gauche" n="1"/>
+	<pastille sur="60,424,1160,95" cote="gauche" n="2"/>
+	<pastille sur="60,598,1160,130" cote="gauche" n="3"/>
+	<pastille sur="ajouter" cote="droite" n="4"/>
+	<pastille sur="sauver" cote="gauche" n="5"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> Les <b>éléments fixes</b> « Je suis » et « Fiches pratiques » sont toujours placés en premier. Vous pouvez seulement modifier leur libellé ou les masquer.</li>
+	<li><span class="n">2</span> Les <b>autres éléments</b> sont libres. Les poignées situées à gauche permettent de les réordonner, et le menu « ⋯ » de les dupliquer ou de les supprimer.</li>
+	<li><span class="n">3</span> Pour chaque élément, saisissez son <b>libellé</b> puis choisissez son <b>type</b> : « Lien » pour ouvrir directement une page, ou « Menu » pour afficher une liste de sous-menus. Le bouton « Ajouter un sous-menu » ajoute une ligne à cette liste.</li>
+	<li><span class="n">4</span> « <b>Ajouter Élément</b> » crée une nouvelle entrée dans le menu.</li>
+	<li><span class="n">5</span> « <b>Sauvegarder</b> » met le menu en ligne.</li>
+</ul>
+
+<div class="ensemble">
+<p>Chaque lien et chaque sous-menu se déplie pour afficher son libellé et sa « Cible », c'est-à-dire la page à ouvrir.</p>
+
+<capture nom="menu-sous-menu" largeur="76" blanc="0,0,0,6.5" legende="Vue d'un sous-menu déplié">
+	<pastille sur="libelle" cote="gauche" n="1" ecart="3.2"/>
+	<pastille sur="type" cote="gauche" n="2" ecart="3.2"/>
+	<pastille sur="contenu" cote="gauche" n="3" ecart="3.2"/>
+</capture>
+
+<p class="ensemble">Par exemple, pour ajouter une page au menu « À propos » :</p>
+<ol class="etapes">
+	<li>Vérifiez que la page est publiée (voir <ref vers="pages-pages"/>).</li>
+	<li>Dans l'écran « Menu principal », dépliez l'élément « À propos » puis cliquez sur « Ajouter un sous-menu ».</li>
+	<li>Saisissez le libellé <span class="n">1</span> qui sera affiché dans le menu.</li>
+	<li>Dans « Cible », choisissez le type de lien « Page, fiche ou formation » <span class="n">2</span> puis sélectionnez la page dans le champ « Contenu » <span class="n">3</span>.</li>
+	<li>Cliquez sur « Sauvegarder » : le menu de la plateforme est mis à jour.</li>
+</ol>
+</div>
+
+<p class="ensemble">La « Cible » peut être de trois types :</p>
+
+<table>
+	<thead>
+		<tr><th>Type de lien</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Page, fiche ou formation</td><td>Sélectionnez un contenu publié du site. C'est le choix à privilégier : le lien reste valable même si l'adresse du contenu change</td></tr>
+		<tr><td>Lien interne</td><td>Saisissez le chemin d'une page du site, par exemple <span class="url">/glossaire</span> ou <span class="url">/formations</span></td></tr>
+		<tr><td>Lien externe</td><td>Saisissez l'adresse complète d'un autre site, par exemple <span class="url">https://exemple.fr</span>. Le lien s'ouvre dans un nouvel onglet</td></tr>
+	</tbody>
+</table>
+
+<p>Dans le menu, « Lien interne » désigne donc un chemin saisi à la main, qui ne suit pas les changements d'adresse. C'est le type « Page, fiche ou formation » qui correspond au « Lien interne » de l'éditeur de contenu (voir <ref vers="editeur-lien"/>).</p>
+
+<astuce>Si le contenu ciblé par un lien n'est plus publié ou a été supprimé, le lien disparaît du menu de la plateforme. Pensez à vérifier le menu après avoir retiré une page.</astuce>
+
+<h3 id="accueil">b) L'accueil</h3>
+
+<p>L'accueil est ce qui s'affiche en premier pour le visiteur. L'écran « Accueil » du back-office comporte deux onglets : « En-tête » pour le titre et la description affichés en haut de la page, et « Sections » pour les différents blocs qui composent le reste de la page.</p>
+
+<div class="cote-a-cote haut">
+	<capture nom="accueil-front" largeur="43" zone="0,0,1280,3856" blanc="0,0,0,7" legende="La page d'accueil de la plateforme">
+		<pastille sur="0,255,1280,160" cote="gauche" n="1" ecart="3.4"/>
+		<pastille sur="0,485,1280,277" cote="gauche" n="2" ecart="3.4"/>
+		<pastille sur="0,827,1280,405" cote="gauche" n="3" ecart="3.4"/>
+		<pastille sur="0,1330,1280,820" cote="gauche" n="4" ecart="3.4"/>
+		<pastille sur="0,2229,1280,1281" cote="gauche" n="5" ecart="3.4"/>
+		<pastille sur="0,3543,1280,312" cote="gauche" n="6" ecart="3.4"/>
+	</capture>
+	<div>
+		<ul class="reperes">
+			<li><span class="n">1</span> L'<b>en-tête</b> : le titre et la description de la plateforme.</li>
+			<li><span class="n">2</span> La section « <b>Contact</b> » : le numéro de téléphone et ses horaires d'ouverture, le lien vers le formulaire de contact et le lien vers l'annuaire.</li>
+			<li><span class="n">3</span> La section « <b>Actualités</b> » : le carrousel « À la une » (voir <ref vers="actualites"/>). Elle ne comporte aucun champ.</li>
+			<li><span class="n">4</span> La section « <b>Persona</b> » : le titre et la description du choix du profil, ainsi que ceux du choix du trouble, affichés à l'étape suivante.</li>
+			<li><span class="n">5</span> La section « <b>Fiches pratiques les plus lues</b> » : son titre et sa description. Les fiches affichées sont sélectionnées automatiquement.</li>
+			<li><span class="n">6</span> La section « <b>Lettre d'information</b> » : le titre, la description, la mention de consentement et les liens vers les réseaux sociaux.</li>
+		</ul>
+	</div>
+</div>
+
+<p>Dans l'onglet « Sections », cliquez sur une section pour la déplier et modifier ses champs.</p>
+
+<capture nom="accueil-section" largeur="80" zone="0,48,1280,1077" legende="Vue de l'onglet « Sections » de l'accueil">
+	<pastille sur="onglet" cote="haut" n="1"/>
+	<pastille sur="60,382,1160,41" cote="gauche" n="2"/>
+	<pastille sur="60,496,1160,20" cote="gauche" n="3"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> L'onglet « <b>Sections</b> ».</li>
+	<li><span class="n">2</span> Les <b>poignées</b> permettent de glisser-déposer les sections pour changer leur ordre d'affichage sous l'en-tête.</li>
+	<li><span class="n">3</span> La case « <b>Afficher la section</b> » : décochez-la pour masquer une section sur la plateforme sans perdre son contenu.</li>
+</ul>
+
+<astuce>Les cinq sections sont obligatoires : il n'est pas possible d'en supprimer ou d'en ajouter. Pour retirer une section de la page d'accueil, masquez-la.</astuce>
+
+<h3 id="footer">c) Le footer</h3>
+
+<p>Le footer correspond au bas de page de la plateforme, avec ses mentions et ses liens.</p>
+
+<capture nom="footer-front" largeur="84" legende="Le bas de page de la plateforme"/>
+
+<capture nom="footer-edition" largeur="84" zone="0,48,1280,862" legende="Vue de l'écran « Footer »">
+	<pastille sur="60,205,1160,90" cote="gauche" n="1"/>
+	<pastille sur="60,445,1160,255" cote="gauche" n="2"/>
+	<pastille sur="60,705,1160,92" cote="gauche" n="3"/>
+	<pastille sur="230,310,404,45" cote="droite" n="4"/>
+</capture>
+
+<ul class="reperes">
+	<li><span class="n">1</span> Le <b>titre</b> : le texte de présentation affiché à droite du logo.</li>
+	<li><span class="n">2</span> Les <b>liens fixes</b> (plan du site, accessibilité, mentions légales…) sont imposés : ils ne peuvent être ni modifiés ni supprimés.</li>
+	<li><span class="n">3</span> Les <b>liens ajoutés</b> : chaque lien comporte un libellé et une cible, à définir comme pour le menu principal (voir <ref vers="menu-principal"/>). « Ajouter Lien » crée un nouveau lien.</li>
+	<li><span class="n">4</span> Les onglets « <b>Accessibilité</b> », « <b>Mentions légales</b> » et « <b>Données personnelles</b> » contiennent le titre et le texte de chacune de ces pages. Leur contenu se rédige avec l'éditeur de contenu (voir <ref vers="editeur"/>).</li>
+</ul>
+
+<h3 id="page-formations">d) La page de présentation des formations</h3>
+
+<p>L'écran « Formations » de la rubrique « Pages » permet d'éditer la page de présentation des formations de la plateforme, ainsi que le haut de la page du catalogue des formations. Il est organisé en quatre onglets.</p>
+<p>Sur la plateforme, cette page est accessible depuis le menu « Me former », à l'adresse <span class="url nb">/presentation-formations-tnd</span>. Son ancienne adresse, <span class="url">/se-former</span>, y renvoie automatiquement.</p>
+
+<astuce>Ne confondez pas cet écran avec la liste « Formations » de la rubrique « Contenus », qui sert à créer les formations elles-mêmes (voir <ref vers="formations"/>).</astuce>
+
+<div class="cote-a-cote haut">
+	<capture nom="presentation-formations-front" largeur="44" zone="0,0,1280,2452" blanc="0,0,0,7" legende="La page de présentation des formations sur la plateforme">
+		<pastille sur="0,290,1280,400" cote="gauche" n="1" ecart="3.4"/>
+		<pastille sur="0,750,1280,1080" cote="gauche" n="2" ecart="3.4"/>
+		<pastille sur="0,1900,1280,552" cote="gauche" n="3" ecart="3.4"/>
+	</capture>
+	<div>
+		<ul class="reperes">
+			<li><span class="n">1</span> « <b>En-tête</b> » : le titre, la description et l'image du haut de la page, ainsi qu'un ou deux boutons. L'image est facultative.</li>
+			<li><span class="n">2</span> « <b>Offres de formation</b> » : un titre et une description, tous deux facultatifs, puis une liste de cartes. Chaque carte comporte un badge (le nom de l'organisme), un titre, une description, une image et un lien. La première carte est mise en avant.</li>
+			<li><span class="n">3</span> « <b>Sélection des formations</b> » : un titre, une description et une à trois étapes, numérotées automatiquement. Le bouton est facultatif.</li>
+		</ul>
+		<p>Le quatrième onglet, « <b>Catalogue</b> », concerne une autre page : il contient le titre, la description pour les moteurs de recherche et le texte d'introduction affichés en haut du catalogue des formations.</p>
+	</div>
+</div>
+
+<capture nom="formations-page-edition" largeur="80" zone="0,48,1280,562" legende="Vue de l'écran « Formations » de la rubrique « Pages »">
+	<cadre sur="60,196,505,50" marge="0.4"/>
+</capture>
+
+<h2 id="formulaires" class="nouvelle-page">5/ Formulaires</h2>
+
+<p>La rubrique « Formulaires », réservée aux administrateurs, contient l'écran « Demandes ». Il garde la trace de chaque demande envoyée depuis les formulaires de contact de la plateforme : celui des particuliers et celui des professionnels des CRA (voir <ref vers="pages-pages"/>).</p>
+
+<capture nom="tableau-de-bord-admin" largeur="86" zone="0,661,1456,397" legende="La rubrique « Formulaires » du tableau de bord">
+	<cadre sur="groupe-formulaires" marge="0.6,0.6,1,1.4"/>
+	<cadre sur="lien-form-submissions" marge="0.35,0.2,0.8,1"/>
+</capture>
+
+<p>La liste présente les demandes de la plus récente à la plus ancienne : la date, le formulaire utilisé, le nom, le prénom et l'e-mail de la personne, ainsi que le statut de l'envoi.</p>
+
+<capture nom="demandes-liste" largeur="92" zone="0,0,1280,580" legende="Vue de la liste des demandes">
+	<cadre sur="statut" marge="0.5"/>
+</capture>
+
+<p class="ensemble">Le « Statut de l'envoi » indique si la demande a bien été transmise à l'équipe chargée d'y répondre :</p>
+
+<table>
+	<thead>
+		<tr><th>Statut</th><th>Signification</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>En cours</td><td>La demande vient d'arriver : son envoi n'est pas terminé</td></tr>
+		<tr><td>Envoyée</td><td>La demande a bien été transmise</td></tr>
+		<tr><td>Échec</td><td>La demande n'a pas pu être transmise et la personne a vu un message d'erreur. Son message et ses coordonnées restent consultables dans le back-office</td></tr>
+	</tbody>
+</table>
+
+<p class="ensemble">Cliquez sur la date d'une demande pour afficher son détail.</p>
+
+<div class="cote-a-cote haut">
+	<capture nom="demande-edition" largeur="50" zone="0,48,1280,1432" blanc="0,3,0,3" legende="Vue du détail d'une demande">
+		<pastille sur="formulaire" cote="gauche" n="1"/>
+		<pastille sur="coordonnees" cote="gauche" n="2"/>
+		<pastille sur="reponses" cote="gauche" n="3"/>
+		<pastille sur="date" cote="droite" n="4"/>
+	</capture>
+	<div>
+		<ul class="reperes">
+			<li><span class="n">1</span> Le <b>formulaire</b> utilisé et le <b>statut de l'envoi</b>. Pour une demande de particulier, le « N° d'entrée Gravity Forms » est son numéro dans l'outil qui reçoit ces demandes.</li>
+			<li><span class="n">2</span> Les <b>coordonnées</b> de la personne.</li>
+			<li><span class="n">3</span> Ses <b>réponses</b> et son <b>message</b>. Les champs affichés dépendent du formulaire utilisé.</li>
+			<li><span class="n">4</span> La <b>date de la demande</b>.</li>
+		</ul>
+		<p>Une demande ne peut être ni créée ni modifiée depuis le back-office : ses champs sont grisés. Pour la supprimer, choisissez « Supprimer » dans le menu « ⋮ ».</p>
+		<p>Pour télécharger les demandes, par exemple afin de les relire dans un tableur, utilisez « Exporter » dans le menu « ⋮ » de la liste (voir <ref vers="export"/>).</p>
+	</div>
+</div>
+
+<astuce>Ces demandes contiennent des données personnelles (nom, e-mail, message…). Ne les exportez que si c'est nécessaire, et supprimez les fichiers téléchargés dès qu'ils ne vous servent plus.</astuce>
+
+<h2 id="autre" class="nouvelle-page">6/ Autre</h2>
+
+<p>Cette rubrique regroupe la gestion des utilisateurs, les redirections et les résultats de recherche.</p>
+
+<capture nom="tableau-de-bord-admin" largeur="80" zone="0,750,1456,460" legende="La rubrique « Autre » du tableau de bord">
+	<cadre sur="groupe-autre" marge="0.6,0.6,1,1.4"/>
+	<cadre sur="lien-users+lien-redirects+lien-search-results" marge="0.35,0.2,0.8,1"/>
+</capture>
+
+<h3 id="utilisateurs">a) Utilisateurs</h3>
+
+<p>L'écran « Utilisateurs », réservé aux administrateurs, permet d'ajouter des utilisateurs au back-office, de modifier leurs droits ou de les supprimer.</p>
+
+<capture nom="utilisateurs-liste" largeur="92" zone="0,0,1280,372" legende="Vue de la liste des utilisateurs"/>
+
+<p class="ensemble">Pour ajouter un utilisateur, cliquez sur « Créer un(e) nouveau ou nouvelle », puis saisissez son e-mail, un mot de passe, son prénom, son nom et son rôle. Cliquez ensuite sur « Sauvegarder ».</p>
+
+<div class="cote-a-cote haut">
+	<capture nom="utilisateur-nouveau" largeur="50" zone="0,48,1280,812" legende="Vue de la création d'un utilisateur"/>
+	<div>
+		<p>Trois rôles sont disponibles (voir <ref vers="roles"/>) :</p>
+		<ul>
+			<li>« <b>Admin</b> » (administrateur) : accès à l'ensemble du back-office ;</li>
+			<li>« <b>Editor</b> » (éditeur) : gestion des contenus dynamiques, de la cartographie et des redirections ;</li>
+			<li>« <b>Pôle formations</b> » : préparation des formations en brouillon.</li>
+		</ul>
+	</div>
+</div>
+
+<astuce>Choisissez un mot de passe provisoire, puis communiquez à la personne l'adresse du back-office, son e-mail de connexion et ce mot de passe. Invitez-la à le remplacer dès sa première connexion, depuis sa page « Compte » (voir <ref vers="compte"/>).</astuce>
+
+<p id="compte-bloque">Après cinq mots de passe erronés, un compte est bloqué pendant dix minutes. Pour le débloquer sans attendre, ouvrez la fiche de l'utilisateur concerné puis cliquez sur « Forcer le déverrouillage ».</p>
+<p>Lorsqu'une personne quitte l'équipe, pensez à supprimer son compte : ouvrez sa fiche, puis choisissez « Supprimer » dans le menu « ⋮ ».</p>
+
+<h3 id="redirections">b) Redirections</h3>
+
+<p>L'écran « Redirects » (« redirections » en anglais) permet d'établir les liens de redirection entre une ancienne adresse et une page de la plateforme. Il a servi à rediriger les adresses de l'ancien site vers le nouveau ; il sert aujourd'hui à chaque fois que l'adresse d'un contenu en ligne change. Il est accessible aux éditeurs et aux administrateurs.</p>
+
+<capture nom="redirections-liste" largeur="92" zone="0,0,1280,354" legende="Vue de la liste des redirections"/>
+
+<p class="ensemble">Pour créer une redirection, cliquez sur « Créer un(e) nouveau ou nouvelle » puis remplissez les champs suivants :</p>
+
+<capture nom="redirection-edition" largeur="72" zone="0,198,1280,507" legende="Vue des champs d'une redirection"/>
+
+<table>
+	<thead>
+		<tr><th>Champ à remplir</th><th>Usage</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>URL d'origine *</td><td>L'ancienne adresse, sans le nom du site (par exemple <span class="url">/aides/allocation-education-enfant-handicape</span>)</td></tr>
+		<tr><td>Type d'URL de destination</td><td>« Référence vers une page » pour choisir une page, une fiche pratique ou une formation du site ; « URL personnalisée » pour saisir directement une adresse (parcours, glossaire, autre site…)</td></tr>
+		<tr><td>Titre de l'ancienne page</td><td>Aide-mémoire pour retrouver la page équivalente. Il n'est pas affiché sur le site</td></tr>
+	</tbody>
+</table>
+
+<p class="ensemble">Par exemple, pour modifier l'identifiant texte d'une fiche pratique déjà en ligne :</p>
+<ol class="etapes">
+	<li>Avant toute modification, ouvrez la fiche sur la plateforme et copiez son adresse actuelle, sans le nom du site (par exemple <span class="url">/fiches-pratiques/ancien-identifiant</span>).</li>
+	<li>Modifiez l'identifiant texte de la fiche, puis publiez.</li>
+	<li>Créez une redirection : collez l'ancienne adresse dans « URL d'origine », choisissez « Référence vers une page » puis sélectionnez la fiche.</li>
+</ol>
+
+<astuce>
+	<p>Ajoutez une redirection chaque fois que vous modifiez l'identifiant texte d'un contenu déjà en ligne, ou la rubrique d'une page : l'ancienne adresse continuera ainsi de fonctionner.</p>
+	<p>Une redirection sans destination est une redirection à compléter. Ne supprimez pas une redirection déjà remplie : les anciens liens ne fonctionneraient plus.</p>
+</astuce>
+
+<h3 id="recherche">c) Résultats de recherche</h3>
+
+<p>L'écran « Résultats de recherche » correspond à la liste des résultats de recherche créés automatiquement à partir des fiches pratiques : il ne concerne pas les autres contenus. Cette liste est mise à jour toute seule à chaque création ou modification de fiche : il n'est pas nécessaire de la modifier.</p>
+
+<capture nom="recherche-liste" largeur="92" zone="0,0,1280,399" legende="Vue de la liste des résultats de recherche">
+	<cadre sur="842,15,98,27" marge="0.6"/>
+</capture>
+
+<astuce>Si une fiche pratique publiée n'apparaît pas dans la recherche de la plateforme, le bouton « Réindexer », en haut de l'écran, permet de reconstruire cette liste : choisissez « Fiches pratiques », puis confirmez. Cette opération ne modifie pas vos contenus.</astuce>
+
+<h3 id="export">d) Exporter une liste</h3>
+
+<p>Les administrateurs peuvent exporter la plupart des listes du back-office (pages, fiches pratiques, formations, médias, actualités, parcours, glossaire, cartographie, personas, troubles, thèmes et demandes des formulaires) sous la forme d'un fichier, par exemple pour les relire dans un tableur.</p>
+<p>Depuis la liste concernée, cliquez sur le menu « ⋮ » situé à droite des boutons « Colonnes » et « Filtres », puis sur « Exporter ».</p>
+
+<div class="cote-a-cote">
+	<capture nom="export-menu" largeur="40" zone="330,60,310,140" legende="Le menu d'export d'une liste">
+		<cadre sur="menu" marge="0.8"/>
+	</capture>
+	<div>
+		<p>Une fenêtre s'ouvre pour préciser le contenu du fichier :</p>
+		<ul>
+			<li>le <b>format</b> : CSV (lisible dans un tableur) ou JSON ;</li>
+			<li>le nombre de lignes (« Limite ») et l'ordre de tri ;</li>
+			<li>les <b>champs</b> à exporter ;</li>
+			<li>l'inclusion ou non des brouillons (« Inclure les ébauches »).</li>
+		</ul>
+	</div>
+</div>
+
+<capture nom="export-fenetre" largeur="84" zone="60,20,1190,770" legende="Vue de la fenêtre d'export">
+	<cadre sur="1122,112,100,34" marge="0.6"/>
+</capture>
+
+<p>Un aperçu des données s'affiche en bas de la fenêtre. Cliquez sur « Télécharger » pour enregistrer le fichier sur votre ordinateur.</p>
+
+<astuce>Le champ « Limite » est prérempli (10 lignes dans notre exemple) : videz-le pour exporter toute la liste.</astuce>
+
+<h1 id="reflexes">En résumé : les bons réflexes</h1>
+
+<ul class="reflexes">
+	<li><b>Enregistrer n'est pas publier.</b> Pour les fiches pratiques, les formations, les pages et les actualités, « Enregistrer le brouillon » conserve votre travail sans le mettre en ligne. Seul « Publier les modifications » le rend visible sur la plateforme. Les fiches pratiques et les pages s'enregistrent toutes seules ; pour les formations et les actualités, cliquez vous-même sur « Enregistrer le brouillon ».</li>
+	<li><b>Prévisualisez avant de publier.</b> L'icône en forme d'œil affiche le contenu tel qu'il apparaîtra sur la plateforme.</li>
+	<li><b>Attention aux écrans sans brouillon.</b> Parcours, rubriques, médiathèque, glossaire, taxonomies, cartographie, redirections, menu, accueil, footer et page de présentation des formations : le bouton « Sauvegarder » met directement vos modifications en ligne.</li>
+	<li><b>Structurez vos contenus.</b> Utilisez les titres « En-tête 2 » pour les grandes parties d'une fiche : ils alimentent son sommaire.</li>
+	<li><b>Renseignez le texte alternatif</b> de chaque média et rangez vos fichiers dans les dossiers de la médiathèque.</li>
+	<li><b>Classez vos contenus.</b> Les troubles, les personas et les thèmes déterminent où une fiche ou une formation apparaît sur la plateforme. Pensez aussi à ranger vos fiches dans les chapitres des parcours.</li>
+	<li><b>Ne changez pas l'adresse d'un contenu en ligne</b> (identifiant texte, rubrique) sans ajouter une redirection.</li>
+	<li><b>Dépubliez plutôt que de supprimer.</b> Une suppression est définitive, alors qu'un contenu dépublié (« Annuler la publication ») peut être remis en ligne à tout moment.</li>
+	<li><b>Relisez les contenus générés automatiquement</b>, qu'il s'agisse de la version simplifiée d'une fiche pratique ou d'un texte produit par le générateur de contenu simplifié.</li>
+</ul>
+
+<h1 id="aide">Que faire si… ?</h1>
+
+<p>Ce tableau reprend les situations les plus fréquentes et renvoie aux pages qui les détaillent. Si vous n'y trouvez pas la réponse à votre question, rapprochez-vous d'un administrateur de la plateforme.</p>
+
+<table class="aide">
+	<thead>
+		<tr><th>Situation</th><th>Que faire ?</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Ma fiche n'apparaît pas sur la plateforme</td><td>Vérifiez son statut : il doit être « Publié ». S'il indique « Non publié », cliquez sur « Publier les modifications » (voir <ref vers="fiches-publier"/>).</td></tr>
+		<tr><td>Mes dernières modifications ne sont pas visibles sur la plateforme</td><td>Le statut indique « Publié · modifications non publiées » : cliquez sur « Publier les modifications » (voir <ref vers="fiches-publier"/>).</td></tr>
+		<tr><td>Ma fiche n'apparaît pas dans un parcours</td><td>Ajoutez-la à un chapitre du parcours et vérifiez ses troubles (voir <ref vers="parcours-chapitres"/>).</td></tr>
+		<tr><td>Ma fiche n'apparaît pas dans la recherche de la plateforme</td><td>Demandez à un administrateur d'utiliser le bouton « Réindexer » (voir <ref vers="recherche"/>).</td></tr>
+		<tr><td>La version simplifiée de ma fiche n'apparaît pas</td><td>Elle est peut-être en cours de génération, en échec ou masquée : regardez les champs situés en bas de la colonne de droite de la fiche (voir <ref vers="fiches-simplifiee"/>).</td></tr>
+		<tr><td>Ma page n'apparaît pas dans le menu de la plateforme</td><td>Une page n'est jamais ajoutée automatiquement au menu : un administrateur doit l'y ajouter (voir <ref vers="menu-principal"/>).</td></tr>
+		<tr><td>Un cadenas s'affiche devant une fiche</td><td>Une autre personne est en train de la modifier (voir <ref vers="fiches-verrou"/>).</td></tr>
+		<tr><td>J'ai supprimé par erreur un élément dans l'éditeur</td><td>Cliquez dans le texte puis utilisez Ctrl + Z (Cmd + Z sur Mac). Sinon, restaurez une version précédente (voir <ref vers="fiches-versions"/>).</td></tr>
+		<tr><td>La formation ou l'actualité que j'ai saisie a disparu</td><td>Ces contenus ne s'enregistrent pas automatiquement : pensez à cliquer sur « Enregistrer le brouillon » (voir <ref vers="formations-creer"/>).</td></tr>
+		<tr><td>J'ai modifié l'adresse d'un contenu et les anciens liens ne fonctionnent plus</td><td>Ajoutez une redirection de l'ancienne adresse vers le contenu (voir <ref vers="redirections"/>).</td></tr>
+		<tr><td>Un point n'apparaît pas sur la carte</td><td>Son adresse n'a sans doute pas été reconnue : vérifiez sa latitude et sa longitude (voir <ref vers="carto-points"/>).</td></tr>
+		<tr><td>Un profil du menu « Je suis » mène à une page introuvable</td><td>Ce persona n'a pas encore de parcours : créez-le (voir <ref vers="parcours"/>).</td></tr>
+		<tr><td>Je ne vois pas une rubrique ou un bouton décrits dans ce guide</td><td>Votre rôle ne vous y donne pas accès (voir <ref vers="roles"/>).</td></tr>
+		<tr><td>J'ai oublié mon mot de passe</td><td>Cliquez sur « Mot de passe oublié ? » depuis l'écran de connexion (voir <ref vers="acces"/>).</td></tr>
+		<tr><td>Mon compte est bloqué après plusieurs essais</td><td>Patientez dix minutes, ou demandez à un administrateur de le débloquer (voir <ref vers="compte-bloque"/>).</td></tr>
+		<tr><td>Le back-office s'affiche en anglais</td><td>Choisissez « Français » dans le champ « Language » de votre page « Compte » (voir <ref vers="compte"/>).</td></tr>
+	</tbody>
+</table>
+
